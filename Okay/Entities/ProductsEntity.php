@@ -521,6 +521,9 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         $newProduct->meta_keywords = '';
         $newProduct->meta_description = '';
         $newProduct->external_id = '';
+        // Відгуки не копіюються, тож бал і кількість оцінок копії рахуються з нуля.
+        $newProduct->rating = 0;
+        $newProduct->votes = 0;
         unset($newProduct->created);
 
         $newProductId = $this->add($newProduct);
