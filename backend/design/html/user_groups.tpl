@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->user_groups_groups scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -18,7 +18,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     {$block = {get_design_block block="groups_custom_block"}}
     {if $block}
@@ -34,7 +34,7 @@
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
                     <div class="groups_wrap okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_check">
                                 <input class="hidden_check fn_check_all" type="checkbox" id="check_all_1" name="" value=""/>
@@ -45,7 +45,7 @@
                             <div class="okay_list_heading okay_list_usergroups_counts">{$btr->user_groups_number|escape}</div>
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body">
                             {foreach $groups as $group}
                                 <div class="fn_row okay_list_body_item">
@@ -81,7 +81,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check">

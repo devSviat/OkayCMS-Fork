@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->brands_brands scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -31,7 +31,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     {if $brands}
         <div class="row">
@@ -78,7 +78,7 @@
             <input type="hidden" name="session_id" value="{$smarty.session.id}" />
 
             <div class="okay_list products_list fn_sort_list">
-                {*Шапка таблицы*}
+                {*Шапка таблиці*}
                 <div class="okay_list_head">
                     <div class="okay_list_boding okay_list_drag"></div>
                     <div class="okay_list_heading okay_list_check">
@@ -98,7 +98,7 @@
                     <div class="okay_list_heading okay_list_close"></div>
                 </div>
 
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="okay_list_body sort_extended">
                     {foreach $brands as $brand}
                         <div class="fn_step-1 fn_row okay_list_body_item fn_sort_item">
@@ -164,7 +164,7 @@
                     {/foreach}
                 </div>
 
-                {*Блок массовых действий*}
+                {*Блок масових дій*}
                 <div class="okay_list_footer fn_action_block">
                     <div class="okay_list_foot_left">
                         <div class="okay_list_boding okay_list_drag"></div>
@@ -226,7 +226,7 @@
                 }
             });
 
-            // Дублировать бренд
+            // Дублювати бренд
             $(document).on("click", ".fn_copy", function () {
                 $('.fn_form_list input[type="checkbox"][name*="check"]').prop('checked', false);
                 $(this).closest(".fn_form_list").find('select[name="action"] option[value=duplicate]').prop('selected', true);

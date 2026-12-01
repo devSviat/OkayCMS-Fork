@@ -11,7 +11,7 @@ use Okay\Core\Translit;
 class PagesEntity extends Entity
 {
 
-    // Системные url
+    // Системні url
     private $systemPages = [
         '',
         'catalog',
@@ -88,7 +88,7 @@ class PagesEntity extends Entity
 
         $result = true;
         foreach ($ids as $id) {
-            // Запретим удаление системных ссылок
+            // Заборонимо видалення системних посилань
             $page = $this->get(intval($id));
             if (!in_array($page->url, $this->systemPages)) {
                 parent::delete($id);
@@ -150,7 +150,7 @@ class PagesEntity extends Entity
     {
         $page = $this->findOne(['id' => $pageId]);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $page->position;
 
         $newPage = new \stdClass();
@@ -166,10 +166,10 @@ class PagesEntity extends Entity
         $newPage->id = null;
         $newPage->url = '';
 
-        //Добавляем новую запись в бд
+        //Додаємо новий запис у бд
         $newPageId = $this->add($newPage);
 
-        // Сдвигаем страницы вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо сторінки вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table('__pages')
             ->set('position', 'position+1')

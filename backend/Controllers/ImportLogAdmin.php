@@ -64,7 +64,7 @@ class ImportLogAdmin extends IndexAdmin
         }
         $this->design->assign('current_limit', $filter['limit']);
 
-        // Текущий фильтр
+        // Поточний фільтр
         if($f = $this->request->get('filter', 'string')) {
             $filter['status'] = $f;
             $this->design->assign('filter', $f);
@@ -78,7 +78,7 @@ class ImportLogAdmin extends IndexAdmin
         }
 
         $logs_count = $this->getLogs($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if($this->request->get('page') == 'all') {
             $filter['limit'] = $logs_count;
         }
@@ -126,7 +126,7 @@ class ImportLogAdmin extends IndexAdmin
         $this->response->setContent($this->design->fetch('import_log.tpl'));
     }
 
-    /*Выборка лога последнего успешного импорта*/
+    /*Вибірка логу останнього успішного імпорту*/
     private function getLogs($filter = [], $is_count = true) {
         $keyword_filter = '';
         $status_filter = '';

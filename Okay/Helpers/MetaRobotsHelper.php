@@ -89,11 +89,11 @@ class MetaRobotsHelper
     }
 
     /**
-     * @param object[] $features Массив доступных свойств для этой страницы.
-     * В качестве свойства должен быть объект свойства содержащий в свойстве features_values массив объектов значений.
-     * В качестве значения свойства должен быть объект значения содержащий (свойства объекта) value и to_index
+     * @param object[] $features Масив доступних властивостей для цієї сторінки.
+     * Як властивість має бути об'єкт властивості, що містить у властивості features_values масив об'єктів значень.
+     * Як значення властивості має бути об'єкт значення, що містить (властивості об'єкта) value і to_index
      *
-     * Пример данных:
+     * Приклад даних:
      * [
      *  (object)[
      *      'id' => 1,
@@ -153,8 +153,8 @@ class MetaRobotsHelper
     }
     
     /**
-     * @param string|int $page текущая страница, может быть all
-     * @param array $otherFilter одномерный массив, содержащий значения ['discounted', 'featured'...]
+     * @param string|int $page поточна сторінка, може бути all
+     * @param array $otherFilter одновимірний масив, що містить значення ['discounted', 'featured'...]
      * @param array $featuresFilter
      * @param array $brandsFilter
      * @param int|null $productsCount товарів у лістингу сторінки; з ним фільтр за одним брендом без інших
@@ -163,7 +163,7 @@ class MetaRobotsHelper
      * @return int
      * @throws Exception
      *
-     * Определение meta robots для категории
+     * Визначення meta robots для категорії
      */
     public function getCatalogRobots($page, array $otherFilter, array $featuresFilter, array $brandsFilter, ?int $productsCount = null) : int
     {
@@ -243,7 +243,7 @@ class MetaRobotsHelper
     {
         $page = $this->normalizePageAll($page);
 
-        // Если хоть одно значение свойства отмечено как не идексировать - страница не индексируется
+        // Якщо хоч одне значення властивості позначено як не індексувати - сторінка не індексується
         if (!empty($featuresFilter)) {
             foreach ($featuresFilter as $featureId=>$values) {
                 foreach ($values as $value) {
@@ -263,7 +263,7 @@ class MetaRobotsHelper
             }
         }
 
-        // Подсчитываем общую глубину фильтра
+        // Підраховуємо загальну глибину фільтра
         $filterDepth = 0;
         if (!empty($otherFilter)) {
             $filterDepth++;

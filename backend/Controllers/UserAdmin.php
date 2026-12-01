@@ -17,11 +17,11 @@ class UserAdmin extends IndexAdmin
         BackendUsersHelper    $backendUsersHelper
     ) {
         
-        /*Прием данных о пользователе*/
+        /*Приймання даних про користувача*/
         if ($this->request->method('post')) {
             $user = $backendUsersRequest->postUser();
             
-            /*Не допустить одинаковые email пользователей*/
+            /*Не допустити однакових email користувачів*/
             if ($error = $backendValidateHelper->getUsersValidateError($user)) {
                 $this->design->assign('message_error', $error);
             } else {

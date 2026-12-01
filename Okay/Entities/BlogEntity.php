@@ -107,7 +107,7 @@ class BlogEntity extends Entity implements RelatedProductsInterface
     public function getNeighborsPosts($categoryId, $date)
     {
         $pIds = [];
-        // предыдущий товар
+        // попередній товар
         $select = $this->queryFactory->newSelect();
         $select->from(self::getTable() . ' b')
             ->cols(['id'])
@@ -129,7 +129,7 @@ class BlogEntity extends Entity implements RelatedProductsInterface
             $pIds[$pid] = 'prev';
         }
 
-        // следующий товар
+        // наступний товар
         $select = $this->queryFactory->newSelect();
         $select->from(self::getTable() . ' b')
             ->cols(['id'])

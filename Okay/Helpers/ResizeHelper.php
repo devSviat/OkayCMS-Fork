@@ -20,13 +20,13 @@ class ResizeHelper
     }
 
     /**
-     * Метод возвращает массив, следующего вида:
+     * Метод повертає масив такого вигляду:
      * [
      *     0 => 'path/to/originals/images',
      *     1 => 'path/to/resized/images',
      * ]
      * 
-     * @param string $object папка с нарезанными картинками
+     * @param string $object папка з нарізаними зображеннями
      * @return array|null
      * @throws \Exception
      */
@@ -74,7 +74,7 @@ class ResizeHelper
             }
             $extendsResizeObjects = $this->image->getResizeObjects();
 
-            // Проверим, может кто расширил директории ресайзов из модуля
+            // Перевіримо, може хтось розширив директорії ресайзів із модуля
             if (isset($extendsResizeObjects[$object])) {
                 $originalImgDir = $extendsResizeObjects[$object]['original_dir'];
                 $resizedImgDir  = $extendsResizeObjects[$object]['resized_dir'];

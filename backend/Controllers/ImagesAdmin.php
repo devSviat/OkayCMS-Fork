@@ -21,7 +21,7 @@ class ImagesAdmin extends IndexAdmin
         $allowed_extentions = ['png', 'gif', 'jpg', 'jpeg', 'ico'];
         $images = [];
         
-        /*Сохранение изображений*/
+        /*Збереження зображень*/
         if ($this->request->method('post') && !is_file($images_dir.'../locked')) {
             $old_names = $this->request->post('old_name');
             $new_names = $this->request->post('new_name');
@@ -54,7 +54,7 @@ class ImagesAdmin extends IndexAdmin
                 @unlink($images_dir.$delete_image);
             }
 
-            // Загрузка изображений
+            // Завантаження зображень
             if ($images = $this->request->files('upload_images')) {
                 for($i=0; $i<count($images['name']); $i++) {
                     // Ім'я приходить від клієнта: без basename() шлях у ньому
@@ -80,7 +80,7 @@ class ImagesAdmin extends IndexAdmin
             }
         }
         
-        // Читаем все файлы
+        // Читаємо всі файли
         if ($handle = opendir($images_dir)) {
             while(false !== ($file = readdir($handle))) {
                 if(is_file($images_dir.$file) && $file[0] != '.' && in_array(pathinfo($file, PATHINFO_EXTENSION), $allowed_extentions)) {
@@ -95,7 +95,7 @@ class ImagesAdmin extends IndexAdmin
             ksort($images);
         }
         
-        // Если нет прав на запись - передаем в дизайн предупреждение
+        // Якщо немає прав на запис - передаємо в дизайн попередження
         if (!is_writable($images_dir)) {
             $this->design->assign('message_error', 'permissions');
         } elseif (is_file($images_dir.'../locked')) {

@@ -1,6 +1,6 @@
 {$meta_title = $btr->settings_system_title scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->settings_system_title|escape}</div>
@@ -16,7 +16,7 @@
                     <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                 </div>
             </div>
-            {*Параметры элемента*}
+            {*Параметри елемента*}
             <div class="toggle_body_wrap on fn_card">
                <div class="row">
                    {if $php_version}

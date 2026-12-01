@@ -41,7 +41,7 @@ class MoneyHelper
             return ExtenderFacade::execute(__METHOD__, $variant, func_get_args());
         }
 
-        // Если скидкидочная цена меньше или равна обычной цене, такую скидку не выводим
+        // Якщо знижкова ціна менша або дорівнює звичайній ціні, таку знижку не виводимо
         if ($this->settings->get('hide_equal_compare_price') && $variant->compare_price <= $variant->price) {
             $variant->compare_price = null;
         }

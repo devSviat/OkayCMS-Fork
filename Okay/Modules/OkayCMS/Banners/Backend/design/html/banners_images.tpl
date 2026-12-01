@@ -5,7 +5,7 @@
     {$meta_title=$btr->banners_images_banners  scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -27,7 +27,7 @@
         </div>
     </div>
 </div>
-{*Блок фильтров*}
+{*Блок фільтрів*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
@@ -65,7 +65,7 @@
         </div>
     </div>
 
-    {*Главная форма страницы*}
+    {*Головна форма сторінки*}
     {if $banners_images}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
@@ -78,7 +78,7 @@
                 <form class="fn_form_list" method="post">
                     <div id="main_list" class=" okay_list products_list fn_sort_list">
                         <input type="hidden" name="session_id" value="{$smarty.session.id}" />
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_check">
@@ -92,7 +92,7 @@
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
 
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="banners_wrap okay_list_body features_wrap sortable">
                             {foreach $banners_images as $banners_image}
                             <div class="fn_row okay_list_body_item fn_sort_item">
@@ -157,7 +157,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_drag"></div>

@@ -16,7 +16,7 @@ class SqlPresentor
                 $length = $index['length'];
                 $indexName = $field->getName();
                 $indexFields[] = "`{$field->getName()}`" . ($length !== null ? "({$length})" : "");
-                // Если указали дополнительные поля для составного индекса, добавим их
+                // Якщо вказали додаткові поля для складеного індексу, додамо їх
                 if (!empty($index['fields'])) {
                     foreach ($index['fields'] as $compositeIndexField) {
                         /** @var EntityField $compositeIndexField*/
@@ -58,7 +58,7 @@ class SqlPresentor
                     //var_dump($length);
                     $indexFields[] = "`{$entityField->getName()}`" 
                         . ($length !== null ? "({$length})" : "");
-                    // Если указали дополнительные поля для составного индекса, добавим их
+                    // Якщо вказали додаткові поля для складеного індексу, додамо їх
                     if (!empty($index['fields'])) {
                         foreach ($index['fields'] as $compositeIndexField) {
                             /** @var EntityField $compositeIndexField*/
@@ -95,7 +95,7 @@ class SqlPresentor
         $nullSql    = $field->isNullable() && !$field->isPrimaryKey() ? ' NULL' : ' NOT NULL';
         $defaultSql = "";
         if ($field->getDefault() !== null) {
-            // если как значение по умолчанию указали функцию, её не берём в кавычки
+            // якщо як значення за замовчуванням вказали функцію, її не беремо в лапки
             if (preg_match('~.+?\(.*?\)~', $field->getDefault())) {
                 $defaultSql = " DEFAULT {$field->getDefault()}";
             } else {

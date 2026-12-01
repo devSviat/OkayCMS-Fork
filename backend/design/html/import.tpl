@@ -1,6 +1,6 @@
 {$meta_title=$btr->import_products scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">
@@ -14,7 +14,7 @@
 
 <div id="import_error" class="boxed boxed_warning" style="display: none;"></div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -49,7 +49,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 {if $message_error != 'no_permission'}
     <form class="form-horizontal hidden-xs-down" method="post" enctype="multipart/form-data">
         <input type=hidden name="session_id" value="{$smarty.session.id}">
@@ -231,7 +231,7 @@
             $(".fn_select").remove();
             parent.append(select_column.clone());
 
-            /* настраиваем селект для текущего елемента */
+            /* налаштовуємо селект для поточного елемента */
             var select = parent.find("select.fn_select"),
                 new_feature = parent.find(".fn_new_feature"),
                 input = parent.find("[name*='csv_fields']");
@@ -239,7 +239,7 @@
             new_feature.prop("disabled", edit.data("is_exist") ? true : false);
             select.find("option[value='" + input.val() + "']").prop("selected", true);
 
-            /* дизаблим уже выбранные значения */
+            /* дизаблимо вже вибрані значення */
             $("[name*='csv_fields']").each(function() {
                 if ($(this).val() != "") {
                     select.find("option[value='" + $(this).val() + "']").prop("disabled", true);
@@ -304,7 +304,7 @@
         $(function(){
             Piecon.setOptions({fallback: 'force'});
             Piecon.setProgress(0);
-            var progress_item = $("#progressbar"); //указываем селектор элемента с анимацией
+            var progress_item = $("#progressbar"); //вказуємо селектор елемента з анімацією
             progress_item.show();
             do_import('',progress_item);
         });

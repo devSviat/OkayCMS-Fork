@@ -27,7 +27,7 @@ class BlogCategoryAdmin extends IndexAdmin
                 $this->design->assign('message_error', $error);
             } else {
                 if (empty($category->id)) {
-                    // Добавление категории
+                    // Додавання категорії
                     $category     = $backendBlogCategoriesHelper->prepareAdd($category);
                     $category->id = $backendBlogCategoriesHelper->add($category);
                     $this->postRedirectGet->requireAdded($category->id);
@@ -38,7 +38,7 @@ class BlogCategoryAdmin extends IndexAdmin
 
                     $categoryBeforeUpdate   = $backendBlogCategoriesHelper->getCategory($category->id);
                     
-                    // Обновление категории
+                    // Оновлення категорії
                     $category     = $backendBlogCategoriesHelper->prepareUpdate($category->id, $category);
                     $backendBlogCategoriesHelper->update($category->id, $category);
 
@@ -54,18 +54,18 @@ class BlogCategoryAdmin extends IndexAdmin
                     $this->postRedirectGet->storeMessageSuccess('updated');
                 }
 
-                // Удаление изображения
+                // Видалення зображення
                 $deleteImage = $blogCategoriesRequest->postDeleteImage();
                 if (!empty($deleteImage)) {
                     $backendBlogCategoriesHelper->deleteCategoryImage($category);
                 }
 
-                // Загрузка изображения
+                // Завантаження зображення
                 $image = $blogCategoriesRequest->fileImage();
                 $image = $backendBlogCategoriesHelper->prepareUploadCategoryImage($category, $image);
                 $backendBlogCategoriesHelper->uploadCategoryImage($category, $image);
 
-                //  сохранить и выход в список
+                //  зберегти і вихід у список
                 $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                 if (($buttonRedirectToList == 1) && !empty($urlRedirectToList = $this->request->getRootUrl() . '/backend/index.php?controller=BlogCategoriesAdmin')) {
                     $this->postRedirectGet->redirect($urlRedirectToList);

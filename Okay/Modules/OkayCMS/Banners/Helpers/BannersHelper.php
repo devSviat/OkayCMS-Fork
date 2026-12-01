@@ -105,13 +105,13 @@ class BannersHelper
     public function getSelectedEntities($banner)
     {
         if (!empty($banner->categories)) {
-            $banner->category_selected = explode(",", $banner->categories);//Создаем массив категорий
+            $banner->category_selected = explode(",", $banner->categories);//Створюємо масив категорій
         }
         if (!empty($banner->brands)) {
-            $banner->brand_selected = explode(",",$banner->brands);//Создаем массив брендов
+            $banner->brand_selected = explode(",",$banner->brands);//Створюємо масив брендів
         }
         if (!empty($banner->pages)) {
-            $banner->page_selected = explode(",",$banner->pages);//Создаем массив страниц
+            $banner->page_selected = explode(",",$banner->pages);//Створюємо масив сторінок
         }
         return ExtenderFacade::execute(__METHOD__, $banner, func_get_args());
     }
@@ -153,10 +153,10 @@ class BannersHelper
                             $bannersImage->settings = new BannerImageSettingsDTO();
                         }
 
-                        // Убираем урл у баннеров на странице, на которой они выведены
+                        // Прибираємо урл у банерів на сторінці, на якій вони виведені
                         if ($this->config->get('banners_hide_self_url')) {
                         
-                            // Делаем путь относительным, если он указан абсолютно на этот домен
+                            // Робимо шлях відносним, якщо він указаний абсолютно на цей домен
                             $bannersImage->url = ltrim(str_replace(Request::getRootUrl(), '', $bannersImage->url), '/');
                             $requestUrl = explode('?', Request::getRequestUri())[0];
                             if ($bannersImage->url == $requestUrl) {
@@ -181,9 +181,9 @@ class BannersHelper
             $brands     = $this->entityFactory->get(BrandsEntity::class)->find();
             $pages      = $this->entityFactory->get(PagesEntity::class)->find();
             foreach ($banners as $banner){
-                $banner->category_selected  = explode(",",$banner->categories);//Создаем массив категорий
-                $banner->brand_selected     = explode(",",$banner->brands);//Создаем массив брендов
-                $banner->page_selected      = explode(",",$banner->pages);//Создаем массив страниц
+                $banner->category_selected  = explode(",",$banner->categories);//Створюємо масив категорій
+                $banner->brand_selected     = explode(",",$banner->brands);//Створюємо масив брендів
+                $banner->page_selected      = explode(",",$banner->pages);//Створюємо масив сторінок
                 foreach ($brands as $b){
                     if (in_array($b->id, $banner->brand_selected)){
                         $banner->brands_show[] = $b;

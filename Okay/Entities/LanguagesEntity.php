@@ -79,7 +79,7 @@ class LanguagesEntity extends Entity
      * @param $langId
      * @return object|null
      * @throws \Exception
-     * Метод возвращает язык, с массивом его переводов на другие языки
+     * Метод повертає мову з масивом її перекладів на інші мови
      */
     public function getMultiLanguage($langId)
     {
@@ -101,7 +101,7 @@ class LanguagesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $result, func_get_args());
     }
     
-    // Метод по сути ничего не фильтрует, только возвращает все языки
+    // Метод по суті нічого не фільтрує, лише повертає всі мови
     public function find(array $filter = [])
     {
         if (empty($this->allLanguages)) {
@@ -121,7 +121,7 @@ class LanguagesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $result, func_get_args());
     }
     
-    /*Выборка первого языка сайта*/
+    /*Вибірка першої мови сайту*/
     public function getMainLanguage()
     {
         return ExtenderFacade::execute([static::class, __FUNCTION__], $this->mainLanguage, func_get_args());
@@ -135,7 +135,7 @@ class LanguagesEntity extends Entity
         return true;
     }
 
-    /*Добавление языка*/
+    /*Додавання мови*/
     public function add($language)
     {
         
@@ -190,7 +190,7 @@ class LanguagesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $langId, func_get_args());
     }
 
-    /*Удаление языка*/
+    /*Видалення мови*/
     public function delete($ids)
     {
         /** @var TranslationsEntity $translationsEntity */
@@ -204,7 +204,7 @@ class LanguagesEntity extends Entity
         
         foreach ($ids as $id) {
 
-            // Удалим переводы фронта
+            // Видалимо переклади фронту
             $lang = $this->get((int)$id);
             $translationsEntity->deleteLang($lang->label);
             

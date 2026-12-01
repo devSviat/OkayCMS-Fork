@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{*Печать заказа*}
+{*Друк замовлення*}
 {$wrapper='' scope=global}
 <html>
 <head>
@@ -212,7 +212,7 @@
     <p>{$btr->order_print_from|escape} {$order->date|date}</p>
 </div>
 
-{*Информация о клиенте*}
+{*Інформація про клієнта*}
 <div id="customer">
     <table>
         <tr>
@@ -247,7 +247,7 @@
 
 </div>
 
-{*Информация о заказе*}
+{*Інформація про замовлення*}
 <div id="purchases">
     <table>
         <tr>
@@ -314,7 +314,7 @@
             </td>
         </tr>
         {/foreach}
-        {* Если стоимость доставки входит в сумму заказа *}
+        {* Якщо вартість доставки входить у суму замовлення *}
         {if $order->delivery_price>0}
         <tr>
             <td colspan=3>{$delivery->name|escape}{if $order->separate_delivery} ({$btr->general_paid_separately|escape}){/if}</td>

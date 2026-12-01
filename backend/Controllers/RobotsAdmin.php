@@ -14,7 +14,7 @@ class RobotsAdmin extends IndexAdmin
             $this->getRobots($robots_data,'write');
         }
 
-        /*Обновление файла*/
+        /*Оновлення файлу*/
         $robots_txt = $this->getRobots('','read');
         $this->design->assign('robots_txt', $robots_txt);
         $perms = is_writable('robots.txt');
@@ -25,7 +25,7 @@ class RobotsAdmin extends IndexAdmin
         $this->response->setContent($this->design->fetch('robots.tpl'));
     }
 
-    /*Чтение/Запись файла*/
+    /*Читання/Запис файлу*/
     private function getRobots($data,$type)
     {
         if ($type == 'write') {

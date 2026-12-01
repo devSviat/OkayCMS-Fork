@@ -177,7 +177,7 @@ class CategoryMetadataHelper extends CommonMetadataHelper
         return ExtenderFacade::execute(__METHOD__, $description, func_get_args());
     }
     
-    public function getMetaTitleTemplate(): string // todo проверить как отработают экстендеры если их навесить на этот метод (где юзается parent::getMetaTitle())
+    public function getMetaTitleTemplate(): string // todo перевірити, як відпрацюють екстендери, якщо їх навісити на цей метод (де юзається parent::getMetaTitle())
     {
         $seoFilterPattern = $this->getSeoFilterPattern();
         $filterAutoMeta = $this->getFilterAutoMeta();
@@ -188,7 +188,7 @@ class CategoryMetadataHelper extends CommonMetadataHelper
 
         $metaTitle = $this->matchPriorityMetaTitle($pageTitle, $seoFilterPatternMetaTitle, $filterAutoMetaTitle, $this->category->meta_title);
 
-        // Добавим номер страницы к тайтлу
+        // Додамо номер сторінки до тайтлу
         if ((int)$this->currentPageNum > 1 && $this->isAllPages !== true) {
             /** @var FrontTranslations $translations */
             $translations = $this->SL->getService(FrontTranslations::class);
@@ -379,11 +379,11 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                 }
             }
 
-            //Если паттерн свойство+свойство
+            //Якщо патерн властивість+властивість
             if (!empty($aliasesValuesFilter['feature_value_id']) && count($aliasesValuesFilter['feature_value_id']) == 2) {
                 
                 $featureIdsInPatternSettingsOrder = [];
-                //достаем порядок свойств в шаблонах в админке
+                //дістаємо порядок властивостей у шаблонах в адмінці
                 if ($seoFilterPattern = $this->getSeoFilterPattern()) {
                     $featureIdsInPatternSettingsOrder[] = $seoFilterPattern->feature_id;
                     $featureIdsInPatternSettingsOrder[] = $seoFilterPattern->second_feature_id;
@@ -394,21 +394,21 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                     $featuresAliasesForSelected[$fv->feature_id][$fv->variable] = $fv->value;
                 }
 
-                //получим для них все алиасы значения
+                //отримаємо для них усі аліаси значення
                 $aliasesValuesForSelected = [];
                 foreach ($featuresValuesAliasesValuesEntity->find($aliasesValuesFilter) as $ov) {
                     $aliasesValuesForSelected[$ov->variable][$ov->feature_id] = $ov->value;
                 }
 
-                //необходимо заполнить алиасы свойств и их значений в правильном порядке
+                //необхідно заповнити аліаси властивостей та їхніх значень у правильному порядку
                 if ($aliasesValuesForSelected) {
                     $counter = '';
                     foreach ($featureIdsInPatternSettingsOrder as $featureId) {
-                        //заполняем алиасы свойств
+                        //заповнюємо аліаси властивостей
                         foreach ($featuresAliasesForSelected[$featureId] as $type => $value) {
                             $this->parts['{$f_alias_'.$type.$counter.'}'] = $value ?? '';
                         }
-                        //заполняем алиасы значений
+                        //заповнюємо аліаси значень
                         foreach ($aliasesValuesForSelected as $type => $values) {
                             $this->parts['{$o_alias_'.$type.$counter.'}'] = $values[$featureId] ?? '';
                         }
@@ -416,12 +416,12 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                     }
                 }
             } else {
-                //Если только одно значение одного свойства
+                //Якщо лише одне значення однієї властивості
                 foreach ($featuresAliasesValuesEntity->find(['feature_id'=>$featuresIds]) as $fv) {
                     $this->parts['{$f_alias_'.$fv->variable.'}'] = $fv->value;
                 }
 
-                //получим для него все алиасы значения
+                //отримаємо для нього всі аліаси значення
                 foreach ($featuresValuesAliasesValuesEntity->find($aliasesValuesFilter) as $ov) {
                     $this->parts['{$o_alias_'.$ov->variable.'}'] = $ov->value;
                 }
@@ -510,14 +510,14 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                 $featureId = array_key_first($this->metaArray['features_values']);
                 $feature = $featuresEntity->get((int)$featureId);
 
-                // Определяем какой шаблон брать по умолчанию, для категории + определенное свойство, или категории и любое свойство
+                // Визначаємо, який шаблон брати за замовчуванням, для категорії + певна властивість, або категорії та будь-яка властивість
                 if (isset($seoFilterPatterns['default_brand_feature_' . $feature->id])) {
                     $this->seoFilterPattern = $seoFilterPatterns['default_brand_feature_' . $feature->id];
                 } elseif (isset($seoFilterPatterns['default_brand_feature'])) {
                     $this->seoFilterPattern = $seoFilterPatterns['default_brand_feature'];
                 }
 
-                // Определяем какой шаблон брать, для категории + определенное свойство, или категории и любое свойство
+                // Визначаємо, який шаблон брати, для категорії + певна властивість, або категорії та будь-яка властивість
                 if (isset($seoFilterPatterns['brand_feature_' . $feature->id])) {
                     $this->seoFilterPattern = $seoFilterPatterns['brand_feature_' . $feature->id];
                 } elseif (isset($seoFilterPatterns['brand_feature']) && !isset($seoFilterPatterns['default_brand_feature_' . $feature->id])) {
@@ -546,14 +546,14 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                 $featureId = array_key_first($this->metaArray['features_values']);
                 $feature = $featuresEntity->get((int)$featureId);
 
-                // Определяем какой шаблон брать по умолчанию, для категории + определенное свойство, или категории и любое свойство
+                // Визначаємо, який шаблон брати за замовчуванням, для категорії + певна властивість, або категорії та будь-яка властивість
                 if (isset($seoFilterPatterns['default_feature_' . $feature->id])) {
                     $this->seoFilterPattern = $seoFilterPatterns['default_feature_' . $feature->id];
                 } elseif (isset($seoFilterPatterns['default_feature'])) {
                     $this->seoFilterPattern = $seoFilterPatterns['default_feature'];
                 }
 
-                // Определяем какой шаблон брать, для категории + определенное свойство, или категории и любое свойство
+                // Визначаємо, який шаблон брати, для категорії + певна властивість, або категорії та будь-яка властивість
                 if (isset($seoFilterPatterns['feature_' . $feature->id])) {
                     $this->seoFilterPattern = $seoFilterPatterns['feature_' . $feature->id];
                 } elseif (isset($seoFilterPatterns['feature']) && !isset($seoFilterPatterns['default_feature_' . $feature->id])) {
@@ -582,8 +582,8 @@ class CategoryMetadataHelper extends CommonMetadataHelper
 
                     $features = $featuresEntity->find(['id'=>$featuresIds]);
                     $this->featuresPlusFeaturesIds = [];
-                    // Определяем какой шаблон брать по умолчанию, а так же порядок id свойств, для категории + определенное свойство + определенное свойство,
-                    // либо +определенное свойство +любое, либо любое+
+                    // Визначаємо, який шаблон брати за замовчуванням, а також порядок id властивостей, для категорії + певна властивість + певна властивість,
+                    // або +певна властивість +будь-яка, або будь-яка+
                     $isDefaultSpecificFeature = false;
                     if (isset($seoFilterPatterns['default_feature_feature_' . $features[0]->id.'_'.$features[1]->id])) {
                         $this->seoFilterPattern = $seoFilterPatterns['default_feature_feature_' . $features[0]->id.'_'.$features[1]->id];
@@ -606,8 +606,8 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                         $this->featuresPlusFeaturesIds = [$features[0]->id, $features[1]->id];
                     }
 
-                    // Определяем какой шаблон брать, а так же порядок id свойств, для категории + определенное свойство + определенное свойство,
-                    // либо +определенное свойство +любое, либо любое+любое
+                    // Визначаємо, який шаблон брати, а також порядок id властивостей, для категорії + певна властивість + певна властивість,
+                    // або +певна властивість +будь-яка, або будь-яка+будь-яка
                     if (isset($seoFilterPatterns['feature_feature_' . $features[0]->id.'_'.$features[1]->id])) {
                         $this->seoFilterPattern = $seoFilterPatterns['feature_feature_' . $features[0]->id.'_'.$features[1]->id];
                         $this->featuresPlusFeaturesIds = [$features[0]->id, $features[1]->id];
@@ -620,7 +620,7 @@ class CategoryMetadataHelper extends CommonMetadataHelper
                     } elseif (isset($seoFilterPatterns['feature_feature_' . $features[1]->id])) {
                         $this->seoFilterPattern = $seoFilterPatterns['feature_feature_' . $features[1]->id];
                         $this->featuresPlusFeaturesIds = [$features[1]->id, $features[0]->id];
-                    //по умолчанию приоритет за конкретным свойством
+                    //за замовчуванням пріоритет за конкретною властивістю
                     } elseif (isset($seoFilterPatterns['feature_feature']) && !$isDefaultSpecificFeature) {
                         $this->seoFilterPattern = $seoFilterPatterns['feature_feature'];
                         $this->featuresPlusFeaturesIds = [$features[0]->id, $features[1]->id];

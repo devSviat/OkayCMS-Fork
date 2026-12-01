@@ -119,34 +119,34 @@ class RouterCacheEntity extends Entity
     }
 
     /**
-     * Метод удаляет неактуальный кеш, нужно вызывать при удалении или обновлении категорий или товаров
+     * Метод видаляє неактуальний кеш, потрібно викликати при видаленні або оновленні категорій чи товарів
      * 
      * @return bool
      */
     public function deleteWrongCache()
     {
-        // Удаляем ненужный кеш товаров
+        // Видаляємо непотрібний кеш товарів
         $sql = $this->queryFactory->newSqlQuery();
         $sql->setStatement("DELETE r FROM " . self::getTable() . " AS r 
             LEFT JOIN " . ProductsEntity::getTable() . " AS p ON p.url=r.url AND r.type='product'
             WHERE r.type='product' AND p.id IS NULL")
             ->execute();
 
-        // Удаляем ненужный кеш категорий
+        // Видаляємо непотрібний кеш категорій
         $sql = $this->queryFactory->newSqlQuery();
         $sql->setStatement("DELETE r FROM " . self::getTable() . " AS r 
             LEFT JOIN " . CategoriesEntity::getTable() . " AS c ON c.url=r.url AND r.type='category'
             WHERE r.type='category' AND c.id IS NULL")
             ->execute();
 
-        // Удаляем ненужный кеш категорий блога
+        // Видаляємо непотрібний кеш категорій блогу
         $sql = $this->queryFactory->newSqlQuery();
         $sql->setStatement("DELETE r FROM " . self::getTable() . " AS r 
             LEFT JOIN " . BlogCategoriesEntity::getTable() . " AS c ON c.url=r.url AND r.type='blog_category'
             WHERE r.type='blog_category' AND c.id IS NULL")
             ->execute();
 
-        // Удаляем ненужный кеш блога
+        // Видаляємо непотрібний кеш блогу
         $sql = $this->queryFactory->newSqlQuery();
         $sql->setStatement("DELETE r FROM " . self::getTable() . " AS r 
             LEFT JOIN " . BlogEntity::getTable() . " AS c ON c.url=r.url AND r.type='post'

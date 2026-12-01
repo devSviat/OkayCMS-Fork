@@ -41,7 +41,7 @@ $modules->startEnabledModules();
 
 $modules->registerSmartyPlugins();
 
-// Кеширование нам не нужно
+// Кешування нам не потрібне
 /** @var Response $response */
 $response = $DI->get(Response::class);
 $response->addHeader('Cache-Control: no-cache, must-revalidate');
@@ -61,7 +61,7 @@ if (empty($manager->id)) {
 $design->setTemplatesDir('backend/design/js/admintooltip');
 $design->setCompiledDir('backend/design/compiled');
 
-// Перевод админки
+// Переклад адмінки
 $backendTranslations = $DI->get(BackendTranslations::class);
 $backendTranslations->initTranslations($manager->lang);
 $design->assign('btr', $backendTranslations);

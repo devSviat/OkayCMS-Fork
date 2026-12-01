@@ -26,7 +26,7 @@ class BannerAdmin extends IndexAdmin
         $brands     = $brandsEntity->find();
         $pages      = $pagesEntity->find();
 
-        /*Принимаем данные о группе баннеров*/
+        /*Приймаємо дані про групу банерів*/
         if ($this->request->method('POST')) {
 
             $banner = $bannersRequest->postBanner();
@@ -34,7 +34,7 @@ class BannerAdmin extends IndexAdmin
                 $this->design->assign('message_error', 'shortcode_exists');
             } else {
                 if (empty($banner->id)) {
-                    /*Добавляем/обновляем группу баннеров*/
+                    /*Додаємо/оновлюємо групу банерів*/
                     $preparedBanner = $bannersHelper->prepareAdd($banner);
                     $banner->id = $bannersHelper->add($preparedBanner);
                     $this->postRedirectGet->requireAdded($banner->id);
@@ -51,7 +51,7 @@ class BannerAdmin extends IndexAdmin
         } else {
             $bannerId = $this->request->get('id', 'integer');
 
-            // Если пришли с меню быстрого редактирования
+            // Якщо прийшли з меню швидкого редагування
             if ($bannerSlideId = $this->request->get('banner_slide_id')) {
                 [$bannerId, $slideId] = explode(':', $bannerSlideId);
             }

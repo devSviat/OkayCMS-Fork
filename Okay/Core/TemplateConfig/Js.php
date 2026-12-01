@@ -9,8 +9,8 @@ class Js extends Common
     protected $defer = false;
 
     /**
-     * Установка скрипту флага defer.
-     * defer будет добавлен в случае individual = true
+     * Встановлення скрипту прапора defer.
+     * defer буде додано у випадку individual = true
      * @param bool $defer
      * @return $this
      */

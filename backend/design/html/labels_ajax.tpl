@@ -1,4 +1,4 @@
-{*Вывод меток*}
+{*Виведення міток*}
 {if $smarty.get.controller == "OrderAdmin"}
     {foreach $order_labels as $l}
         <span class="tag font-xs" style="background-color:#{$l->color|escape};" >{$l->name|escape}</span>

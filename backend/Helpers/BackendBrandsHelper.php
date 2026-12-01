@@ -173,10 +173,10 @@ class BackendBrandsHelper
 
     public function moveToPage($ids, $targetPage, $filter)
     {
-        // Сразу потом откроем эту страницу
+        // Одразу потім відкриємо цю сторінку
         $filter['page'] = $targetPage;
 
-        // До какого бренда перемещать
+        // До якого бренду переміщувати
         $limit = $filter['limit']*($targetPage-1);
         if ($targetPage > $this->request->get('page', 'integer')) {
             $limit += count($ids)-1;
@@ -191,7 +191,7 @@ class BackendBrandsHelper
         $targetBrand = array_pop($tmp);
         $targetPosition = $targetBrand->position;
 
-        // Если вылезли за последний бренд - берем позицию последнего бренда в качестве цели перемещения
+        // Якщо вийшли за останній бренд - беремо позицію останнього бренду як ціль переміщення
         if ($targetPage > $this->request->get('page', 'integer') && !$targetPosition) {
 
             $select = $this->queryFactory->newSelect();

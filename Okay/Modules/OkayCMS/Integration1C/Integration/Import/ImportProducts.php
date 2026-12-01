@@ -20,7 +20,7 @@ class ImportProducts extends AbstractImport
      */
     public function import($xmlFile) {
 
-        // Категории и свойства (только в первом запросе пакетной передачи)
+        // Категорії та властивості (лише в першому запиті пакетної передачі)
         if (empty($this->integration1C->getFromStorage('imported_product_num'))) {
             $z = new \XMLReader;
             $z->open($xmlFile);
@@ -34,32 +34,32 @@ class ImportProducts extends AbstractImport
             }
         }
 
-        // Товары
+        // Товари
         $z = new \XMLReader;
         $z->open($xmlFile);
 
         while ($z->read() && $z->name !== 'Товар');
 
-        // Последний товар, на котором остановились
+        // Останній товар, на якому зупинилися
         $lastProductNum = 0;
         if (!empty($this->integration1C->getFromStorage('imported_product_num'))) {
             $lastProductNum = $this->integration1C->getFromStorage('imported_product_num');
         }
 
-        // Номер текущего товара
+        // Номер поточного товару
         $currentProductNum = 0;
 
         while ($z->name === 'Товар') {
             if ($currentProductNum >= $lastProductNum) {
                 $xml = new \SimpleXMLElement($z->readOuterXML());
 
-                // Товары
+                // Товари
                 $this->importProduct($xml);
 
                 $execTime = microtime(true) - $this->integration1C->startTime;
                 if ($execTime+1 >= $this->integration1C->maxExecTime) {
 
-                    // Запоминаем на каком товаре остановились
+                    // Запам'ятовуємо, на якому товарі зупинилися
                     $this->integration1C->setToStorage('imported_product_num', $currentProductNum);
                     
                     $result =  "progress\n";
@@ -127,7 +127,7 @@ class ImportProducts extends AbstractImport
                         'meta_description' => $name,
                     ]);
                 } else {
-                    //Постоянное обновление категорий, проверка на предмет переименования родителськой категории            
+                    //Постійне оновлення категорій, перевірка на предмет перейменування батьківської категорії            
                     $categoriesEntity->update($categoryId, [
                         'parent_id' => $parentId,
                         'name' => $name,
@@ -143,7 +143,7 @@ class ImportProducts extends AbstractImport
 
     /**
      * @param $xml \SimpleXMLElement()
-     * Метод импортирует свойства со справочника
+     * Метод імпортує властивості зі довідника
      */
     protected function importFeatures($xml)
     {
@@ -161,9 +161,9 @@ class ImportProducts extends AbstractImport
         }
 
         foreach ($property as $xmlFeature) {
-            // Если свойство содержит производителя товаров
+            // Якщо властивість містить виробника товарів
             if ((string)$xmlFeature->Наименование == $this->integration1C->brandOptionName) {
-                // Запомним в сессии Ид свойства с производителем
+                // Запам'ятаємо в сесії Ід властивості з виробником
                 $this->integration1C->setToStorage('brand_option_id', strval($xmlFeature->Ид));
                
                 if ($xmlFeature->ТипЗначений == 'Справочник') {
@@ -175,9 +175,9 @@ class ImportProducts extends AbstractImport
                     $this->integration1C->setToStorage('brand_option_id', strval($xmlFeature->Ид));
                 }
             } else {
-                // Иначе обрабатываем как обычной свойство товара
+                // Інакше обробляємо як звичайну властивість товару
                 
-                // Проверяем существует ли свойство не по наименованию, а по коду 1С
+                // Перевіряємо, чи існує властивість не за найменуванням, а за кодом 1С
                 $select = $this->integration1C->queryFactory->newSelect();
                 $select->cols(['id'])
                     ->from('__features')
@@ -186,9 +186,9 @@ class ImportProducts extends AbstractImport
 
                 $this->integration1C->db->query($select);
                 $featureId = $this->integration1C->db->result('id');
-                // По умолчанию свойство АКТИВИРУЕМ для фильтра
+                // За замовчуванням властивість АКТИВУЄМО для фільтра
                 if (empty($featureId)) {
-                    // Добавляем свойство и Код 1С
+                    // Додаємо властивість і Код 1С
                     $featureId = $featuresEntity->add([
                         'name' => strval($xmlFeature->Наименование),
                         'external_id' => strval($xmlFeature->Ид),
@@ -203,7 +203,7 @@ class ImportProducts extends AbstractImport
                 $param = "features_".strval($xmlFeature->Ид);
                 $this->integration1C->setToStorage($param, $featureId);
                 
-                // Разбираем значения свойств
+                // Розбираємо значення властивостей
                 if ($xmlFeature->ТипЗначений == 'Справочник' && !empty($xmlFeature->ВариантыЗначений->Справочник)) {
                     foreach ($xmlFeature->ВариантыЗначений->Справочник as $val) {
                         $value = (string)$val->Значение;
@@ -237,7 +237,7 @@ class ImportProducts extends AbstractImport
         
         $xmlProduct->Наименование = trim($xmlProduct->Наименование);
 
-        //  Id товара и варианта (если есть) по 1С
+        //  Id товару та варіанта (якщо є) за 1С
         @[$product1cId, $variant1cId] = explode('#', $xmlProduct->Ид);
         if (empty($variant1cId)) {
             $variant1cId = '';
@@ -250,7 +250,7 @@ class ImportProducts extends AbstractImport
             }
         }
         
-        // Не будем парсить все, что не товар (чтобы исключить услуги типа "Доставка" и подобные...)
+        // Не будемо парсити все, що не товар (щоб виключити послуги типу "Доставка" та подібні...)
         if ($this->integration1C->importProductsOnly === true && isset($properties['ТипНоменклатуры']) && $properties['ТипНоменклатуры'] != 'Товар') {
             return;
         }
@@ -263,7 +263,7 @@ class ImportProducts extends AbstractImport
             }
         }
 
-        // Подгатавливаем вариант
+        // Підготовлюємо варіант
         $variantId = null;
         $variant = new \stdClass;
         $values = [];
@@ -276,13 +276,13 @@ class ImportProducts extends AbstractImport
         if (!empty($values)) {
             $variant->name = implode(', ', $values);
         } else {
-            // Нет вариантов товара поэтому сделаем пустым
+            // Немає варіантів товару, тому зробимо порожнім
             $variant->name = '';
         }
         $variant->sku = (string)$xmlProduct->Артикул;
         $variant->external_id = $variant1cId;
 
-        // Ищем товар по внешнему id
+        // Шукаємо товар за зовнішнім id
         $select = $this->integration1C->queryFactory->newSelect();
         $select->cols(['id'])
             ->from('__products')
@@ -292,7 +292,7 @@ class ImportProducts extends AbstractImport
         $this->integration1C->db->query($select);
         $productId = $this->integration1C->db->result('id');
         
-        // если не нашли, ищем по артикулу
+        // якщо не знайшли, шукаємо за артикулом
         if (empty($productId) && !empty($variant->sku)) {
             $select = $this->integration1C->queryFactory->newSelect();
             $select->cols([
@@ -324,7 +324,7 @@ class ImportProducts extends AbstractImport
             $variantId = $this->integration1C->db->result('id');
         }
         
-        // Если нужно - удаляем вариант или весь товар
+        // Якщо потрібно - видаляємо варіант або весь товар
         $attributes = $xmlProduct->attributes();
         if ((string)$xmlProduct->Статус == 'Удален' || (string)$attributes['Статус'] == 'Удален') {
             if ($productId !== null && $variantId !== null) {
@@ -336,9 +336,9 @@ class ImportProducts extends AbstractImport
             return;
         }
         
-        // Если такого товара не нашлось
+        // Якщо такого товару не знайшлося
         if (empty($productId)) {
-            // Добавляем товар
+            // Додаємо товар
             $description = '';
             if (!empty($xmlProduct->Описание)) {
                 $description = (string)$xmlProduct->Описание;
@@ -347,7 +347,7 @@ class ImportProducts extends AbstractImport
             $url = $this->integration1C->translit->translit((string)$xmlProduct->Наименование);
             $url = str_replace('.', '', $url);
 
-            // Делаем урлы уникальными
+            // Робимо урли унікальними
             while ($productsEntity->col('url')->findOne(['url' => $url])) {
                 if (preg_match('/(.+)?_([0-9]+)$/', $url, $parts)) {
                     $url = $parts[1].'_'.($parts[2]+1);
@@ -368,18 +368,18 @@ class ImportProducts extends AbstractImport
                 'visible' => 1,
             ]);
 
-            // Добавляем товар в категории
+            // Додаємо товар у категорії
             if (!empty($productsCategoriesIds)) {
                 foreach ($productsCategoriesIds as $categoryId) {
                     $categoriesEntity->addProductCategory($productId, $categoryId);
                 }
             }
 
-            // Импортируем изображения
+            // Імпортуємо зображення
 
         } else {
 
-            // Обновляем товар
+            // Оновлюємо товар
             if ($this->integration1C->fullUpdate === true) {
                 $p = new \stdClass();
                 if (!empty($xmlProduct->Описание)) {
@@ -396,7 +396,7 @@ class ImportProducts extends AbstractImport
 
                 $productsEntity->update($productId, $p);
 
-                // Обновляем категории товара
+                // Оновлюємо категорії товару
                 if (!empty($productsCategoriesIds) && !empty($productId)) {
                     $categoriesEntity->deleteProductCategory($productId);
                     foreach ($productsCategoriesIds as $categoryId) {
@@ -406,17 +406,17 @@ class ImportProducts extends AbstractImport
             }
         }
         
-        // Импортируем изображения
+        // Імпортуємо зображення
         $this->importImages($xmlProduct, $productId);
 
-        // Определяем откуда читать единицы измерения
+        // Визначаємо, звідки читати одиниці виміру
         if (!$variant->units = (string)$xmlProduct->БазоваяЕдиница) {
             $attributes = $xmlProduct->БазоваяЕдиница->attributes();
             $param = "units_" . strval($attributes['Код']);
             $variant->units = $this->integration1C->getFromStorage($param);
         }
         
-        // Если не найден вариант, добавляем вариант один к товару
+        // Якщо не знайдено варіант, додаємо один варіант до товару
         if (empty($variantId)) {
             $variant->product_id = $productId;
             $variant->stock = 0;
@@ -425,22 +425,22 @@ class ImportProducts extends AbstractImport
             $variantsEntity->update($variantId, $variant);
         }
 
-        // Определяем основную категорию товара
+        // Визначаємо основну категорію товару
         $mainCategoryId = reset($productsCategoriesIds);
         
-        // Свойства товара
+        // Властивості товару
         if (isset($xmlProduct->ЗначенияСвойств->ЗначенияСвойства)) {
-            // Импортируем значения свойств товара
+            // Імпортуємо значення властивостей товару
             $this->importProductFeatures($productId, $mainCategoryId, $xmlProduct->ЗначенияСвойств->ЗначенияСвойства);
         }
         
         $mainInfo = [];
-        // Указываем бренд товара
+        // Вказуємо бренд товару
         if (isset($xmlProduct->Изготовитель->Наименование)) {
 
             $brandName = strval($xmlProduct->Изготовитель->Наименование);
-            // Добавим бренд
-            // Найдем его по имени
+            // Додамо бренд
+            // Знайдемо його за назвою
             $select = $this->integration1C->queryFactory->newSelect();
             $select->cols(['id'])
                 ->from('__brands')
@@ -452,7 +452,7 @@ class ImportProducts extends AbstractImport
                 $url = $this->integration1C->translit->translitAlpha($brandName);
                 $url = str_replace('.', '', $url);
 
-                // Делаем урлы уникальными
+                // Робимо урли унікальними
                 while ($brandsEntity->col('url')->findOne(['url' => $url])) {
                     if (preg_match('/(.+)?_([0-9]+)$/', $url, $parts)) {
                         $url = $parts[1].'_'.($parts[2]+1);
@@ -461,7 +461,7 @@ class ImportProducts extends AbstractImport
                     }
                 }
                 
-                // Создадим, если не найден
+                // Створимо, якщо не знайдено
                 $brandId = $brandsEntity->add([
                     'name' => $brandName,
                     'meta_title' => $brandName,
@@ -519,7 +519,7 @@ class ImportProducts extends AbstractImport
                     $this->importProductFeatureValues($xml_option, $featureId, $productId);
                 }
             }
-            // Если свойство оказалось названием бренда
+            // Якщо властивість виявилася назвою бренда
             elseif ($this->integration1C->getFromStorage('brand_option_id') !== null && !empty($xml_option->Значение) && $this->integration1C->getFromStorage('brand_option_id') == strval($xml_option->Ид)) {
                 
                 $param = "brand_option_id_".strval($xml_option->Ид)."_".strval($xml_option->Значение);
@@ -529,9 +529,9 @@ class ImportProducts extends AbstractImport
                     $brandName = strval($xml_option->Значение);
                 }
                 
-                // Если мы не запомнили такого бренда ранее, проверим его в базе
+                // Якщо ми не запам'ятали такого бренда раніше, перевіримо його в базі
                 if (($brandId = $this->integration1C->getFromStorage('brands' . $brandName)) === null) {
-                    // Найдем его по имени
+                    // Знайдемо його за назвою
                     $select = $this->integration1C->queryFactory->newSelect();
                     $select->cols(['id'])
                         ->from('__brands')
@@ -543,7 +543,7 @@ class ImportProducts extends AbstractImport
                         $url = $this->integration1C->translit->translitAlpha($brandName);
                         $url = str_replace('.', '', $url);
 
-                        // Делаем урлы уникальными
+                        // Робимо урли унікальними
                         while ($brandsEntity->col('url')->findOne(['url' => $url])) {
                             if (preg_match('/(.+)?_([0-9]+)$/', $url, $parts)) {
                                 $url = $parts[1].'_'.($parts[2]+1);
@@ -552,7 +552,7 @@ class ImportProducts extends AbstractImport
                             }
                         }
                         
-                        // Создадим, если не найден
+                        // Створимо, якщо не знайдено
                         $brandId = $brandsEntity->add([
                             'name' => $brandName,
                             'meta_title' => $brandName,
@@ -563,7 +563,7 @@ class ImportProducts extends AbstractImport
                         ]);
                     }
 
-                    // Запомним бренд для следующих товаров
+                    // Запам'ятаємо бренд для наступних товарів
                     $this->integration1C->setToStorage('brands' . $brandName, $brandId);
                 }
                 if (!empty($brandId)) {
@@ -617,7 +617,7 @@ class ImportProducts extends AbstractImport
      * @param string $valueGuid
      * @return int|null
      * @throws \Exception
-     * Метод проверяет существование значения свойства, и возвращает его id или создает новое значение
+     * Метод перевіряє існування значення властивості та повертає його id або створює нове значення
      */
     private function getFeatureValueId($featureId, $value, $valueGuid = null)
     {
@@ -641,15 +641,15 @@ class ImportProducts extends AbstractImport
         $valueId = null;
         $translit = $this->integration1C->translit->translitAlpha($value);
 
-        // Ищем значение с таким транслитом
+        // Шукаємо значення з таким транслітом
         if ($fvId = $featuresValuesEntity->col('id')->findOne(['feature_id'=>$featureId, 'translit' => $translit])) {
             $valueId = $fvId;
         }
 
-        // Если нет, тогда добавим значение
+        // Якщо немає, тоді додамо значення
         if (empty($valueId)) {
             
-            // Определяем нужно ли делать занчение индексируемым
+            // Визначаємо, чи потрібно робити значення індексованим
             $toIndex = $featuresEntity->cols(['to_index_new_value'])->get((int)$featureId)->to_index_new_value;
             
             $featureValue = new \stdClass();
@@ -680,7 +680,7 @@ class ImportProducts extends AbstractImport
         
         $position = 0;
         $imagesIds = [];
-        // Обновляем основное изображение товара
+        // Оновлюємо основне зображення товару
         if (isset($xmlProduct->ОсновнаяКартинка)) {
             $image = (string)$xmlProduct->ОсновнаяКартинка;
             if (!empty($image) && is_file($this->integration1C->getTmpDir() . $image) && is_writable($this->integration1C->config->original_images_dir)) {
@@ -704,7 +704,7 @@ class ImportProducts extends AbstractImport
             }
         }
 
-        // Обновляем изображение товара
+        // Оновлюємо зображення товару
         if (isset($xmlProduct->Картинка)) {
             foreach ($xmlProduct->Картинка as $img) {
                 $image = (string)$img;

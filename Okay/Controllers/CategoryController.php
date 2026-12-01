@@ -43,7 +43,7 @@ class CategoryController extends AbstractController
             return false;
         }
 
-        //метод можно расширять и отменить дальнейшую логику работы контроллера
+        //метод можна розширювати і скасувати подальшу логіку роботи контролера
         if (($setCategory = $categoriesHelper->setCatalogCategory($category)) !== null) {
             return $setCategory;
         }
@@ -68,12 +68,12 @@ class CategoryController extends AbstractController
 
         $productsSort = $catalogHelper->getProductsSort($filtersUrl);
 
-        //  добавляем оглавление в описании категории блога
+        //  додаємо зміст в описі категорії блогу
         if ($category->show_table_content && !empty($category->description)) {
             $result = $categoriesHelper->getTableOfContent($category->description);
             $category->description = $result[0];
 
-            // Выводим оглавление только если там более трех пунктов
+            // Виводимо зміст лише якщо там більше трьох пунктів
             if (count($result[1]) >= 2) {
                 $this->design->assign('table_of_content', $result[1]);
             }
@@ -86,7 +86,7 @@ class CategoryController extends AbstractController
          
         $metaArray = $filterHelper->getMetaArray($filtersUrl);
 
-        // Если в строке есть параметры которые не должны быть в фильтре, либо параметры с другой категории, бросаем 404
+        // Якщо в рядку є параметри, яких не має бути у фільтрі, або параметри з іншої категорії, кидаємо 404
         if (!empty($metaArray['features_values'])
             && array_intersect_key($metaArray['features_values'], $catalogFeatures) !== $metaArray['features_values']
             || !empty($metaArray['brand'])
@@ -105,7 +105,7 @@ class CategoryController extends AbstractController
                 $category
             );
         } else {
-            // если включена отложенная загрузка фильтров, установим отдельно возможные значения свойств
+            // якщо ввімкнено відкладене завантаження фільтрів, встановимо окремо можливі значення властивостей
             $catalogFeatures = $catalogHelper->setDeferredAvailableFeatures($productsFilter, $catalogFeatures);
         }
 
@@ -120,7 +120,7 @@ class CategoryController extends AbstractController
             return false;
         }
 
-        // Товары
+        // Товари
         $products = $productsHelper->getList($productsFilter, $productsSort);
         $products = $productsHelper->attachDescriptionByTemplate($products);
         $this->design->assign('products', $products);
@@ -232,7 +232,7 @@ class CategoryController extends AbstractController
                          $filtersUrl = ''
     ) {
 
-        // Если ленивая отложенная загрузка фильтра отключена, этот метод должен давать 404
+        // Якщо лінива відкладене завантаження фільтра вимкнено, цей метод має давати 404
         if (!$this->settings->get('deferred_load_features')) {
             return false;
         }

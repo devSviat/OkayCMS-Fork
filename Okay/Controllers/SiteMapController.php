@@ -15,8 +15,8 @@ class SiteMapController extends AbstractController
         chdir(dirname(__DIR__, 2));
 
         /*
-         * параметры с крона в виде key=val
-         * доступные пары:
+         * параметри з крону у вигляді key=val
+         * доступні пари:
          * root_url=http://domain.com
          *
          * Файли пишуться лише з CLI: браузеру sitemap завжди віддається відповіддю.

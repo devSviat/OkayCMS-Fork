@@ -4,7 +4,7 @@
     {$meta_title = $btr->language_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         {if !$language->id}
@@ -15,7 +15,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -40,7 +40,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -61,7 +61,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="id" value="{$language->id|escape}"/>

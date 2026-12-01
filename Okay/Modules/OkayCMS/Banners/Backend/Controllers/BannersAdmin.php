@@ -41,17 +41,17 @@ class BannersAdmin extends IndexAdmin
             if (is_array($ids)) {
                 switch ($this->request->post('action')) {
                     case 'disable': {
-                        /*Выключаем группы баннеров*/
+                        /*Вимикаємо групи банерів*/
                         $bannersEntity->update($ids, ['visible' => 0]);
                         break;
                     }
                     case 'enable': {
-                        /*Включаем группы баннеров*/
+                        /*Вмикаємо групи банерів*/
                         $bannersEntity->update($ids, ['visible' => 1]);
                         break;
                     }
                     case 'delete': {
-                        /*Удаляем группы баннеров*/
+                        /*Видаляємо групи банерів*/
                         $bannersEntity->delete($ids);
                         break;
                     }

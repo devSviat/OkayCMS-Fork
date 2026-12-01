@@ -8,9 +8,9 @@ trait entityInfo
 {
 
     /**
-     * Метод возвращает все поля сущности, за исключением переданных
+     * Метод повертає всі поля сутності, за винятком переданих
      * 
-     * @var array $excludedFields поля, которые нужно исключить
+     * @var array $excludedFields поля, які потрібно виключити
      * @return array
      */
     final public static function getDifferentFields($excludedFields)
@@ -26,7 +26,7 @@ trait entityInfo
     }
 
     /**
-     * Метод возвращает все зарегистрированные поля сущности
+     * Метод повертає всі зареєстровані поля сутності
      * 
      * @return array
      */
@@ -80,7 +80,7 @@ trait entityInfo
     }
 
     /**
-     * Метод добавляет новые столбцы для сортировки по умолчанию или переопределяет полностью переменную сортировки по умолчанию у сущности
+     * Метод додає нові стовпці для сортування за замовчуванням або повністю перевизначає змінну сортування за замовчуванням у сутності
      *
      * @var array $newOrderFields
      * @var bool $redefine
@@ -164,7 +164,7 @@ trait entityInfo
     final public static function addField($name)
     {
         if (!in_array($name, static::getFields())) {
-            // Если это поле отмечено как ленговое, но его регистрируют как не ленговое, удалим его из ленговых
+            // Якщо це поле позначене як мовне, але його реєструють як немовне, видалимо його з мовних
             if (in_array($name, static::getLangFields())) {
                 $langFields = static::getLangFields();
                 unset($langFields[array_search($name, $langFields)]);
@@ -184,7 +184,7 @@ trait entityInfo
     final public static function addLangField($name)
     {
         if (!in_array($name, static::getLangFields())) {
-            // Если это поле отмечено как не ленговое, но его регистрируют как ленговое, удалим его из не ленговых
+            // Якщо це поле позначене як немовне, але його реєструють як мовне, видалимо його з немовних
             if (in_array($name, static::getFields())) {
                 $fields = static::getFields();
                 unset($fields[array_search($name, $fields)]);

@@ -35,7 +35,7 @@ class NPApiHelper
     }
 
     /**
-     * Метод достает типы отделений из API Новой Почты
+     * Метод дістає типи відділень з API Нової Пошти
      * @return NPWarehouseTypeDTO[]
      */
     public function getWarehouseTypes(): array

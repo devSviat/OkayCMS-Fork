@@ -104,12 +104,12 @@ class BackendCurrenciesHelper
 
     public function recalculateCurrencies($currencies)
     {
-        // Пересчитать курсы
+        // Перерахувати курси
         $oldCurrency = $this->currenciesEntity->getMainCurrency();
         $newCurrency = reset($currencies);
         if (!empty($oldCurrency) && $oldCurrency->id != $newCurrency->id) {
             $coef = $newCurrency->rate_from/$newCurrency->rate_to;
-            /*Пересчет цен по курсу валюты*/
+            /*Перерахунок цін за курсом валюти*/
             if ($this->request->post('recalculate') == 1) {
                 $sql = $this->queryFactory->newSqlQuery();
                 $sql->setStatement("UPDATE ".VariantsEntity::getTable()." SET price=price*{$coef}, compare_price=compare_price*{$coef} where currency_id=0");

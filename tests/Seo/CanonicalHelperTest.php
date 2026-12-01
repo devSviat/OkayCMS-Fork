@@ -44,13 +44,13 @@ class CanonicalHelperTest extends TestCase
     #[DataProvider('getCatalogPaginationFeaturesBrandsFilterDataProvider')]
     public function testGetCatalogCanonicalDataExecutor(array $canonicalSettings, $page, array $featuresFilter, array $brandsFilter, $expectedResult)
     {
-        // Т.к. метод приватный, доступ к нему получаем через рефлексию
+        // Оскільки метод приватний, доступ до нього отримуємо через рефлексію
         $reflector = new \ReflectionClass(CanonicalHelper::class);
         $method = $reflector->getMethod('getCatalogCanonicalDataExecutor');
 
         $canonicalHelper = $this->makeCanonicalHelper();
 
-        // Передаем нужные настройки в наш класс
+        // Передаємо потрібні налаштування в наш клас
         call_user_func_array([$canonicalHelper, 'setParams'], $canonicalSettings);
 
         $actualResult = $method->invokeArgs($canonicalHelper, [(string)$page, $featuresFilter, $brandsFilter]);
@@ -68,13 +68,13 @@ class CanonicalHelperTest extends TestCase
     #[DataProvider('getBaseCatalogOtherFiltersPaginationDataProvider')]
     public function testGetBaseCatalogCanonical(array $canonicalSettings, $page, array $otherFilters, $expectedResult)
     {
-        // Т.к. метод приватный, доступ к нему получаем через рефлексию
+        // Оскільки метод приватний, доступ до нього отримуємо через рефлексію
         $reflector = new \ReflectionClass(CanonicalHelper::class);
         $method = $reflector->getMethod('getBaseCatalogCanonicalData');
 
         $canonicalHelper = $this->makeCanonicalHelper();
 
-        // Передаем нужные настройки в наш класс
+        // Передаємо потрібні налаштування в наш клас
         call_user_func_array([$canonicalHelper, 'setParams'], $canonicalSettings);
 
         $actualResult = $method->invokeArgs($canonicalHelper, [(string)$page, $otherFilters]);
@@ -83,7 +83,7 @@ class CanonicalHelperTest extends TestCase
     }
 
     /**
-     * Интеграционный тест, проверяет как сработает полное определение каноникла для категории
+     * Інтеграційний тест, перевіряє, як спрацює повне визначення канонікала для категорії
      * 
      * @param array $canonicalSettings
      * @param $page
@@ -97,7 +97,7 @@ class CanonicalHelperTest extends TestCase
     {
         $canonicalHelper = $this->makeCanonicalHelper();
         
-        // Передаем нужные настройки в наш класс
+        // Передаємо потрібні налаштування в наш клас
         call_user_func_array([$canonicalHelper, 'setParams'], $canonicalSettings);
         
         $actualResult = $canonicalHelper->getCatalogCanonicalData($page, $otherFilters, $featuresFilter, $brandsFilter);
@@ -108,7 +108,7 @@ class CanonicalHelperTest extends TestCase
     public static function getCatalogFeaturesFilterDataProvider() : array
     {
         return [
-            [ // Страница фильтров, в настройках ведет на страницу без фильтра, canonical на страницу без фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку без фільтра, canonical на сторінку без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -116,11 +116,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -137,7 +137,7 @@ class CanonicalHelperTest extends TestCase
                     'feature_2' => null,
                 ],
             ],
-            [ // Страница фильтров, в настройках ведет на страницу фильтра, canonical на страницу фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку фільтра, canonical на сторінку фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -145,11 +145,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -160,7 +160,7 @@ class CanonicalHelperTest extends TestCase
                 [],
                 [],
             ],
-            [ // Страница фильтров, в настройках "отсутствует", canonical на странице отсутствует
+            [ // Сторінка фільтрів, у налаштуваннях "відсутній", canonical на сторінці відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -168,11 +168,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_ABSENT, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -189,7 +189,7 @@ class CanonicalHelperTest extends TestCase
     public static function getCatalogBrandsFilterDataProvider() : array
     {
         return [
-            [ // Страница фильтров, в настройках ведет на страницу без фильтра, canonical на страницу без фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку без фільтра, canonical на сторінку без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -197,11 +197,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -212,7 +212,7 @@ class CanonicalHelperTest extends TestCase
                     'brand' => null,
                 ],
             ],
-            [ // Страница фильтров, в настройках ведет на страницу фильтра, canonical на страницу фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку фільтра, canonical на сторінку фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -220,11 +220,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -233,7 +233,7 @@ class CanonicalHelperTest extends TestCase
                 ],
                 [],
             ],
-            [ // Страница фильтров, в настройках "отсутствует", canonical на странице отсутствует
+            [ // Сторінка фільтрів, у налаштуваннях "відсутній", canonical на сторінці відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -241,11 +241,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_ABSENT, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -260,7 +260,7 @@ class CanonicalHelperTest extends TestCase
     public static function getCatalogFeaturesBrandsFilterDataProvider() : array
     {
         return [
-            [ // Страница фильтров, в настройках ведет на страницу без фильтра и без бренда, canonical на страницу без фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку без фільтра та без бренду, canonical на сторінку без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -268,11 +268,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -292,7 +292,7 @@ class CanonicalHelperTest extends TestCase
                     'feature_2' => null,
                 ],
             ],
-            [ // Страница фильтров, в настройках ведет на страницу фильтра и бренда, canonical на страницу фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку фільтра та бренду, canonical на сторінку фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -300,11 +300,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -320,7 +320,7 @@ class CanonicalHelperTest extends TestCase
                 ],
                 [],
             ],
-            [ // Страница фильтров, в настройках свойств "отсутствует" на страницу бренда, canonical на странице отсутствует
+            [ // Сторінка фільтрів, у налаштуваннях властивостей "відсутній" на сторінку бренду, canonical на сторінці відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -328,11 +328,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_ABSENT, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -348,7 +348,7 @@ class CanonicalHelperTest extends TestCase
                 ],
                 false,
             ],
-            [ // Страница фильтров, в настройках без бренда со свойством, canonical на свойства без бренда
+            [ // Сторінка фільтрів, у налаштуваннях без бренду з властивістю, canonical на властивості без бренду
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -356,11 +356,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -384,7 +384,7 @@ class CanonicalHelperTest extends TestCase
     public static function getCatalogPaginationFeaturesBrandsFilterDataProvider() : array
     {
         return [
-            [ // Страница фильтров и пагинации, в настройках ведет на первую страницу без фильтра, canonical на первую страницу без фильтра
+            [ // Сторінка фільтрів і пагінації, у налаштуваннях веде на першу сторінку без фільтра, canonical на першу сторінку без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -392,11 +392,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 1,
                 [
@@ -417,7 +417,7 @@ class CanonicalHelperTest extends TestCase
                     'feature_2' => null,
                 ],
             ],
-            [ // Страница фильтров и пагинации, в настройках ведет на первую страницу с фильтром, canonical на первую страницу с фильтром
+            [ // Сторінка фільтрів і пагінації, у налаштуваннях веде на першу сторінку з фільтром, canonical на першу сторінку з фільтром
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -425,11 +425,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 1,
                 [
@@ -447,7 +447,7 @@ class CanonicalHelperTest extends TestCase
                     'page' => null,
                 ],
             ],
-            [ // Страница фильтров и пагинации, в настройках ведет на эту страницу с фильтром, canonical на эту страницу с фильтром
+            [ // Сторінка фільтрів і пагінації, у налаштуваннях веде на цю сторінку з фільтром, canonical на цю сторінку з фільтром
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -455,11 +455,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -477,7 +477,7 @@ class CanonicalHelperTest extends TestCase
                     'page' => 'all',
                 ],
             ],
-            [ // Страница фильтров и пагинации, в настройках "отсутствует", canonical отсутствует
+            [ // Сторінка фільтрів і пагінації, у налаштуваннях "відсутній", canonical відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -485,11 +485,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -513,11 +513,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    1, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    1, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -546,11 +546,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    1, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    1, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -580,11 +580,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    1, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    1, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -613,11 +613,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    1, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    1, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [],
@@ -637,7 +637,7 @@ class CanonicalHelperTest extends TestCase
     public static function getBaseCatalogPaginationDataProvider() : array
     {
         return [
-            [ // Страница пагинации, canonical на первую
+            [ // Сторінка пагінації, canonical на першу
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -645,11 +645,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [],
@@ -658,7 +658,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница без пагинации, canonical на каталог
+            [ // Сторінка без пагінації, canonical на каталог
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -666,11 +666,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -678,7 +678,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница без пагинации, в настройках ведет на страницу пагинации, canonical на страницу без пагинации
+            [ // Сторінка без пагінації, у налаштуваннях веде на сторінку пагінації, canonical на сторінку без пагінації
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -686,11 +686,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -698,7 +698,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации, в настройках ведет на страницу пагинации, canonical на страницу пагинации
+            [ // Сторінка пагінації, у налаштуваннях веде на сторінку пагінації, canonical на сторінку пагінації
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -706,11 +706,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [],
@@ -719,7 +719,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации, в настройках ведет на page-all, canonical на страницу пагинации
+            [ // Сторінка пагінації, у налаштуваннях веде на page-all, canonical на сторінку пагінації
                 [
                     CANONICAL_PAGE_ALL, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -727,11 +727,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [],
@@ -740,7 +740,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница без пагинации, в настройках ведет на page-all, canonical на страницу без пагинации
+            [ // Сторінка без пагінації, у налаштуваннях веде на page-all, canonical на сторінку без пагінації
                 [
                     CANONICAL_PAGE_ALL, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -748,11 +748,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -760,7 +760,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации, в настройках "отсутствует", canonical отсутствует
+            [ // Сторінка пагінації, у налаштуваннях "відсутній", canonical відсутній
                 [
                     CANONICAL_ABSENT, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -768,17 +768,17 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 3,
                 [],
                 false,
             ],
-            [ // Страница page-all, в настройках ведет на первую страницу, canonical на первую страницу
+            [ // Сторінка page-all, у налаштуваннях веде на першу сторінку, canonical на першу сторінку
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -786,11 +786,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [],
@@ -799,7 +799,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница page-all, в настройках ведет на page-all, canonical на page-all
+            [ // Сторінка page-all, у налаштуваннях веде на page-all, canonical на page-all
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_CURRENT_PAGE, // page-all
@@ -807,11 +807,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [],
@@ -820,7 +820,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница page-all, в настройках "отсутствует", canonical отсутствует
+            [ // Сторінка page-all, у налаштуваннях "відсутній", canonical відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_ABSENT, // page-all
@@ -828,11 +828,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [],
@@ -844,7 +844,7 @@ class CanonicalHelperTest extends TestCase
     public static function getBaseCatalogOtherFiltersDataProvider() : array
     {
         return [
-            [ // Страница фильтров, в настройках ведет на страницу без фильтра, canonical на страницу без фильтра
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку без фільтра, canonical на сторінку без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -852,11 +852,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -867,7 +867,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница фильтров, в настройках ведет на страницу c фильтром, canonical на страницу с фильтром
+            [ // Сторінка фільтрів, у налаштуваннях веде на сторінку з фільтром, canonical на сторінку з фільтром
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -875,11 +875,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -889,7 +889,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница фильтров, в настройках "отсутствует", canonical отсутствует
+            [ // Сторінка фільтрів, у налаштуваннях "відсутній", canonical відсутній
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -897,11 +897,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -917,11 +917,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    1, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    1, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -941,11 +941,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    0, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    0, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -961,13 +961,13 @@ class CanonicalHelperTest extends TestCase
     }
 
     /**
-     * Тест страницы пагинации результатов фильтрации
+     * Тест сторінки пагінації результатів фільтрації
      * @return array[]
      */
     public static function getBaseCatalogOtherFiltersPaginationDataProvider() : array
     {
         return [
-            [ // Страница пагинации и доп. фильтра, настройках без пагинации без доп. фильтра canonical на первую без фильтра
+            [ // Сторінка пагінації та дод. фільтра, у налаштуваннях без пагінації без дод. фільтра canonical на першу без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -975,11 +975,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [
@@ -991,7 +991,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации и доп. фильтром, в настройках без пагинации с доп. фильтром canonical на без пагинации с доп. фильтром
+            [ // Сторінка пагінації та дод. фільтром, у налаштуваннях без пагінації з дод. фільтром canonical на без пагінації з дод. фільтром
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -999,11 +999,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 5,
                 [
@@ -1014,7 +1014,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации и доп. фильтром, в настройках с пагинацией с доп. фильтром canonical на пагинацию с доп. фильтром
+            [ // Сторінка пагінації та дод. фільтром, у налаштуваннях з пагінацією з дод. фільтром canonical на пагінацію з дод. фільтром
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1022,11 +1022,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 5,
                 [
@@ -1037,7 +1037,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница пагинации и доп. фильтра, в настройках "отсутствует" canonical отсутствует
+            [ // Сторінка пагінації та дод. фільтра, у налаштуваннях "відсутній" canonical відсутній
                 [
                     CANONICAL_ABSENT, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1045,11 +1045,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 5,
                 [
@@ -1057,7 +1057,7 @@ class CanonicalHelperTest extends TestCase
                 ],
                 false,
             ],
-            [ // Страница page-all и доп. фильтра, настройках без пагинации без доп. фильтра canonical на первую без фильтра
+            [ // Сторінка page-all та дод. фільтра, у налаштуваннях без пагінації без дод. фільтра canonical на першу без фільтра
                 [
                     CANONICAL_FIRST_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1065,11 +1065,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -1081,7 +1081,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница page-all и доп. фильтром, в настройках без пагинации с доп. фильтром canonical на без пагинации с доп. фильтром
+            [ // Сторінка page-all та дод. фільтром, у налаштуваннях без пагінації з дод. фільтром canonical на без пагінації з дод. фільтром
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1089,11 +1089,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITH_FILTER, // Catalog other filter
                     CANONICAL_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -1104,7 +1104,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница page-all и доп. фильтром, в настройках с пагинацией с доп. фильтром canonical на page-all с доп. фильтром
+            [ // Сторінка page-all та дод. фільтром, у налаштуваннях з пагінацією з дод. фільтром canonical на page-all з дод. фільтром
                 [
                     CANONICAL_CURRENT_PAGE, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1112,11 +1112,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -1127,7 +1127,7 @@ class CanonicalHelperTest extends TestCase
                     'sort' => null,
                 ],
             ],
-            [ // Страница page-all и доп. фильтра, в настройках "отсутствует" canonical отсутствует
+            [ // Сторінка page-all та дод. фільтра, у налаштуваннях "відсутній" canonical відсутній
                 [
                     CANONICAL_ABSENT, // Catalog pagination
                     CANONICAL_FIRST_PAGE, // page-all
@@ -1135,11 +1135,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -1151,7 +1151,7 @@ class CanonicalHelperTest extends TestCase
     }
     
     /**
-     * Немного кейсов определения каноникла в категории при разных условиях
+     * Декілька кейсів визначення канонікала в категорії за різних умов
      * @return array[]
      */
     public static function getCatalogPaginationFullFiltersDataProvider() : array
@@ -1165,11 +1165,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_WITHOUT_FILTER_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    4, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    4, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -1201,11 +1201,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_FIRST_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    4, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    4, // Загальна максимальна вкладеність фільтра
                 ],
                 'all',
                 [
@@ -1235,11 +1235,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    4, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    4, // Загальна максимальна вкладеність фільтра
                 ],
                 3,
                 [
@@ -1269,11 +1269,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    4, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    4, // Загальна максимальна вкладеність фільтра
                 ],
                 3,
                 [
@@ -1300,11 +1300,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_WITHOUT_FILTER, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -1331,11 +1331,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITHOUT_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -1353,11 +1353,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_ABSENT, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -1379,11 +1379,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [],
@@ -1406,11 +1406,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    1, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    1, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 2,
                 [],
@@ -1438,11 +1438,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    1, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    1, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [],
@@ -1466,11 +1466,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    2, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    2, // Загальна максимальна вкладеність фільтра
                 ],
                 3,
                 [
@@ -1500,11 +1500,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    3, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    3, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [
@@ -1537,11 +1537,11 @@ class CanonicalHelperTest extends TestCase
                     CANONICAL_WITH_FILTER, // Catalog features filter
                     CANONICAL_ABSENT, // Catalog other filter
                     CANONICAL_CURRENT_PAGE, // Catalog filter pagination
-                    2, // Максимальное кол-во брендов
-                    2, // Максимальное кол-во доп. фильтров
-                    2, // Максимальное кол-во разных свойств
-                    2, // Максимальное кол-во значений одного свойства
-                    1, // Общая максимальная вложенность фильтра
+                    2, // Максимальна кількість брендів
+                    2, // Максимальна кількість дод. фільтрів
+                    2, // Максимальна кількість різних властивостей
+                    2, // Максимальна кількість значень однієї властивості
+                    1, // Загальна максимальна вкладеність фільтра
                 ],
                 null,
                 [

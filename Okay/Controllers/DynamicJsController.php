@@ -29,7 +29,7 @@ class DynamicJsController extends AbstractController
             }
 
             if (isset($page['vars'])) {
-                // Передаем глобальные переменные в шаблон
+                // Передаємо глобальні змінні в шаблон
                 foreach ($page['vars'] as $var => $value) {
                     $this->design->assign($var, $value);
                 }
@@ -71,7 +71,7 @@ class DynamicJsController extends AbstractController
             $this->design->assign('front_routes', $this->router->getFrontRoutes());
             
             if (isset($_SESSION['common_js']['vars'])) {
-                // Передаем глобальные переменные в шаблон
+                // Передаємо глобальні змінні в шаблон
                 $jsVars = $_SESSION['common_js']['vars'];
                 
                 foreach ($jsVars as $var=>$value) {

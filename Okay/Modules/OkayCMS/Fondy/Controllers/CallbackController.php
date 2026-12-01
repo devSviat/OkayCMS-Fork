@@ -52,14 +52,14 @@ class CallbackController extends AbstractController
                 if ($paymentInfo === true) {
                     if ($_POST['order_status'] == FondyHelper::ORDER_APPROVED) {
 
-                        // Установим статус оплачен
+                        // Встановимо статус оплачено
                         $ordersEntity->update(intval($order->id), ['paid' => 1]);
 
-                        // Отправим уведомление на email
+                        // Надішлемо повідомлення на email
                         $notify->emailOrderUser(intval($order->id));
                         $notify->emailOrderAdmin(intval($order->id));
 
-                        // Спишем товары
+                        // Спишемо товари
                         $ordersEntity->close(intval($order->id));
                         Response::redirectTo(Router::generateUrl('order', ['url' => $order->url], true));
 

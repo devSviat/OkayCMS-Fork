@@ -15,12 +15,12 @@ class UserGroupsAdmin extends IndexAdmin
         BackendUserGroupsRequest $backendUserGroupsRequest
     ) {
         if ($this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $backendUserGroupsRequest->postCheck();
             if (is_array($ids)) {
                 switch ($backendUserGroupsRequest->postAction()){
                     case 'delete': {
-                        /*Удаление группы пользователей*/
+                        /*Видалення групи користувачів*/
                         $backendUserGroupsHelper->delete($ids);
                         break;
                     }

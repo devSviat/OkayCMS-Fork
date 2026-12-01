@@ -57,7 +57,7 @@ class PurchasesEntity extends Entity
             return false;
         }
         
-        // Не допустить нехватки на складе
+        // Не допустити нестачі на складі
         if (!empty($purchase->variant_id)) {
             $variant = $variantsEntity->get($purchase->variant_id);
         }
@@ -65,7 +65,7 @@ class PurchasesEntity extends Entity
             return false;
         }
         
-        // Если заказ закрыт, нужно обновить склад при изменении покупки
+        // Якщо замовлення закрито, потрібно оновити склад при зміні покупки
         if ($order->closed && !empty($purchase->amount)) {
             if ($oldPurchase->variant_id != $purchase->variant_id) {
                 if (!empty($oldPurchase->variant_id)) {
@@ -139,7 +139,7 @@ class PurchasesEntity extends Entity
             return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());
         }
         
-        // Не допустить нехватки на складе
+        // Не допустити нестачі на складі
         if ($order->closed && !empty($purchase->amount) && !$variant->infinity && $variant->stock<$purchase->amount) {
             return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());
         }
@@ -174,7 +174,7 @@ class PurchasesEntity extends Entity
             $purchase->units = $variant->units;
         }
         
-        // Если заказ закрыт, нужно обновить склад при добавлении покупки
+        // Якщо замовлення закрито, потрібно оновити склад при додаванні покупки
         if ($order->closed && !empty($purchase->amount) && !empty($variant->id)) {
 
             $update = $this->queryFactory->newUpdate();
@@ -213,7 +213,7 @@ class PurchasesEntity extends Entity
                     return false;
                 }
     
-                // Если заказ закрыт, нужно обновить склад при изменении покупки
+                // Якщо замовлення закрито, потрібно оновити склад при зміні покупки
                 if ($order->closed && !empty($purchase->amount)) {
                     $update = $this->queryFactory->newUpdate();
                     $update->table('__variants')

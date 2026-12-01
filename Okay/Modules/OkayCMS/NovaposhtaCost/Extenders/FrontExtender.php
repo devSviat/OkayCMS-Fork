@@ -55,7 +55,7 @@ class FrontExtender implements ExtensionInterface
      * @return array
      * @throws \Exception
      * 
-     * Метод проходится по способам доставки, и подменяет текст стоимости доставки.
+     * Метод проходить по способах доставки та підміняє текст вартості доставки.
      * 
      */
     public function getCartDeliveriesList($deliveries, $cart)
@@ -99,7 +99,7 @@ class FrontExtender implements ExtensionInterface
      * @return array
      * @throws \Exception
      * 
-     * Если у пользователя был ранее заказ, и он был на Новую почту, заполним данными
+     * Якщо у користувача раніше було замовлення і воно було на Нову пошту, заповнимо даними
      */
     public function getDefaultCartData($defaultData, $user)
     {
@@ -155,8 +155,8 @@ class FrontExtender implements ExtensionInterface
      * @param $order
      * @return mixed
      * 
-     * Обновляем стоимость доставки, которая пришла из API.
-     * Важно не забывать что экстендеры работают всегда, и важно проверить что выбран именно наш способ доставки
+     * Оновлюємо вартість доставки, яка прийшла з API.
+     * Важливо не забувати, що екстендери працюють завжди, і важливо перевірити, що обрано саме наш спосіб доставки
      */
     public function setCartDeliveryPrice($result, $delivery, $order)
     {
@@ -190,7 +190,7 @@ class FrontExtender implements ExtensionInterface
      * @param $in
      * @param $order
      * @throws \Exception
-     * Добавляем данные по доставке, для этого заказа
+     * Додаємо дані щодо доставки для цього замовлення
      */
     public function setCartDeliveryDataProcedure($in, $order)
     {
@@ -205,7 +205,7 @@ class FrontExtender implements ExtensionInterface
 
             if ($this->request->post('novaposhta_door_delivery')) {
                 if (!$deliveryData->city_name = $this->request->post('novaposhta_city_name')) {
-                    // Если API заглючило, запомнить хоть что пользователь писал
+                    // Якщо API збоїть, запам'ятати хоч що користувач писав
                     $deliveryData->city_name = $this->request->post('novaposhta_city');
                 }
                 $deliveryData->area_name = $this->request->post('novaposhta_area_name');

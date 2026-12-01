@@ -10,7 +10,7 @@ if (!$managers->access('products', $manager)) {
     exit();
 }
 
-/*Поиск товаров*/
+/*Пошук товарів*/
 $keyword = $request->post('query');
 $keyword = strval(preg_replace('/[^\p{L}\p{Nd}\d\s_\-,.%\"\']/ui', '', $keyword));
 $filter = $request->post('filter');

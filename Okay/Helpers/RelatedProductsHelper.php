@@ -17,8 +17,8 @@ class RelatedProductsHelper
     }
 
     /**
-     * @param RelatedProductsInterface $relatedObjectsEntity экземпляр класса, в котором стоит вызвать метод getRelatedProducts()
-     * @param array $filter аргумент метода getRelatedProducts()
+     * @param RelatedProductsInterface $relatedObjectsEntity екземпляр класу, у якому слід викликати метод getRelatedProducts()
+     * @param array $filter аргумент методу getRelatedProducts()
      * @return mixed|void|null
      * @throws \Exception
      */

@@ -146,7 +146,7 @@
     </header>
     {/if}
 
-    {* Тело сайта *}
+    {* Тіло сайту *}
     <div class="main">
         {* Include module banner *}
         {if !empty($global_banners)}
@@ -157,7 +157,7 @@
             </div>
         {/if}
 
-        {* Контент сайта *}
+        {* Контент сайту *}
         {if $controller == "MainController" || $controller == "CartController" || (!empty($page) && $page->url == '404')}
             <div class="fn_ajax_content">
                 {$content}
@@ -171,7 +171,7 @@
             </div>
         {/if}
 
-        {* Преимущества магазина *}
+        {* Переваги магазину *}
         {if !empty($banner_shortcode_advantage)}
             <div class="container">
                 {$banner_shortcode_advantage}
@@ -179,7 +179,7 @@
         {/if}
     </div>
 
-    {* Кнопка на верх *}
+    {* Кнопка вгору *}
     <div class="fn_to_top to_top"></div>
 
     <div>
@@ -350,10 +350,10 @@
         {include file="mobile_menu.tpl"}
     </div>
 
-    {* Форма обратного звонка *}
+    {* Форма зворотного дзвінка *}
     {include file='callback.tpl'}
     
-    {* Всплывающая корзина *}
+    {* Спливний кошик *}
     {if $route_name != 'cart'}
     <div id="fn_pop_up_cart_wrap" class="popup_animated" style="display: none;">
         <div id="fn_pop_up_cart" class="popup_animated">
@@ -362,7 +362,7 @@
     </div>
     {/if}
 
-    {* Уведомления о добавление в сравнение *}
+    {* Сповіщення про додавання в порівняння *}
     <div id="fn_compare_confirm" class="popup_bg popup_animated"  style="display: none;">
         <div class="popup_confirm__title">
             {include file="svg.tpl" svgId="success_icon"}
@@ -370,7 +370,7 @@
         </div>
     </div>
 
-    {* Уведомления о добавление в избранное *}
+    {* Сповіщення про додавання в обране *}
     <div id="fn_wishlist_confirm" class="popup_bg popup_animated" style="display: none;">
         <div class="popup_confirm__title">
             {include file="svg.tpl" svgId="success_icon"}

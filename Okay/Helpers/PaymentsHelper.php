@@ -32,7 +32,7 @@ class PaymentsHelper
      * @return array
      * @throws \Exception
      * 
-     * Метод возвращает способы оплаты для корзины
+     * Метод повертає способи оплати для кошика
      */
     public function getCartPaymentsList($cart)
     {
@@ -46,10 +46,10 @@ class PaymentsHelper
     /**
      * @param $paymentMethods
      * @param $activeDelivery
-     * @param object $user пользователь. Если залогинен
+     * @param object $user користувач. Якщо залогінений
      * @return object
      * 
-     * Метод возвращает активный способ оплаты, который должен быть отмечен как выбран
+     * Метод повертає активний спосіб оплати, який має бути позначений як обраний
      */
     public function getActivePaymentMethod($paymentMethods, $activeDelivery, $user)
     {

@@ -10,9 +10,9 @@ use Okay\Core\Modules\Extender\ExtenderFacade;
 class MenuItemsEntity extends Entity
 {
 
-    // Список указателей на элементы меню в дереве элементов меню (ключ = id элемента меню)
+    // Список вказівників на елементи меню в дереві елементів меню (ключ = id елемента меню)
     private $allMenuItems;
-    // Дерево элементов меню
+    // Дерево елементів меню
     private $menuItemsTree;
 
     protected static $fields = [
@@ -93,34 +93,34 @@ class MenuItemsEntity extends Entity
         }
 
         foreach ($menuItems as $menu_id => $items) {
-            // Дерево элементов меню
+            // Дерево елементів меню
             $tree = new \stdClass();
             $tree->submenus = [];
 
-            // Указатели на узлы дерева
+            // Вказівники на вузли дерева
             $pointers = [];
             $pointers[0] = &$tree;
             $pointers[0]->path = [];
             $pointers[0]->level = 0;
 
             $finish = false;
-            // Не кончаем, пока не кончатся элементы, или пока ниодну из оставшихся некуда приткнуть
+            // Не закінчуємо, поки не закінчаться елементи або поки жодний із тих, що залишилися, нікуди приткнути
             while (!empty($items) && !$finish) {
                 $flag = false;
-                // Проходим все выбранные элементы
+                // Проходимо всі вибрані елементи
                 foreach ($items as $k => $item) {
                     if (isset($pointers[$item->parent_id])) {
-                        // В дерево элементов меню (через указатель) добавляем текущий элемент
+                        // У дерево елементів меню (через вказівник) додаємо поточний елемент
                         $pointers[$item->id] = $pointers[$item->parent_id]->submenus[] = $item;
 
-                        // Путь к текущему элементу
+                        // Шлях до поточного елемента
                         $curr = $pointers[$item->id];
                         $pointers[$item->id]->path = array_merge((array)$pointers[$item->parent_id]->path, [$curr]);
 
-                        // Уровень вложенности элементов
+                        // Рівень вкладеності елементів
                         $pointers[$item->id]->level = 1 + $pointers[$item->parent_id]->level;
 
-                        // Убираем использованный элемент из массива
+                        // Прибираємо використаний елемент з масиву
                         unset($items[$k]);
                         $flag = true;
                     }
@@ -128,7 +128,7 @@ class MenuItemsEntity extends Entity
                 if (!$flag) $finish = true;
             }
 
-            // Для каждого элемента id всех его деток узнаем
+            // Для кожного елемента дізнаємося id усіх його діток
             $ids = array_reverse(array_keys($pointers));
             foreach ($ids as $id) {
                 if ($id > 0) {

@@ -2,7 +2,7 @@
     {$meta_title = "`$btr->styles_styles` $style_file" scope=global}
 {/if}
 
-{* Подключаем редактор кода *}
+{* Підключаємо редактор коду *}
 <link rel="stylesheet" href="design/js/codemirror/lib/codemirror.css">
 <link rel="stylesheet" href="design/js/codemirror/theme/monokai.css">
 <script src="design/js/codemirror/lib/codemirror.js"></script>
@@ -31,7 +31,7 @@
 
 <script>
 $(function() {    
-    // Сохранение кода аяксом
+    // Збереження коду аяксом
     function save() {
         $('.CodeMirror').css('background-color','#e0ffe0');
         content = editor.getValue();
@@ -46,7 +46,7 @@ $(function() {
             dataType: 'json'
         });
     }
-    // Нажали кнопку Сохранить
+    // Натиснули кнопку Зберегти
     $('.fn_save').on('click',function(){
         save();
         return false;
@@ -55,7 +55,7 @@ $(function() {
 </script>
 {/literal}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -77,7 +77,7 @@ $(function() {
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -135,7 +135,7 @@ $(function() {
         </div>
     </div>
 
-    {* Подключение редактора *}
+    {* Підключення редактора *}
     {literal}
     <script>
 

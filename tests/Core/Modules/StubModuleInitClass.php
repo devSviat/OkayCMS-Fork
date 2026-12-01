@@ -4,7 +4,7 @@
 namespace Core\Modules;
 
 /**
- * Class StubInitClass тестовая заглушка класса Init модуля
+ * Class StubInitClass тестова заглушка класу Init модуля
  * @package Core\Modules
  */
 class StubModuleInitClass

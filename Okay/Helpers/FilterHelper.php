@@ -131,7 +131,7 @@ class FilterHelper
     }
 
     /**
-     * Метод подготавливает фильтр для поиска брендов категории
+     * Метод підготовлює фільтр для пошуку брендів категорії
      */
     public function prepareFilterGetBrands(array $filter = []): array
     {
@@ -168,7 +168,7 @@ class FilterHelper
     }
 
     /**
-     * Возвращает бренды для фильтра
+     * Повертає бренди для фільтра
      */
     public function getBrands(array $brandsFilter): array
     {
@@ -254,8 +254,8 @@ class FilterHelper
     }
 
     /**
-     * Заполняет два массива featuresByUrl и featuresUrls,
-     * но когда будут сделаны кеши для entities, думаю от этого можно будет уйти
+     * Заповнює два масиви featuresByUrl і featuresUrls,
+     * але коли будуть зроблені кеші для entities, думаю, від цього можна буде піти
      */
     public function setFeatures(array $features): void
     {
@@ -274,7 +274,7 @@ class FilterHelper
     }
 
     /**
-     * Метод возвращает фильтр, который передадим в FeaturesValuesEntity::find()
+     * Метод повертає фільтр, який передамо в FeaturesValuesEntity::find()
      */
     public function prepareFilterGetFeaturesValues(array $productsFilter = [], ?array $featuresValuesFilter = null, ?string $missingProducts = null): array
     {
@@ -282,7 +282,7 @@ class FilterHelper
 
         $featuresValuesFilter['visible'] = 1;
 
-        // Если скрываем из каталога товары не в наличии, значит и в фильтре их значения тоже не нужны будут
+        // Якщо ховаємо з каталогу товари не в наявності, значить і у фільтрі їхні значення теж не будуть потрібні
         if ($missingProducts === MISSING_PRODUCTS_HIDE) {
             $featuresValuesFilter['in_stock'] = true;
         }
@@ -322,7 +322,7 @@ class FilterHelper
     }
 
     /**
-     * Возвращает номер текущей страницы пагинации
+     * Повертає номер поточної сторінки пагінації
      * 
      * @param $filtersUrl
      * @return string|bool
@@ -504,7 +504,7 @@ class FilterHelper
         if (!empty($selectedFeatures)) {
             $valuesIds = [];
             if (!empty($this->features)) {
-                // Выше мы определили какие значения каких свойств выбраны, теперь достаем эти значения из базы, чтобы за один раз
+                // Вище ми визначили, які значення яких властивостей вибрані, тепер дістаємо ці значення з бази, щоб за один раз
                 foreach ($this->getFeaturesValues(array_merge_recursive($this->featuresValuesFilter, ['selected_features' => $selectedFeatures])) as $fv) {
                     $valuesIds[$fv->feature_id][$fv->translit] = $fv->id;
                 }
@@ -516,11 +516,11 @@ class FilterHelper
                         $valueId = $valuesIds[$featureId][$value];
                         $currentFeatures[$featureId][$valueId] = $value;
                     } else {
-                        // Если не нашли id значения, значит нет такого значения, кидаем 404
+                        // Якщо не знайшли id значення, значить немає такого значення, кидаємо 404
                         return ExtenderFacade::execute(__METHOD__, false, func_get_args());
                     }
                 }
-                // если нет повторяющихся значений свойства - ок, иначе 404
+                // якщо немає значень властивості, що повторюються - ок, інакше 404
                 if (isset($currentFeatures[$featureId]) && count($currentFeatures[$featureId]) == count(array_unique($currentFeatures[$featureId]))) {
                     foreach ($currentFeatures[$featureId] as $paramValue) {
                         if (!in_array($paramValue, array_keys($valuesIds[$featureId]))) {
@@ -537,7 +537,7 @@ class FilterHelper
     }
 
     /**
-     * Метод используется для разбора пользовательских фильтров расширяющих стандартные ЧПУ
+     * Метод використовується для розбору користувацьких фільтрів, що розширюють стандартні ЧПУ
      * 
      * @param $paramName
      * @param $paramValues
@@ -551,7 +551,7 @@ class FilterHelper
     public function getMetaArray($filtersUrl)
     {
         $metaArray = [];
-        //определение текущего положения и выставленных параметров
+        //визначення поточного положення та виставлених параметрів
         $uriArray = $this->parseFilterUrl($filtersUrl);
         foreach ($uriArray as $k => $v) {
             if (empty($v)) {
@@ -605,7 +605,7 @@ class FilterHelper
         if (!empty($selectedFeatures)) {
             $selectedFeaturesValues = [];
             if (!empty($this->features)) {
-                // Выше мы определили какие значения каких свойств выбраны, теперь достаем эти значения из базы, чтобы за один раз
+                // Вище ми визначили, які значення яких властивостей вибрані, тепер дістаємо ці значення з бази, щоб за один раз
                 foreach ($this->getFeaturesValues(array_merge_recursive($this->featuresValuesFilter, ['selected_features' => $selectedFeatures])) as $fv) {
                     $selectedFeaturesValues[$fv->feature_id][$fv->id] = $fv;
                 }
@@ -635,18 +635,18 @@ class FilterHelper
             $routeParams = $this->router->getCurrentRouteRequiredParams();
     
             $currentFeatures = $this->getCurrentFeatures($filtersUrl);
-            // Достаем выбранные значения свойств для других языков
+            // Дістаємо вибрані значення властивостей для інших мов
             $langValuesFilter = [];
             foreach ($currentFeatures as $featureId=>$values) {
                 $langValuesFilter[$featureId] = array_keys($values);
             }
             $langValues = $featuresValuesEntity->getFeaturesValuesAllLang($langValuesFilter);
             
-            //  Заменяем url языка с учетом ЧПУ
+            //  Замінюємо url мови з урахуванням ЧПУ
             foreach ($languages as $l) {
                 $furl = ['sort'=>null];
                 $featuresAltLang = [];
-                // Для каждого значения, выбираем все его варианты на других языках
+                // Для кожного значення вибираємо всі його варіанти іншими мовами
                 foreach ($currentFeatures as $featureId=>$values) {
                     if (isset($this->featuresUrls[$featureId])) {
                         foreach (array_keys($values) as $fvId) {
@@ -676,8 +676,8 @@ class FilterHelper
     }
 
     /**
-     * Метод возвращает ассоциативный массив из одного элемента, ключ которого - название параметра фильтра
-     * Например для фильтра по модели УРЛ будет catalog/category/model-s нужно вернуть массив ['model' => 's']
+     * Метод повертає асоціативний масив з одного елемента, ключ якого - назва параметра фільтра
+     * Наприклад, для фільтра за моделлю УРЛ буде catalog/category/model-s, потрібно повернути масив ['model' => 's']
      *
      * @param $paramName
      * @param $paramValues
@@ -689,8 +689,8 @@ class FilterHelper
     }
 
     /**
-     * Метод парсит параметры, переданные из смарти ф-ции {furl}, нужно вернуть ассоциативный массив, на базе которого 
-     * в методе filterChpuUrlBuildUrl можно будет построить урл
+     * Метод парсить параметри, передані зі смарті ф-ції {furl}, потрібно повернути асоціативний масив, на базі якого 
+     * в методі filterChpuUrlBuildUrl можна буде побудувати урл
      * 
      * @param $paramName
      * @param $paramValues
@@ -703,7 +703,7 @@ class FilterHelper
     }
 
     /**
-     * Метод предназначен для построения ЧПУ урла из модулей
+     * Метод призначений для побудови ЧПУ урла з модулів
      *
      * @param $resultArray
      * @param $filterParamsCount
@@ -715,8 +715,8 @@ class FilterHelper
         return ExtenderFacade::execute(__METHOD__, '', [$resultArray, &$filterParamsCount, &$seoHideFilter]);
     }
 
-    // из-за особенностей смарти, при использовании этого метода из плагина, нужно отдельно передавать
-    // экземпляр Smarty, чтобы отрабатывал assign
+    // через особливості смарті, при використанні цього методу з плагіна, потрібно окремо передавати
+    // екземпляр Smarty, щоб відпрацьовував assign
     public function filterChpuUrl($params, $featuresAltLang = [], $smarty = null)
     {
         $resultArray = ['brand'=>[],'features'=>[], 'filter'=>[], 'sort'=>null,'page'=>null, 'price'=>[]];
@@ -773,7 +773,7 @@ class FilterHelper
                             $resultArray['page'] = $paramValues;
                             break;
                         default:
-                            // Ключем массива должно быть id значения
+                            // Ключем масиву має бути id значення
                             if (!empty($this->featuresUrls)) {
                                 $paramValuesArray = [];
                                 $featureId = array_search($paramName, $this->featuresUrls);
@@ -796,7 +796,7 @@ class FilterHelper
     }
 
     /**
-     * Определяем переданные параметры для ссылки
+     * Визначаємо передані параметри для посилання
      *
      * @param $features
      * @param $params
@@ -886,7 +886,7 @@ class FilterHelper
                 $seoHideFilter = true;
             }
             $filter_params_count ++;
-            $brandsString = $this->sortBrands($resultArray['brand']); // - это с сортировкой по брендам
+            $brandsString = $this->sortBrands($resultArray['brand']); // - це з сортуванням за брендами
             if (!empty($brandsString)) {
                 $resultString .= '/brand-' . implode("_", $brandsString);
             }

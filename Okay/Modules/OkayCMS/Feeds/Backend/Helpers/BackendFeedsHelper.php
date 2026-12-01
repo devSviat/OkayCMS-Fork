@@ -257,7 +257,7 @@ class BackendFeedsHelper
             $filter['limit'] = 25;
         }
 
-        // Бренды
+        // Бренди
         $presetName = $this->request->get('preset');
         if($presetName) {
             $filter['preset'] = $presetName;

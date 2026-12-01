@@ -15,7 +15,7 @@ use PHPUnit\Framework\Attributes\DataProvider;
 class ModulesInstallerTest extends TestCase
 {
     
-    // Связки текстовых версий и их математического представления
+    // Зв'язки текстових версій та їх математичного представлення
     private $versionReturnMap = [
         [
             '1.0.0',
@@ -66,7 +66,7 @@ class ModulesInstallerTest extends TestCase
         // настраиваем ModuleStub
         $moduleStub->method('getMathVersion')->willReturnMap($this->versionReturnMap);
         
-        // Т.к. метод приватный, доступ к нему получаем через рефлексию
+        // Оскільки метод приватний, доступ до нього отримуємо через рефлексію
         $reflector = new \ReflectionClass(Installer::class);
         $method = $reflector->getMethod('getUpdateMethods');
 
@@ -148,8 +148,8 @@ class ModulesInstallerTest extends TestCase
         $entityFactoryStub->method('get')
             ->willReturnMap($entityFactoryMap);
 
-        // Экстендим через анонимный класс наш установщик, чтобы передать ему мок класса Init
-        // он там нужен для контроля вызова методов апдейтов
+        // Екстендимо через анонімний клас наш установник, щоб передати йому мок класу Init
+        // він там потрібен для контролю виклику методів апдейтів
         $installer = new class($entityFactoryStub, $moduleStub, $this->createStub(Modules::class)) extends Installer {
             private $initMock;
             
@@ -166,8 +166,8 @@ class ModulesInstallerTest extends TestCase
 
         $stubInitClassMock = $this->getMockBuilder(StubModuleInitClass::class)->getMock();
         
-        // Проходимся по методам класса Init и указываем что все они не должны быть вызваны
-        // за исключением переданных к вызову методов
+        // Проходимось по методах класу Init і вказуємо, що жоден з них не має бути викликаний
+        // окрім методів, переданих на виклик
         $reflection = new \ReflectionClass(StubModuleInitClass::class);
         foreach ($reflection->getMethods() as $method) {
             if (!in_array($method->name, $callUpdateMethods)) {
@@ -175,7 +175,7 @@ class ModulesInstallerTest extends TestCase
             }
         }
 
-        // Указываем какие методы класса Init должны быть вызваны. Каждый по одному разу
+        // Вказуємо, які методи класу Init мають бути викликані. Кожен по одному разу
         foreach ($callUpdateMethods as $callUpdateMethod) {
             $stubInitClassMock->expects($this->once())
                 ->method($callUpdateMethod);
@@ -256,8 +256,8 @@ class ModulesInstallerTest extends TestCase
         $entityFactoryStub->method('get')
             ->willReturnMap($entityFactoryMap);
 
-        // Экстендим через анонимный класс наш установщик, чтобы передать ему мок класса Init
-        // он там нужен для контроля вызова методов апдейтов
+        // Екстендимо через анонімний клас наш установник, щоб передати йому мок класу Init
+        // він там потрібен для контролю виклику методів апдейтів
         $installer = new class($entityFactoryStub, $moduleStub, $this->createStub(Modules::class)) extends Installer {
             private $initMock;
 
@@ -274,8 +274,8 @@ class ModulesInstallerTest extends TestCase
 
         $stubInitClassMock = $this->getMockBuilder(StubModuleInitClass::class)->getMock();
 
-        // Проходимся по методам класса Init и указываем что все они не должны быть вызваны
-        // за исключением переданных к вызову методов
+        // Проходимось по методах класу Init і вказуємо, що жоден з них не має бути викликаний
+        // окрім методів, переданих на виклик
         $reflection = new \ReflectionClass(StubModuleInitClass::class);
         foreach ($reflection->getMethods() as $method) {
             if (!in_array($method->name, $callUpdateMethods)) {
@@ -283,7 +283,7 @@ class ModulesInstallerTest extends TestCase
             }
         }
 
-        // Указываем какие методы класса Init должны быть вызваны. Каждый по одному разу
+        // Вказуємо, які методи класу Init мають бути викликані. Кожен по одному разу
         foreach ($callUpdateMethods as $callUpdateMethod) {
             $stubInitClassMock->expects($this->once())
                 ->method($callUpdateMethod);
@@ -327,7 +327,7 @@ class ModulesInstallerTest extends TestCase
                 '1.1.1',
             ],
             [
-                2, // модуль не найден, методы не должны вызываться
+                2, // модуль не знайдено, методи не мають викликатися
                 '1.0.0',
                 [],
                 '1.0.1',
@@ -346,12 +346,12 @@ class ModulesInstallerTest extends TestCase
                     'update_1_0_1',
                     'update_1_1_0',
                 ],
-                '1.1.0', // Версия которую устанавливаем (в файле module.json)
+                '1.1.0', // Версія, яку встановлюємо (у файлі module.json)
             ],
-            [ // Такое модуль существует, ожидаем исключение
+            [ // Такий модуль існує, очікуємо виняток
                 'OkayCMS/Banners',
                 [],
-                '1.0.0', // Версия которую устанавливаем (в файле module.json)
+                '1.0.0', // Версія, яку встановлюємо (у файлі module.json)
             ],
         ];
     }

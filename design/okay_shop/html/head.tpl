@@ -130,7 +130,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="generator" content="OkayCMS {$config->version}">
 
-    {* rel prev next для блога *}
+    {* rel prev next для блогу *}
     {if $controller == "BlogController" && $total_pages_num > 1}
         {if $current_page_num == $total_pages_num}
             {if $current_page_num == 2}
@@ -150,7 +150,7 @@
         {/if}
     {/if}
 
-    {* rel prev next для каталога товаров *}
+    {* rel prev next для каталогу товарів *}
     {$rel_prev_next}
 
     {* Images for social networks *}

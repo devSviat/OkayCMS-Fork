@@ -22,80 +22,80 @@ abstract class Entity implements EntityInterface, FilterPriorityInterface
 
     /**
      * @var array
-     * Массив полей сущности
+     * Масив полів сутності
      */
     protected static $fields;
 
     /**
      * @var array
-     * Массив мельтиязычных полей сущности
+     * Масив мультимовних полів сутності
      */
     protected static $langFields;
 
     /**
      * @var array
-     * Массив дополнительных полей сущности, с других таблиц или которые как подзапросы идут.
-     * К ним префикс таблицы не добавляется
+     * Масив додаткових полів сутності, з інших таблиць або таких, що йдуть як підзапити.
+     * До них префікс таблиці не додається
      */
     protected static $additionalFields;
 
     /**
      * @var array
-     * Массив полей по которым происходит текстовый поиск
+     * Масив полів, за якими відбувається текстовий пошук
      */
     protected static $searchFields;
 
     /**
      * @var string
-     * Название таблицы сущности, начиная с __
+     * Назва таблиці сутності, починаючи з __
      */
     protected static $table;
 
     /**
      * @var string
-     * Используется для связи с мультиязычными данными (в языковых таблицах blog_id, product_id)
+     * Використовується для зв'язку з мультимовними даними (у мовних таблицях blog_id, product_id)
      */
     protected static $langObject;
 
     /**
      * @var string
-     * Название языковой таблицы без __lang_
+     * Назва мовної таблиці без __lang_
      */
     protected static $langTable;
 
     /**
      * @var string
-     * Алиас основной таблицы
+     * Аліас основної таблиці
      */
     protected static $tableAlias;
 
     /**
      * @var array
-     * Массив полей по которым происходит сортировка по умолчанию
+     * Масив полів, за якими відбувається сортування за замовчуванням
      */
     protected static $defaultOrderFields;
 
     /**
      * @var string
-     * поле по которому может происходить get() если id передали строкой (url, code etc...)
+     * поле, за яким може відбуватися get(), якщо id передали рядком (url, code etc...)
      */
     protected static $alternativeIdField;
 
     /**
      * @var array
-     * Массив названий фильтров, которые нужно выполнять в первую очередь (для использования индексов)
+     * Масив назв фільтрів, які потрібно виконувати в першу чергу (для використання індексів)
      */
     private $highPriorityFilters;
 
     /**
      * @var array
-     * Массив названий фильтров, которые нужно выполнять в последнюю очередь (для НЕ использования индексов)
+     * Масив назв фільтрів, які потрібно виконувати в останню чергу (для НЕ використання індексів)
      */
     private $lowPriorityFilters;
     
     /**
      * @var array
-     * Когда нужно доставать не все поля сущности, можно через setSelectFields() передать массив названий колонок
+     * Коли потрібно діставати не всі поля сутності, можна через setSelectFields() передати масив назв колонок
      */
     private $selectFields;
     
@@ -179,17 +179,17 @@ abstract class Entity implements EntityInterface, FilterPriorityInterface
 
     /**
      * @param string $order
-     * @param array $orderFields массив полей, который определила автоматическая сортировка.
-     * Метод может его переопределить, и обязательно его нужно вернуть
-     * @param array $additionalData просто кастомный массив данных, который может понадобиться
+     * @param array $orderFields масив полів, який визначило автоматичне сортування.
+     * Метод може його перевизначити, і його обов'язково потрібно повернути
+     * @param array $additionalData просто кастомний масив даних, який може знадобитися
      * @return array
-     * Здесь это метод-заглушка, если нужно применить кастомную сортировку,
-     * переопределяем этот метод в нужном Entity классе.
-     * Там через switch case описываем кастомные сортировки
+     * Тут це метод-заглушка, якщо потрібно застосувати кастомне сортування,
+     * перевизначаємо цей метод у потрібному Entity класі.
+     * Там через switch case описуємо кастомні сортування
      */
     protected function customOrder($order = null, array $orderFields = [], array $additionalData = [])
     {
-        // Пример, как реализовать кастомную сортировку.
+        // Приклад, як реалізувати кастомне сортування.
         /*switch ($order) {
             case 'some_custom_order' :
                 $orderFields = [
@@ -217,7 +217,7 @@ abstract class Entity implements EntityInterface, FilterPriorityInterface
     public function flush()
     {
         $this->select = $this->queryFactory->newSelect();
-        // Установим сортировку по умолчанию
+        // Встановимо сортування за замовчуванням
         $this->order();
         $this->resetPriority();
         $this->mappedBy = null;

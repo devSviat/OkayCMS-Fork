@@ -46,13 +46,13 @@ class DeployHelper
             return false;
         }
         
-        // В случае удаления ветки, new будет равен null
+        // У разі видалення гілки new дорівнюватиме null
         if ($requestBody === null || $requestBody->push->changes[0]->new === null) {
             $this->settings->set('deploy_last_status_text', date("d.m.Y H:i:s") . PHP_EOL . 'Empty request from bitbucket');
             return false;
         }
 
-        // Если прилетел хук, но пушили не в ветку которую мы "слушаем", phing запускать не нужно
+        // Якщо прилетів хук, але пушили не в гілку, яку ми "слухаємо", phing запускати не потрібно
         if ($requestBody->push->changes[0]->new->name != $branch) {
             return false;
         }
@@ -102,7 +102,7 @@ class DeployHelper
     }
 
     /**
-     * Метод выполняет все новые миграции
+     * Метод виконує всі нові міграції
      * @throws \Exception
      */
     public function executeMigrations()

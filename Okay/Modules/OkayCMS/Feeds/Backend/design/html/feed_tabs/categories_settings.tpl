@@ -13,7 +13,7 @@
             </i>
         </div>
         <div class="okay_list products_list fn_sort_list">
-            {*Шапка таблицы*}
+            {*Шапка таблиці*}
             <div class="okay_list_head">
                 <div class="okay_list_heading okay_list_subicon">
                     <a href="javascript:;" class="fn_open_all">
@@ -25,7 +25,7 @@
                 <div class="okay_list_heading okay_list_feed_categories_settings_settings">{$btr->okay_cms__feeds__feed__categories_settings__table_settings}</div>
             </div>
 
-            {*Параметры элемента*}
+            {*Параметри елемента*}
             <div class="okay_list_body categories_wrap sortable fn_categories_block">
                 {include file="./categories_ajax.tpl" level=1}
             </div>

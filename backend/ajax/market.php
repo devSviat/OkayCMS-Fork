@@ -4,7 +4,7 @@ use Okay\Entities\CategoriesEntity;
 
 require_once 'configure.php';
 
-// Проверка сессии для защиты от xss
+// Перевірка сесії для захисту від xss
 if (!$request->checkSession()) {
     trigger_error('Session expired', E_USER_WARNING);
     exit();
@@ -17,7 +17,7 @@ if (!$managers->access('categories',  $manager)) {
 /** @var CategoriesEntity $categoriesEntity */
 $categoriesEntity = $entityFactory->get(CategoriesEntity::class);
 
-/*Выборка категорий для Я.Маркета из файла*/
+/*Вибірка категорій для Я.Маркету з файлу*/
 $result = new \stdClass();
 $module = $request->post('module');
 $module = (!$module ? $request->get('module') : $module);

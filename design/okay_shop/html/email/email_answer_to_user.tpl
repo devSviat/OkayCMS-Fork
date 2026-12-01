@@ -1,6 +1,6 @@
-{* Письмо ответа на комметарий или обращение пользователю
-Для отладки ответного сообщение пользователю на комментарий пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCommentAnswerToUser&comment_id=1, измените параметр comment_id - это номер ответного комментария
-Для отладки ответного сообщение пользователю на обратную связь пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailFeedbackAnswerFoUser&feedback_id=1 для тестирования если потребуется, измените параметр feedback_id - это номер ответа пользователю.
+{* Лист-відповідь на коментар або звернення користувачу
+Для налагодження відповідного повідомлення користувачу на коментар перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCommentAnswerToUser&comment_id=1, змініть параметр comment_id - це номер відповідного коментаря
+Для налагодження відповідного повідомлення користувачу на зворотний зв'язок перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailFeedbackAnswerFoUser&feedback_id=1 для тестування, якщо потрібно, змініть параметр feedback_id - це номер відповіді користувачу.
 *}
 
 {if $object->type_obj == 'comment'}

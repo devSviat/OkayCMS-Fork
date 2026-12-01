@@ -127,8 +127,8 @@ class HotlineAdapter extends AbstractPresetAdapter
             $result['vendor']['data'] = $this->xmlFeedHelper->escape($product->brand_name);
         }
 
-        //  добавляем описание
-        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаем html текст полностью в CDATA
+        //  додаємо опис
+        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаємо html-текст повністю в CDATA
             if (empty($product->description) && empty($product->annotation)) {
                 $result['description']['data'] = '';
             } else {
@@ -138,7 +138,7 @@ class HotlineAdapter extends AbstractPresetAdapter
             $result['description']['data'] = $this->xmlFeedHelper->escape($product->description ?? $product->annotation);
         }
 
-        // Указываем связку урла товара и его slug
+        // Вказуємо зв'язку урла товару та його slug
         ProductRoute::setUrlSlugAlias($product->url, $product->slug_url);
         if ($addVariantUrl) {
             $result['url']['data'] = Router::generateUrl('product', ['url' => $product->url, 'variantId' => $product->variant_id], true);
@@ -159,20 +159,20 @@ class HotlineAdapter extends AbstractPresetAdapter
         }
 
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);
             }
 
-            // Приводим цены в гривнах
+            // Приводимо ціни в гривнях
             if ($this->UAH_currency) {
                 $result['priceRUAH']['data'] = $this->money->convert($price, $this->UAH_currency->id, false);
             } else {
                 $result['priceRUAH']['data'] = $this->money->convert($price, $this->mainCurrency->id, false);
             }
 
-            // Приводим цены в долларах
+            // Приводимо ціни в доларах
             if ($this->USD_currency) {
                 $result['priceRUSD']['data'] = $this->money->convert($price, $this->USD_currency->id, false);
             }

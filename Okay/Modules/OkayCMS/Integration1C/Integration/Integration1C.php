@@ -19,36 +19,36 @@ use Okay\Entities\PurchasesEntity;
 class Integration1C
 {
     
-    public $fullUpdate = true;     // Обновлять все данные при каждой синхронизации
+    public $fullUpdate = true;     // Оновлювати всі дані при кожній синхронізації
     
-    public $deleteAll	= false;    // Очищать всю базу товаров при каждой выгрузке true:false PLEASE BE CAREFULL
+    public $deleteAll	= false;    // Очищати всю базу товарів при кожному вивантаженні true:false PLEASE BE CAREFULL
     
-    public $brandOptionName = 'Производитель'; // Название параметра товара, используемого как бренд
+    public $brandOptionName = 'Производитель'; // Назва параметра товару, що використовується як бренд
     
-    public $onlyEnabledCurrencies = false; // Учитывает все валюты(false) или только включенные(true)
+    public $onlyEnabledCurrencies = false; // Враховує всі валюти (false) або лише ввімкнені (true)
     
-    public $stockFrom1c = true;   // TRUE Учитывать количество товара из 1с FALSE установить доступность в бесконечное количество
+    public $stockFrom1c = true;   // TRUE Враховувати кількість товару з 1с FALSE встановити доступність у нескінченну кількість
     
-    public $importProductsOnly = false;   // TRUE Импортировать только товары, без услуг и прочего (ВидНоменклатуры == Товар)
+    public $importProductsOnly = false;   // TRUE Імпортувати лише товари, без послуг та іншого (ВидНоменклатуры == Товар)
 
-    public $exportPurchasesDiscountsSeparate = false;   // TRUE Экспортировать скидки товаров в заказе отдельно
+    public $exportPurchasesDiscountsSeparate = false;   // TRUE Експортувати знижки товарів у замовленні окремо
     
-    public $eraseComparePrice = false;   // TRUE сбрасывать старую цену, если она не пришла с 1С
+    public $eraseComparePrice = false;   // TRUE скидати стару ціну, якщо вона не прийшла з 1С
     
-    public $eraseComparePriceEqual = false;   // TRUE сбрасывать старую цену, если равна либо меньше основной цены
+    public $eraseComparePriceEqual = false;   // TRUE скидати стару ціну, якщо дорівнює або менша за основну ціну
 
-    public $guidPriceFrom1C = '';  // ID типа цены в 1С, который нужно загрузить в товар, если не указать, будет браться первая
+    public $guidPriceFrom1C = '';  // ID типу ціни в 1С, який потрібно завантажити в товар, якщо не вказати, буде братися перший
 
-    public $guidComparePriceFrom1C = ''; // ID типа цены в 1С, который нужно загрузить в товар как старую цену
+    public $guidComparePriceFrom1C = ''; // ID типу ціни в 1С, який потрібно завантажити в товар як стару ціну
     
-    public $startTime;             // В начале скрипта засекли время, нужно для определения когда закончиться max_execution_time
+    public $startTime;             // На початку скрипта засікли час, потрібно для визначення, коли закінчиться max_execution_time
     
-    private $dir;                    // Папка для хранения временных файлов синхронизации
+    private $dir;                    // Папка для зберігання тимчасових файлів синхронізації
     
     public $maxExecTime;
     
     /**
-     * @var array Какие расширения файлов можно загружать из 1С
+     * @var array Які розширення файлів можна завантажувати з 1С
      */
     public $allowed_extensions = [
         'xml',
@@ -209,7 +209,7 @@ class Integration1C
     public function uploadFile($xml_file)
     {
         
-        // Создаем дерево категорий для файла
+        // Створюємо дерево категорій для файлу
         $file_path = pathinfo(str_replace($this->dir, '', $xml_file), PATHINFO_DIRNAME);
         if ($file_path !== false && $file_path != '.') {
             $path = explode('/', $file_path);
@@ -251,7 +251,7 @@ class Integration1C
             $is_valid = false;
         }
         
-        // Удалим файл, если он не валидный, чтобы не грузили все подряд
+        // Видалимо файл, якщо він не валідний, щоб не вантажили все підряд
         if ($is_valid === false) {
             unlink($xml_file);
         }

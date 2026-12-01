@@ -12,22 +12,22 @@ class ImportOffers extends AbstractImport
 {
 
     /**
-     * @var array список валют, ключ массива - code
+     * @var array список валют, ключ масиву - code
      */
     protected $currenciesByCode;
 
     /**
-     * @var array список валют, ключ массива - sign
+     * @var array список валют, ключ масиву - sign
      */
     protected $currenciesBySign;
 
     /**
-     * @var bool false - на сайте одна валюта, true - много. 
+     * @var bool false - на сайті одна валюта, true - багато. 
      */
     protected $isMultiCurrency = false;
 
     /**
-     * @var object основная валюта сайта
+     * @var object основна валюта сайту
      */
     protected $baseCurrency;
     
@@ -43,31 +43,31 @@ class ImportOffers extends AbstractImport
      */
     public function import($xml_file) {
         
-        // Варианты
+        // Варіанти
         $z = new \XMLReader;
         $z->open($xml_file);
 
         while ($z->read() && $z->name !== 'Предложение');
 
-        // Последний вариант, на котором остановились
+        // Останній варіант, на якому зупинилися
         $lastVariantNum = 0;
         if (!empty($this->integration1C->getFromStorage('imported_variant_num'))) {
             $lastVariantNum = $this->integration1C->getFromStorage('imported_variant_num');
         }
 
-        // Номер текущего товара
+        // Номер поточного товару
         $currentVariantNum = 0;
 
         while ($z->name === 'Предложение') {
             if ($currentVariantNum >= $lastVariantNum) {
                 $xml = new \SimpleXMLElement($z->readOuterXML());
-                // Варианты
+                // Варіанти
                 $this->importVariant($xml);
 
                 $execTime = microtime(true) - $this->integration1C->startTime;
                 if ($execTime+1 >= $this->integration1C->maxExecTime) {
                     
-                    // Запоминаем на каком предложении остановились
+                    // Запам'ятовуємо, на якій пропозиції зупинилися
                     $this->integration1C->setToStorage('imported_variant_num', $currentVariantNum);
 
                     $result =  "progress\n";
@@ -96,7 +96,7 @@ class ImportOffers extends AbstractImport
         
         $variant = new \stdClass;
         
-        //  Id товара и варианта (если есть) по 1С
+        //  Id товару та варіанта (якщо є) за 1С
         @[$product1cId, $variant1cId] = explode('#', $xmlVariant->Ид);
         if (empty($variant1cId)) {
             $variant1cId = '';
@@ -156,7 +156,7 @@ class ImportOffers extends AbstractImport
             $variant->price = (float)$xmlVariantPrice->ЦенаЗаЕдиницу;
         }
 
-        // убираем старую цену для вариантов, в которых она равна обычной цене
+        // прибираємо стару ціну для варіантів, у яких вона дорівнює звичайній ціні
         if ($this->integration1C->eraseComparePriceEqual && $variant->price >= $variant->compare_price) {
             $variant->compare_price = 0;
         }
@@ -175,18 +175,18 @@ class ImportOffers extends AbstractImport
         }
 
         $variantCurrency = null;
-        // Конвертируем цену из валюты 1С в базовую валюту магазина
+        // Конвертуємо ціну з валюти 1С в базову валюту магазину
         if (!empty($xmlVariantPrice->Валюта)) {
             
             $currency_code = (string)$xmlVariantPrice->Валюта;
-            // Ищем валюту по коду или обозначению
+            // Шукаємо валюту за кодом або позначенням
             if (isset($this->currenciesByCode[$currency_code])) {
                 $variantCurrency = $this->currenciesByCode[$currency_code];
             } elseif (isset($this->currenciesBySign[$currency_code])) {
                 $variantCurrency = $this->currenciesBySign[$currency_code];
             }
             
-            // Если нашли валюту - конвертируем из нее в базовую
+            // Якщо знайшли валюту - конвертуємо з неї в базову
             if ($variantCurrency && $variantCurrency->rate_from>0 && $variantCurrency->rate_to>0 && !$this->isMultiCurrency) {
                 $variant->price = floatval($variant->price)*$variantCurrency->rate_to/$variantCurrency->rate_from;
             }
@@ -199,10 +199,10 @@ class ImportOffers extends AbstractImport
             $variant->stock = NULL;
         }
         
-        // Устанавливаем валюту товара или оригинал или если пересчитали то базовую (единственную активную)
+        // Встановлюємо валюту товару: або оригінал, або якщо перерахували, то базову (єдину активну)
         $variant->currency_id = ($this->isMultiCurrency === true && !empty($variantCurrency->id) ? $variantCurrency->id : $this->baseCurrency->id);
 
-        // Устанавливаем единицу измерения
+        // Встановлюємо одиницю виміру
         if (!empty($xmlVariantPrice) && !$variant->units = (string)$xmlVariant->БазоваяЕдиница) {
             $variant->units = (string)$xmlVariantPrice->Единица;
         }
@@ -216,7 +216,7 @@ class ImportOffers extends AbstractImport
     }
 
     /**
-     * Метод инициализирует валюты для импорта
+     * Метод ініціалізує валюти для імпорту
      */
     protected function initCurrencies()
     {

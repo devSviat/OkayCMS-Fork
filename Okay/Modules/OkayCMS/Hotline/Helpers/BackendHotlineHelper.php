@@ -58,7 +58,7 @@ class BackendHotlineHelper
 
     /**
      * @param array $feed
-     * Добавляем новый фид
+     * Додаємо новий фід
      * @return integer|bool
      */
     public function addFeed($feed = [
@@ -82,7 +82,7 @@ class BackendHotlineHelper
 
     /**
      * @param string|integer $feedId
-     * Удаляем фид
+     * Видаляємо фід
      */
     public function removeFeed($feedId)
     {
@@ -91,7 +91,7 @@ class BackendHotlineHelper
 
     /**
      * @param array $feeds
-     * Обновляем полученные фиды
+     * Оновлюємо отримані фіди
      */
     public function updateFeeds($feeds)
     {
@@ -104,9 +104,9 @@ class BackendHotlineHelper
 
     /**
      * @param string|integer|array $feeds
-     * Валидируем фиды. Проверяем URL на уникальность
+     * Валідуємо фіди. Перевіряємо URL на унікальність
      * @return array
-     * Возвращаем ошибки, индивидуальные для каждого фида
+     * Повертаємо помилки, індивідуальні для кожного фіда
      */
     public function validateFeeds($feeds)
     {
@@ -124,7 +124,7 @@ class BackendHotlineHelper
 
     /**
      * @param string|integer $feedId
-     * Закрепляяем все категории за фидом
+     * Закріплюємо всі категорії за фідом
      */
     public function addAllCategories($feedId)
     {
@@ -169,7 +169,7 @@ class BackendHotlineHelper
 
     /**
      * @param string|integer $feedId
-     * Снимаем все бренды с фида
+     * Знімаємо всі бренди з фіда
      */
     public function removeAllBrandsByFeedId($feedId)
     {
@@ -182,7 +182,7 @@ class BackendHotlineHelper
 
     /**
      * @param array $relatedCategories
-     * Закрепляем за фидом вручуню отмеченные категории
+     * Закріплюємо за фідом вручну відмічені категорії
      */
     public function updateRelatedCategories($relatedCategories)
     {
@@ -211,7 +211,7 @@ class BackendHotlineHelper
 
     /**
      * @param string|integer $feedId
-     * Закрепяем все бренды за фидом
+     * Закріплюємо всі бренди за фідом
      */
     public function addAllBrands($feedId)
     {
@@ -240,7 +240,7 @@ class BackendHotlineHelper
 
     /**
      * @param array $relatedBrands
-     * Закрепляем за фидом вручуню отмеченные бренды
+     * Закріплюємо за фідом вручну відмічені бренди
      */
     public function updateRelatedBrands($relatedBrands)
     {
@@ -268,7 +268,7 @@ class BackendHotlineHelper
     }
 
     /**
-     * Закрепляем за фидом вручуню отмеченные продукты
+     * Закріплюємо за фідом вручну відмічені продукти
      */
     public function updateRelatedProducts()
     {
@@ -300,7 +300,7 @@ class BackendHotlineHelper
     }
 
     /**
-     * Закрепляем за фидом вручуню отмеченные продукты не для выгрузки
+     * Закріплюємо за фідом вручну відмічені продукти не для вивантаження
      */
     public function updateNotRelatedProducts()
     {
@@ -395,7 +395,7 @@ class BackendHotlineHelper
 
     /**
      * @return array
-     * Достаем массив ids закрепённых категорий
+     * Дістаємо масив ids закріплених категорій
      */
     public function getAllRelatedCategoriesIds()
     {
@@ -409,7 +409,7 @@ class BackendHotlineHelper
 
     /**
      * @return array
-     * Достаем массив ids закрепённых брендов
+     * Дістаємо масив ids закріплених брендів
      */
     public function getAllRelatedBrandsIds()
     {
@@ -423,7 +423,7 @@ class BackendHotlineHelper
 
     /**
      * @return array
-     * Достаем массив закрепённых продуктов
+     * Дістаємо масив закріплених продуктів
      * @throws \Exception
      */
     public function getAllRelatedProducts()
@@ -435,7 +435,7 @@ class BackendHotlineHelper
 
     /**
      * @return array
-     * Достаем массив закрепённых продуктов не для выгрузки
+     * Дістаємо масив закріплених продуктів не для вивантаження
      * @throws \Exception
      */
     public function getAllNotRelatedProducts()

@@ -47,7 +47,7 @@ class BackendMenuRequest
             }
         }
         
-        // сортируем по родителю
+        // сортуємо за батьком
         usort($menuItems, function ($item1, $item2) {
             if ($item1->parent_index == $item2->parent_index) {
                 return $item1->i_tm - $item2->i_tm;

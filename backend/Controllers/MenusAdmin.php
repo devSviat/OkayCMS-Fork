@@ -15,7 +15,7 @@ class MenusAdmin extends IndexAdmin
     {
         $filter = $menuHelper->buildFilter();
         
-        /*Принимаем выбранные меню*/
+        /*Приймаємо вибрані меню*/
         if ($this->request->method('post')) {
             $ids = $menuRequest->postCheck();
             if (is_array($ids)) {

@@ -16,7 +16,7 @@ class BlogCategoriesAdmin extends IndexAdmin
     ) {
         if ($this->request->method('post')) {
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $categoriesRequest->postCheckedIds();
             if (is_array($ids)) {
                 switch($this->request->post('action')) {
@@ -61,7 +61,7 @@ class BlogCategoriesAdmin extends IndexAdmin
     ) {
 
         $result = [];
-        /*Выборка категории и её деток*/
+        /*Вибірка категорії та її дітей*/
         if ($this->request->get("category_id")) {
             $categoryId = $this->request->get("category_id", 'integer');
             $categories = $categoriesHelper->getCategory($categoryId);

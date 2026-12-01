@@ -1,7 +1,7 @@
 
 {$meta_title=$btr->category_stats_sales scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -15,7 +15,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
@@ -32,7 +32,7 @@
                         <div class="row">
                             <div class="col-md-11 col-lg-11 col-xl-7 col-sm-12">
                                 <div class="date">
-                                    {*Блок фильтров*}
+                                    {*Блок фільтрів*}
                                     <form class="date_filter date_range" method="get">
                                         <input type="hidden" name="controller" value="CategoryStatsAdmin" />
                                         <div class="date_range__field">
@@ -100,13 +100,13 @@
     <form method="post" class="fn_form_list">
         <input type="hidden" name="session_id" value="{$smarty.session.id}" />
         <div class="okay_list products_list fn_sort_list">
-            {*Шапка таблицы*}
+            {*Шапка таблиці*}
             <div class="okay_list_head">
                 <div class="okay_list_heading okay_list_categorystats_categories">{$btr->general_category|escape}</div>
                 <div class="okay_list_heading okay_list_categorystats_total">{$btr->general_sales_amount|escape}</div>
                 <div class="okay_list_heading okay_list_categorystats_setting">{$btr->general_amount|escape}</div>
             </div>
-            {*Параметры элемента*}
+            {*Параметри елемента*}
             <div class="okay_list_body">
                 {function name=categories_list_tree level=0}
                     {foreach $categories as $category}

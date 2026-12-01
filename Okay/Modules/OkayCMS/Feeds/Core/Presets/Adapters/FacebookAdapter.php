@@ -99,8 +99,8 @@ class FacebookAdapter extends AbstractPresetAdapter
             $result['link']['data'] = Router::generateUrl('product', ['url' => $product->url], true);
         }
 
-        //  добавляем описание
-        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаем html текст полностью в CDATA
+        //  додаємо опис
+        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаємо html-текст повністю в CDATA
             if (empty($product->description) && empty($product->annotation)) {
                 $result['description']['data'] = '';
             } else {
@@ -130,7 +130,7 @@ class FacebookAdapter extends AbstractPresetAdapter
         $price = round($product->price, 2);
         $comparePrice = round($product->compare_price, 2);
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($product->price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);

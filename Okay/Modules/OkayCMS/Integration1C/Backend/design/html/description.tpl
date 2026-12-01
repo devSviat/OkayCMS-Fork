@@ -1,6 +1,6 @@
 {$meta_title = $btr->okaycms__integration_ic__description_title|escape scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -72,7 +72,7 @@
 </div>
 
 <div class="row">
-    {*Блок статусов заказов*}
+    {*Блок статусів замовлень*}
     <div class="col-lg-12 col-md-12">
         <div class="fn_toggle_wrap">
             <div class="toggle_body_wrap on fn_card">
@@ -80,7 +80,7 @@
                     <input type="hidden" value="status" name="status">
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
                     <div class="okay_list boxed">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_order_stg_sts_name_1c">{$btr->general_name|escape}</div>
                             <div class="okay_list_heading okay_list_order_stg_sts_status2">{$btr->order_settings_1c_action|escape}</div>
@@ -124,7 +124,7 @@
                             {/if}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer">
                             <div class="okay_list_foot_left"></div>
                             <button type="submit" value="labels" class="btn btn_small btn_blue">
@@ -143,7 +143,7 @@
                                         <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                                     </div>
                                 </div>
-                                {*Параметры элемента*}
+                                {*Параметри елемента*}
                                 <div class="toggle_body_wrap on fn_card">
                                     <div class="row">
                                         <div class="fn_step-1 col-lg-4 col-md-6">

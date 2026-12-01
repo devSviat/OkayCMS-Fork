@@ -7,10 +7,10 @@ namespace Okay\Helpers;
 interface GetListInterface
 {
     /**
-     * @param array $filter фильтр, который передастся в Entity
-     * @param null $sortName название сотрировки
-     * @param null|false|array $excludedFields поля, которые стоит исключить из выборки. null - использовать стандартный
-     * набор, false - не исключать (доставать вообще все поля), array - свой набор полей, которые стоит исключить.
+     * @param array $filter фільтр, який передасться в Entity
+     * @param null $sortName назва сортування
+     * @param null|false|array $excludedFields поля, які варто виключити з вибірки. null - використовувати стандартний
+     * набір, false - не виключати (діставати взагалі всі поля), array - свій набір полів, які варто виключити.
      * @return array
      * @throws \Exception
      */

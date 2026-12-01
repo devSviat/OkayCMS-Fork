@@ -1,6 +1,6 @@
 {*
-Для отладки данного сообщение пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailOrderAdmin&order_id=1
-если потребуется, измените параметр order_id
+Для налагодження цього повідомлення перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailOrderAdmin&order_id=1
+якщо буде потрібно, змініть параметр order_id
 *}
 {if $order->paid}
     {$subject = "`$btr->email_order` `$order->id` `$btr->email_paid`" scope=global}

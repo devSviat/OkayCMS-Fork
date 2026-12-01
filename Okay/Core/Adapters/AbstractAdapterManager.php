@@ -29,7 +29,7 @@ abstract class AbstractAdapterManager
             return;
         }
 
-        // todo исключение, если нет адаптера
+        // todo виняток, якщо немає адаптера
         $this->createAdapter($adapterName);
     }
     

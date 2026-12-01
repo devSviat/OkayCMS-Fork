@@ -17,7 +17,7 @@ class BaseNode
     /**
      * BaseNode constructor.
      * @param $element
-     * @param string|false $close название закрывающего тега, если передать false - считается что тег самозакрывающийся
+     * @param string|false $close назва закриваючого тега, якщо передати false - вважається, що тег самозакривний
      */
     public function __construct($element, $close = '')
     {
@@ -45,7 +45,7 @@ class BaseNode
     }
     
     /**
-     * Метод возвращает массив дочерних элементов
+     * Метод повертає масив дочірніх елементів
      * 
      * @return array
      */
@@ -54,12 +54,12 @@ class BaseNode
         return $this->children;
     }
     
-    // Метод заменяет всё содержимое элемента новым элементом
+    // Метод замінює весь вміст елемента новим елементом
     public function text(TextNode $node)
     {
-        // Удаляем все дочерние ноды
+        // Видаляємо всі дочірні ноди
         $this->removeAllChild();
-        // Добавляем новую ноду
+        // Додаємо нову ноду
         $this->append($node);
     }
     
@@ -68,10 +68,10 @@ class BaseNode
         if (!empty($this->parent())) {
             $parent = $this->parent();
             $childrenOfPrent = $parent->children();
-            // Удаляем все дочерние элементы родителя
+            // Видаляємо всі дочірні елементи батька
             $parent->removeAllChild();
             foreach ($childrenOfPrent as $child) {
-                // Возвращаем в дочерние элементы все, кроме текущего
+                // Повертаємо в дочірні елементи все, окрім поточного
                 if ($child !== $this) {
                     $parent->append($child);
                     //break;

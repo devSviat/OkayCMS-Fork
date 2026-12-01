@@ -228,7 +228,7 @@ class BackendBlogHelper
     }
 
     /**
-     * @param array $filter аргумент метода getRelatedProducts()
+     * @param array $filter аргумент методу getRelatedProducts()
      * @return mixed|void|null
      * @throws \Exception
      */

@@ -6,7 +6,7 @@ if (!$managers->access('style_templates', $manager)) {
     exit();
 }
 
-// Проверка сессии для защиты от xss
+// Перевірка сесії для захисту від xss
 if (!$request->checkSession()) {
     trigger_error('Session expired', E_USER_WARNING);
     exit();
@@ -15,7 +15,7 @@ $content = $request->post('content');
 $style = $request->post('style');
 $theme = $request->post('theme', 'string');
 
-/*Сохранение стилей из админки*/
+/*Збереження стилів з адмінки*/
 $file = $config->root_dir.'design/'.$theme.'/css/'.$style;
 
 if (pathinfo($style, PATHINFO_EXTENSION) != 'css' || $file != realpath($file)) {

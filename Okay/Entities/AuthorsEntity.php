@@ -126,7 +126,7 @@ class AuthorsEntity extends Entity
     {
         $author = $this->findOne(['id' => $authorId]);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $author->position;
 
         $newAuthor = new \stdClass();
@@ -142,10 +142,10 @@ class AuthorsEntity extends Entity
         $newAuthor->id = null;
         $newAuthor->url = '';
 
-        //Добавляем новую запись в бд
+        //Додаємо новий запис у бд
         $newAuthorId = $this->add($newAuthor);
 
-        // Сдвигаем страницы вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо сторінки вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table('__authors')
             ->set('position', 'position+1')

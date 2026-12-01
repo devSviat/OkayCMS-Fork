@@ -38,7 +38,7 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
     /** @var RouterCacheEntity */
     private $cacheEntity;
 
-    // Сообщаем что данная стратегия может использовать sql для формирования урла
+    // Повідомляємо, що ця стратегія може використовувати sql для формування урла
     protected $isUsesSqlToGenerate = true;
     protected $cacheInitFromDb = false;
 
@@ -61,9 +61,9 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
     {
         if (empty($url)) {
             return '';
-        } elseif ($route = ProductRoute::getUrlSlugAlias($url)) {// Может уже указали для этого урла его slug
+        } elseif ($route = ProductRoute::getUrlSlugAlias($url)) {// Можливо, для цього урла вже вказали його slug
             return $route;
-        } elseif (ProductRoute::getUseSqlToGenerate() === false) {// Если запретили выполнять запросы для генерации урла
+        } elseif (ProductRoute::getUseSqlToGenerate() === false) {// Якщо заборонили виконувати запити для генерації урла
             $this->logger->notice('For generate route to product "'.$url.'" need execute SQL query. Or set url through "Okay\Core\Routes\ProductRoute::setUrlSlugAlias()"');
             return '';
         }
@@ -88,10 +88,10 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
             $slug = $category->path_url.'/'.$product->url;
         }
 
-        // Запоминаем в оперативке slug для этого урла
+        // Запам'ятовуємо в оперативній пам'яті slug для цього урла
         ProductRoute::setUrlSlugAlias($url, $slug);
 
-        // Сохраняем в базу slug, чтобы его больше не генерить
+        // Зберігаємо в базу slug, щоб його більше не генерувати
         $this->cacheEntity->add([
             'url' => $url,
             'slug_url' => $slug,
@@ -152,7 +152,7 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
 
         $urlParams = explode('/', trim($noCategoryPathUri, '/'));
 
-        // Здесь остался только урл товара и возможно id варианта, если еще что-то - бросаем 404
+        // Тут залишився тільки урл товару і, можливо, id варіанта, якщо ще щось є - кидаємо 404
         if (count($urlParams) > 2) {
             return false;
         }

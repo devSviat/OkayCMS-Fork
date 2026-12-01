@@ -14,12 +14,12 @@ class Request
     private $startTime;
 
     /**
-     * @var string содержит название директории в которой установлен окай.
+     * @var string містить назву директорії, у якій встановлено окай.
      */
     private $basePath;
 
     /**
-     * @var string содержит URL страницы, без папки и языковой приставки
+     * @var string містить URL сторінки, без папки та мовного префікса
      */
     private $pageUrl;
     
@@ -40,9 +40,9 @@ class Request
     }
 
     /**
-     * Возвращает массив $argv.
-     * Если параметры были переданы как key=value key2=value2 будет возвращен массив
-     * где ключ будет названием параметра
+     * Повертає масив $argv.
+     * Якщо параметри були передані як key=value key2=value2, буде повернуто масив,
+     * де ключем буде назва параметра
      * @return array
      */
     public static function getArgv()
@@ -63,7 +63,7 @@ class Request
     }
 
     /**
-     * Метод возвращает текущий URL с протоколом и REQUEST_URI
+     * Метод повертає поточний URL з протоколом і REQUEST_URI
      * 
      * @return string
      */
@@ -111,10 +111,10 @@ class Request
     }
 
     /**
-     * Метод возвращает REQUEST_URI без учёта подпапки сайта. т.е. только от корня сайта
+     * Метод повертає REQUEST_URI без урахування підпапки сайту, тобто лише від кореня сайту
      * Напр. для URL https://demookay.com/subfolder/catalog/mebel-dlya-doma?param=value
-     * $_SERVER['REQUEST_URI'] будет равен /subfolder/catalog/mebel-dlya-doma?param=value
-     * а текущий метод вернёт catalog/mebel-dlya-doma?param=value
+     * $_SERVER['REQUEST_URI'] дорівнюватиме /subfolder/catalog/mebel-dlya-doma?param=value
+     * а поточний метод поверне catalog/mebel-dlya-doma?param=value
      * 
      * @return string
      */
@@ -124,7 +124,7 @@ class Request
     }
     
     /**
-     * Метод возвращает домен вместе с подпапкой (корень сайта)
+     * Метод повертає домен разом з підпапкою (корінь сайту)
      * 
      * @return string
      */
@@ -134,7 +134,7 @@ class Request
     }
 
     /**
-     * Метод возвращает текущий домен с протоколом
+     * Метод повертає поточний домен з протоколом
      * 
      * @return string
      */
@@ -179,10 +179,10 @@ class Request
     }
     
     /**
-     * Определение request-метода обращения к странице (GET, POST)
-     * Если задан аргумент функции (название метода, в любом регистре), возвращает true или false
-     * Если аргумент не задан, возвращает имя метода
-     * Пример:
+     * Визначення request-методу звернення до сторінки (GET, POST)
+     * Якщо задано аргумент функції (назва методу, в будь-якому регістрі), повертає true або false
+     * Якщо аргумент не задано, повертає ім'я методу
+     * Приклад:
      *
      *    if($request->method('post'))
      *        print 'Request method is POST';
@@ -215,9 +215,9 @@ class Request
     }
     
     /**
-     * Возвращает переменную _GET, отфильтрованную по заданному типу, если во втором параметре указан тип фильтра
-     * Второй параметр $type может иметь такие значения: integer, string, boolean
-     * Если $type не задан, возвращает переменную в чистом виде
+     * Повертає змінну _GET, відфільтровану за заданим типом, якщо в другому параметрі вказано тип фільтра
+     * Другий параметр $type може мати такі значення: integer, string, boolean
+     * Якщо $type не задано, повертає змінну в чистому вигляді
      * @var string $name
      * @var string $type
      * @var string $default
@@ -239,7 +239,7 @@ class Request
             $val = $default;
         }
 
-        // На входе удаляем html теги
+        // На вході видаляємо html теги
         if ($stripTags === true && !empty($val)) {
             $val = $this->recursiveStripTags($val);
         }
@@ -287,9 +287,9 @@ class Request
     }
     
     /**
-     * Возвращает переменную _POST, отфильтрованную по заданному типу, если во втором параметре указан тип фильтра
-     * Второй параметр $type может иметь такие значения: integer, string, boolean
-     * Если $type не задан, возвращает переменную в чистом виде
+     * Повертає змінну _POST, відфільтровану за заданим типом, якщо в другому параметрі вказано тип фільтра
+     * Другий параметр $type може мати такі значення: integer, string, boolean
+     * Якщо $type не задано, повертає змінну в чистому вигляді
      * @var string $name
      * @var string $type
      * @var string $default
@@ -335,9 +335,9 @@ class Request
     }
     
     /**
-     * Возвращает переменную _FILES
-     * Обычно переменные _FILES являются двухмерными массивами, поэтому можно указать второй параметр,
-     * например, чтобы получить имя загруженного файла: $filename = $request->files('myfile', 'name');
+     * Повертає змінну _FILES
+     * Зазвичай змінні _FILES є двовимірними масивами, тому можна вказати другий параметр,
+     * наприклад, щоб отримати ім'я завантаженого файлу: $filename = $request->files('myfile', 'name');
      * @var string $name
      * @var string $name2
      * @return array|null
@@ -412,7 +412,7 @@ class Request
     }
     
     /**
-     * Проверка сессии
+     * Перевірка сесії
      */
     public function checkSession()
     {
@@ -435,7 +435,7 @@ class Request
     }
     
     /**
-     * Формирование ссылки
+     * Формування посилання
      * 
      * @var array $params
      * @return string

@@ -39,7 +39,7 @@ class OrderController extends AbstractController
             $order->coupon = $couponsEntity->get((string)$order->coupon_code);
             if ($order->coupon && $order->coupon->valid && $order->total_price >= $order->coupon->min_order_price) {
                 if ($order->coupon->type == 'absolute') {
-                    // Абсолютная скидка не более суммы заказа
+                    // Абсолютна знижка не більша за суму замовлення
                     $order->coupon->coupon_percent = round(100 - ($order->total_price * 100) / ($order->total_price + $order->coupon->value), 2);
                 } else {
                     $order->coupon->coupon_percent = $order->coupon->value;
@@ -52,7 +52,7 @@ class OrderController extends AbstractController
         $orderMetadataHelper->setUp($order);
         $this->setMetadataHelper($orderMetadataHelper);
         
-        /*Выбор другого способа оплаты*/
+        /*Вибір іншого способу оплати*/
         if ($this->request->method('post')) {
             $paymentMethodId = $this->request->post('payment_method_id', 'integer');
             $resetPaymentMethod = !$paymentMethodId && $this->request->post('reset_payment_method');
@@ -70,24 +70,24 @@ class OrderController extends AbstractController
             }
         }
         
-        // Способ доставки
+        // Спосіб доставки
         $delivery = $ordersHelper->getOrderDelivery($order);
         $this->design->assign('delivery', $delivery);
         $orderStatuses = $orderStatusEntity->get(intval($order->status_id));
         $this->design->assign('order_status', $orderStatuses);
         $this->design->assign('purchases', $purchases);
         
-        // Способ оплаты
+        // Спосіб оплати
         if (!empty($order->payment_method_id)) {
             $paymentMethod = $ordersHelper->getOrderPaymentMethod($order);
             $this->design->assign('payment_method', $paymentMethod);
         }
         
-        // Варианты оплаты
+        // Варіанти оплати
         $paymentMethods = $ordersHelper->getOrderPaymentMethodsList($order);
         $this->design->assign('payment_methods', $paymentMethods);
         
-        // Все валюты
+        // Усі валюти
         $this->design->assign('all_currencies', $currenciesEntity->mappedBy('id')->find());
 
         // Скидки
@@ -96,7 +96,7 @@ class OrderController extends AbstractController
 
         $this->design->assign('noindex_nofollow', true);
         
-        // Выводим заказ
+        // Виводимо замовлення
         $this->response->setContent('order.tpl');
     }
     

@@ -2,7 +2,7 @@
     {$meta_title = "`$btr->general_theme` {$theme->name|escape}" scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -33,7 +33,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -56,7 +56,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -171,7 +171,7 @@
     </div>
 </div>
 
-{*Форма подтверждения действия*}
+{*Форма підтвердження дії*}
 <div id="fn_delete_theme" class="modal fade show" role="document">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -214,7 +214,7 @@
             $("input[name=theme]").val($(this).data('set_name'));
             $("input[name=theme]").closest('form').trigger('submit');
         });
-        // Клонировать текущую тему
+        // Клонувати поточну тему
         $('.fn_clone_theme').on('click',function(e){
             e.preventDefault();
             $("input[name=action]").val('clone_theme');

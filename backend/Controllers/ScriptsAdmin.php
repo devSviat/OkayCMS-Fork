@@ -16,7 +16,7 @@ class ScriptsAdmin extends IndexAdmin
 
         $scripts_dir = 'design/'.$currentTheme.'/js/';
         $scripts = [];
-        // Чтаем все js-файлы
+        // Читаємо всі js-файли
         if ($handle = opendir($scripts_dir)) {
             while(false !== ($file = readdir($handle))) {
                 if(is_file($scripts_dir.$file) && $file[0] != '.'  && pathinfo($file, PATHINFO_EXTENSION) == 'js') {
@@ -27,7 +27,7 @@ class ScriptsAdmin extends IndexAdmin
             asort($scripts);
         }
 
-        // Текущий скрипт
+        // Поточний скрипт
         // Перевірялось лише розширення, тому "../../../../other/app.js"
         // читало .js з будь-якого місця на диску.
         $script_file = SafeFileName::basename($this->request->get('file'));
@@ -37,31 +37,31 @@ class ScriptsAdmin extends IndexAdmin
         }
 
 
-        // Если не указан - вспоминаем его из сессии
+        // Якщо не вказано - згадуємо його із сесії
         if (empty($script_file) && isset($_SESSION['last_edited_script'])) {
             $script_file = $_SESSION['last_edited_script'];
         }
-        // Иначе берем первый файл из списка
+        // Інакше беремо перший файл зі списку
         elseif (empty($script_file)) {
             $script_file = reset($scripts);
         }
 
-        // Передаем имя скрипта в дизайн
+        // Передаємо ім'я скрипта в дизайн
         $this->design->assign('script_file', $script_file);
 
-        // Если можем прочитать файл - передаем содержимое в дизайн
+        // Якщо можемо прочитати файл - передаємо вміст у дизайн
         if (is_readable($scripts_dir.$script_file)) {
             $script_content = file_get_contents($scripts_dir.$script_file);
             $this->design->assign('script_content', $script_content);
         }
 
-        // Если нет прав на запись - передаем в дизайн предупреждение
+        // Якщо немає прав на запис - передаємо в дизайн попередження
         if (!empty($script_file) && !is_writable($scripts_dir.$script_file) && !is_file($scripts_dir.'../locked')) {
             $this->design->assign('message_error', 'permissions');
         } elseif (is_file($scripts_dir.'../locked')) {
             $this->design->assign('message_error', 'theme_locked');
         } else {
-            // Запоминаем в сессии имя редактируемого скрипта
+            // Запам'ятовуємо в сесії ім'я скрипта, що редагується
             $_SESSION['last_edited_script'] = $script_file;
         }
 

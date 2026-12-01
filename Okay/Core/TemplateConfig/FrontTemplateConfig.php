@@ -90,7 +90,7 @@ class FrontTemplateConfig
 
     public function __destruct()
     {
-        // Инвалидация компилированных js и css файлов
+        // Інвалідація скомпільованих js і css файлів
         $css = glob($this->rootDir . $this->compileCssDir . $this->getTheme() . ".*.css");
         $cssMaps = glob($this->rootDir . $this->compileCssDir . $this->getTheme() . ".*.css.map");
         $js = glob($this->rootDir . $this->compileJsDir . $this->getTheme() . ".*.js");
@@ -99,7 +99,7 @@ class FrontTemplateConfig
         if (is_array($cacheFiles)) {
             foreach ($cacheFiles as $f) {
                 $fileTime = filemtime($f);
-                // Если файл редактировался более недели назад, удалим его, вероятнее всего он уже не нужен
+                // Якщо файл редагувався понад тиждень тому, видалимо його, найімовірніше він уже не потрібен
                 if ($fileTime !== false && time() - $fileTime > 604800) {
                     @unlink($f);
                 }
@@ -109,7 +109,7 @@ class FrontTemplateConfig
     
     public function getTheme()
     {
-        // Если тема уже удалена, выключим её для админа
+        // Якщо тему вже видалено, вимкнемо її для адміна
         if (!empty($this->adminTheme) && !is_dir(__DIR__ . '/../../../design/' . $this->adminTheme . '/html')) {
             $SL = ServiceLocator::getInstance();
 
@@ -132,7 +132,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * Метод возвращает все зарегистрированные css из активного шаблона, нужно чтобы в админке в редакторе их подставить
+     * Метод повертає всі зареєстровані css з активного шаблону, потрібно, щоб в адмінці в редакторі їх підставити
      *
      * @return array
      */
@@ -142,24 +142,24 @@ class FrontTemplateConfig
 
         $css = [];
 
-        // Подключаем основной файл стилей
+        // Підключаємо основний файл стилів
         if (($cssFilename = $this->cssConfig->compileRegistered(TC_POSITION_HEAD, $this->compileCssDir, $this->getTheme())) !== '') {
             $css[] = $cssFilename;
         }
 
-        // Подключаем дополнительные индивидуальные файлы стилей
+        // Підключаємо додаткові індивідуальні файли стилів
         if (($individualCss_filenames = $this->cssConfig->compileRegisteredIndividual(TC_POSITION_HEAD, $this->compileCssDir, $this->getTheme())) !== []) {
             foreach ($individualCss_filenames as $cssFilename) {
                 $css[] = $cssFilename;
             }
         }
 
-        // Подключаем основной файл стилей
+        // Підключаємо основний файл стилів
         if (($cssFilename = $this->cssConfig->compileRegistered(TC_POSITION_FOOTER, $this->compileCssDir, $this->getTheme())) !== '') {
             $css[] = $cssFilename;
         }
 
-        // Подключаем дополнительные индивидуальные файлы стилей
+        // Підключаємо додаткові індивідуальні файли стилів
         if (($individualCss_filenames = $this->cssConfig->compileRegisteredIndividual(TC_POSITION_FOOTER, $this->compileCssDir, $this->getTheme())) !== []) {
             foreach ($individualCss_filenames as $cssFilename) {
                 $css[] = $cssFilename;
@@ -170,7 +170,7 @@ class FrontTemplateConfig
     }
     
     /**
-     * Метод возвращает теги на подключение всех зарегистрированных js и css для блока head
+     * Метод повертає теги підключення всіх зареєстрованих js і css для блока head
      * @return string
      * @throws \Exception
      */
@@ -187,7 +187,7 @@ class FrontTemplateConfig
 
         $head = '';
 
-        // Добавляем в шапку предзагрузчики
+        // Додаємо в шапку предзавантажувачі
         if ($this->config->get('preload_head_css')) {
             if ($this->headCssFilename !== '') {
                 $head .= "<link href=\"{$this->headCssFilename}\" as=\"style\" rel=\"preload\">" . PHP_EOL;
@@ -241,7 +241,7 @@ class FrontTemplateConfig
             }
         }
         
-        // Подключаем динамический JS (scripts.tpl)
+        // Підключаємо динамічний JS (scripts.tpl)
         $commonJsFile = "design/" . $this->getTheme() . "/html/common_js.tpl";
         if (is_file($commonJsFile)) {
             $filename = md5_file($commonJsFile) . json_encode($_GET);
@@ -294,7 +294,7 @@ class FrontTemplateConfig
     }
     
     /**
-     * Метод возвращает теги на подключение всех зарегистрированных js и css для футера
+     * Метод повертає теги підключення всіх зареєстрованих js і css для футера
      * @return string
      * @throws \Exception
      */
@@ -325,7 +325,7 @@ class FrontTemplateConfig
             $design->setTemplatesDir('backend/design/html');
             $design->setCompiledDir('backend/design/compiled');
 
-            // Перевод админки
+            // Переклад адмінки
             /** @var BackendTranslations $backendTranslations */
             $backendTranslations = $SL->getService(BackendTranslations::class);
             $backendTranslations->initTranslations($manager->lang);
@@ -333,13 +333,13 @@ class FrontTemplateConfig
             $design->assign('btr', $backendTranslations);
             $footer .= $design->fetch('admintooltip.tpl');
 
-            // Возвращаем настройки компилирования файлов smarty
+            // Повертаємо налаштування компілювання файлів smarty
             $design->setTemplatesDir($templatesDir);
             $design->setCompiledDir($compiledDir);
 
         }
 
-        // Подключаем динамический JS (scripts.tpl)
+        // Підключаємо динамічний JS (scripts.tpl)
         $dynamicJsFile = "design/" . $this->getTheme() . "/html/scripts.tpl";
         if (is_file($dynamicJsFile)) {
             // Той самий ключ, під яким сторінка склала свої змінні: інакше скрипт
@@ -402,7 +402,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * метод компилирует индивидуальный CSS файл, который подключили через смарти плагин
+     * метод компілює індивідуальний CSS файл, який підключили через смарті плагін
      * @param $filename
      * @param string $dir
      * @return string
@@ -418,7 +418,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * метод компилирует индивидуальный JS файл, который подключили через смарти плагин
+     * метод компілює індивідуальний JS файл, який підключили через смарті плагін
      * @param $filename
      * @param string $dir
      * @param bool $defer
@@ -440,36 +440,36 @@ class FrontTemplateConfig
         $this->registerTemplateFiles();
         $this->registerDebugBarFiles();
 
-        // Подключаем основной файл стилей
+        // Підключаємо основний файл стилів
         $this->headCssFilename = $this->cssConfig->compileRegistered(TC_POSITION_HEAD, $this->compileCssDir, $this->getTheme());
 
-        // Подключаем дополнительные индивидуальные файлы стилей
+        // Підключаємо додаткові індивідуальні файли стилів
         $this->headIndividualCssFilenames = $this->cssConfig->compileRegisteredIndividual(TC_POSITION_HEAD, $this->compileCssDir, $this->getTheme());
 
-        // Подключаем основной JS файл
+        // Підключаємо основний JS файл
         $this->headJsFilename = $this->jsConfig->compileRegistered(TC_POSITION_HEAD, $this->compileJsDir, $this->getTheme());
 
-        // Подключаем дополнительные индивидуальные JS файлы
+        // Підключаємо додаткові індивідуальні JS файли
         $this->headIndividualJsFilenames = $this->jsConfig->compileRegisteredIndividual(TC_POSITION_HEAD, $this->compileJsDir, $this->getTheme());
         
         // footer
-        // Подключаем основной файл стилей
+        // Підключаємо основний файл стилів
         $this->footerCssFilename = $this->cssConfig->compileRegistered(TC_POSITION_FOOTER, $this->compileCssDir, $this->getTheme());
 
-        // Подключаем дополнительные индивидуальные файлы стилей
+        // Підключаємо додаткові індивідуальні файли стилів
         $this->footerIndividualCssFilenames = $this->cssConfig->compileRegisteredIndividual(TC_POSITION_FOOTER, $this->compileCssDir, $this->getTheme());
 
-        // Подключаем основной JS файл
+        // Підключаємо основний JS файл
         $this->footerJsFilename = $this->jsConfig->compileRegistered(TC_POSITION_FOOTER, $this->compileJsDir, $this->getTheme());
 
-        // Подключаем дополнительные индивидуальные JS файлы
+        // Підключаємо додаткові індивідуальні JS файли
         $this->footerIndividualJsFilenames = $this->jsConfig->compileRegisteredIndividual(TC_POSITION_FOOTER, $this->compileJsDir, $this->getTheme());
         
     }
     
     /**
      * @param string $position
-     * @return string html для подключения js и css шаблона
+     * @return string html для підключення js і css шаблону
      * @throws \Exception
      */
     private function getIncludeHtml($position = null)
@@ -477,48 +477,48 @@ class FrontTemplateConfig
         $includeHtml = '';
         if (empty($position) || $position == TC_POSITION_HEAD) {
             
-            // Подключаем основной файл стилей
+            // Підключаємо основний файл стилів
             if ($this->headCssFilename !== '') {
                 $includeHtml .= "<link href=\"{$this->headCssFilename}\" type=\"text/css\" rel=\"stylesheet\">" . PHP_EOL;
             }
 
-            // Подключаем дополнительные индивидуальные файлы стилей
+            // Підключаємо додаткові індивідуальні файли стилів
             if ($this->headIndividualCssFilenames !== []) {
                 foreach ($this->headIndividualCssFilenames as $filename) {
                     $includeHtml .= $this->compileIndividualCss($filename);
                 }
             }
 
-            // Подключаем основной JS файл
+            // Підключаємо основний JS файл
             if ($this->headJsFilename !== '') {
                 $includeHtml .= "<script src=\"{$this->headJsFilename}\"" . ($this->scriptsDefer == true ? " defer" : '') . "></script>" . PHP_EOL;
             }
 
-            // Подключаем дополнительные индивидуальные JS файлы
+            // Підключаємо додаткові індивідуальні JS файли
             if ($this->headIndividualJsFilenames !== []) {
                 foreach ($this->headIndividualJsFilenames as $filename) {
                     $includeHtml .= $this->compileIndividualJs($filename);
                 }
             }
         } else {
-            // Подключаем основной файл стилей
+            // Підключаємо основний файл стилів
             if ($this->footerCssFilename !== '') {
                 $includeHtml .= "<link href=\"{$this->footerCssFilename}\" type=\"text/css\" rel=\"stylesheet\">" . PHP_EOL;
             }
 
-            // Подключаем дополнительные индивидуальные файлы стилей
+            // Підключаємо додаткові індивідуальні файли стилів
             if ($this->footerIndividualCssFilenames !== []) {
                 foreach ($this->footerIndividualCssFilenames as $filename) {
                     $includeHtml .= $this->compileIndividualCss($filename);
                 }
             }
 
-            // Подключаем основной JS файл
+            // Підключаємо основний JS файл
             if ($this->footerJsFilename !== '') {
                 $includeHtml .= "<script src=\"{$this->footerJsFilename}\"" . ($this->scriptsDefer == true ? " defer" : '') . "></script>" . PHP_EOL;
             }
 
-            // Подключаем дополнительные индивидуальные JS файлы
+            // Підключаємо додаткові індивідуальні JS файли
             if ($this->footerIndividualJsFilenames !== []) {
                 foreach ($this->footerIndividualJsFilenames as $filename) {
                     $includeHtml .= $this->compileIndividualJs($filename);
@@ -555,7 +555,7 @@ class FrontTemplateConfig
     
     private function checkFile($filename, $type, $dir = null)
     {
-        // файлы по http регистрировать нельзя
+        // файли по http реєструвати не можна
         if (preg_match('~^(https?:)?//~', $filename)) {
             return false;
         }
@@ -596,7 +596,7 @@ class FrontTemplateConfig
         if (($themeCss = include 'design/' . $this->getTheme() . '/css.php') && is_array($themeCss)) {
             /** @var Css $cssItem */
             foreach ($themeCss as $cssItem) {
-                // Файл настроек шаблона регистрировать не нужно
+                // Файл налаштувань шаблону реєструвати не потрібно
                 if ($cssItem->getFilename() != $this->themeSettingsFileName && $this->checkFile($cssItem->getFilename(), self::TYPE_CSS, $cssItem->getDir()) === true) {
                     $fullPath = $this->getFullPath($cssItem->getFilename(), self::TYPE_CSS, $cssItem->getDir());
                     $this->cssConfig->register($cssItem, $fullPath);
@@ -607,7 +607,7 @@ class FrontTemplateConfig
         $runningModules = $this->modules->getRunningModules();
         foreach ($runningModules as $runningModule) {
 
-            //  пропускаем не активированные модули
+            //  пропускаємо не активовані модулі
             if (empty($runningModule['is_active'])) {
                 continue;
             }
@@ -643,7 +643,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * Метод регистрирует асеты для панели отладки
+     * Метод реєструє асети для панелі налагодження
      */
     private function registerDebugBarFiles()
     {
@@ -674,7 +674,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * Метод возвращает путь к css файлу, с учетом того, что его моги переопределить в дизайне для кастомизации
+     * Метод повертає шлях до css файлу з урахуванням того, що його могли перевизначити в дизайні для кастомізації
      * 
      * @param Css $cssItem
      * @param $module
@@ -694,7 +694,7 @@ class FrontTemplateConfig
     }
 
     /**
-     * Метод возвращает путь к js файлу, с учетом того, что его моги переопределить в дизайне для кастомизации
+     * Метод повертає шлях до js файлу з урахуванням того, що його могли перевизначити в дизайні для кастомізації
      * 
      * @param Js $jsItem
      * @param $module

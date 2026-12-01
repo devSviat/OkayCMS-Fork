@@ -41,7 +41,7 @@ class ManagersAdmin extends IndexAdmin
                 $this->postRedirectGet->redirect();
             }
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $this->request->post('check');
             if (is_array($ids) && $this->request->post('action') === 'delete') {
                 // Видалення — лише у вікні підтвердження, лише нижчих чи рівних

@@ -161,7 +161,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         return ExtenderFacade::execute([static::class, __FUNCTION__], true, func_get_args());
     }
 
-    private function unlinkImageFiles($productsIds, $imagesIds) // todo нужно ли?
+    private function unlinkImageFiles($productsIds, $imagesIds) // todo чи потрібно?
     {
         if (empty($productsIds) || empty($imagesIds)) {
             return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());
@@ -369,7 +369,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         return ExtenderFacade::execute([static::class, __FUNCTION__], $this->db->results(), func_get_args());
     }
 
-    /*Добавление связанных товаров*/
+    /*Додавання пов'язаних товарів*/
     public function addRelatedProduct($productId, $relatedId, $position = 0) {
         $insert = $this->queryFactory->newInsert();
         $insert->into('__related_products')
@@ -389,7 +389,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         return ExtenderFacade::execute([static::class, __FUNCTION__], $relatedId, func_get_args());
     }
 
-    /*Удаление связанных товаров*/
+    /*Видалення пов'язаних товарів*/
     public function deleteRelatedProduct($productId, $relatedId = null)
     {
         $delete = $this->queryFactory->newDelete();
@@ -427,7 +427,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
     public function getNeighborsProducts($categoryId, $position)
     {
         $pIds = [];
-        // предыдущий товар
+        // попередній товар
         $select = $this->queryFactory->newSelect();
         $select->from('__products p')
             ->cols(['id'])
@@ -449,7 +449,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
             $pIds[$pid] = 'prev';
         }
 
-        // следующий товар
+        // наступний товар
         $select = $this->queryFactory->newSelect();
         $select->from('__products p')
             ->cols(['id'])
@@ -502,7 +502,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         $productId = (int)$productId;
         $product = $this->findOne(['id' => $productId]);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $product->position;
         
         $newProduct = new \stdClass();
@@ -528,7 +528,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
 
         $newProductId = $this->add($newProduct);
 
-        // Сдвигаем товары вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо товари вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table('__products')
             ->set('position', 'position-1')
@@ -551,13 +551,13 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
             $brandsEntity->update($product->brand_id, ['last_modify' => 'now()']);
         }
 
-        // Дублируем категории
+        // Дублюємо категорії
         $categories = $categoriesEntity->getProductCategories($productId);
         foreach($categories as $i=>$c) {
             $categoriesEntity->addProductCategory($newProductId, $c->category_id, $i);
         }
 
-        // Дублируем изображения
+        // Дублюємо зображення
         $imagesIds = [];
         $images = $imagesEntity->find(['product_id'=>$productId]);
         foreach ($images as $image) {
@@ -578,7 +578,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
             $this->update($newProductId, $mainInfo);
         }
 
-        // Дублируем варианты
+        // Дублюємо варіанти
         $variants = $variantsEntity->find(['product_id'=>$productId]);
         foreach($variants as $variant) {
             $variant->product_id = $newProductId;
@@ -594,13 +594,13 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
             $variantsEntity->add($variant);
         }
 
-        // Дублируем значения свойств
+        // Дублюємо значення властивостей
         $values = $featuresValuesEntity->getProductValuesIds([$productId]);
         foreach($values as $value) {
             $featuresValuesEntity->addProductValue($newProductId, $value->value_id);
         }
 
-        // Дублируем связанные товары
+        // Дублюємо пов'язані товари
         $related = $this->getRelatedProducts(['product_id' => $productId]);
         foreach ($related as $r) {
             $this->addRelatedProduct($newProductId, $r->related_id, $r->position);
@@ -639,7 +639,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
                         $this->update($newProductId, $destinationProduct);
                     }
 
-                    // Дублируем варианты
+                    // Дублюємо варіанти
                     if (!empty($variantLangFields)) {
                         $variants = $variantsEntity->find(['product_id'=>$newProductId]);
                         $sourceVariants = $variantsEntity->find(['product_id'=>$productId]);
@@ -731,7 +731,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
                 break;
         }
 
-        // Если передали флаг, что нужно сместить товары не в наличии в конец списка, добавим SQL запрос
+        // Якщо передали прапор, що потрібно змістити товари не в наявності в кінець списку, додамо SQL запит
         if (!empty($orderFields) && isset($additionalData['in_stock_first']) && $additionalData['in_stock_first'] === true) {
             array_unshift($orderFields, '((SELECT count(pv.id) FROM __variants pv WHERE (pv.stock IS NULL OR pv.stock>0) AND p.id = pv.product_id)>0) DESC');
         }
@@ -753,13 +753,13 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
     protected function filter__features($features, $filter)
     {
         $subQuery = $this->queryFactory->newSelect();
-        // Алиас для таблицы без языков
+        // Аліас для таблиці без мов
         $optionsPx = 'fv';
 
         if (!empty($this->lang->getLangId())) {
             $subQuery->where('lfv.lang_id=' . (int)$this->lang->getLangId())
                 ->join('LEFT', '__lang_features_values AS lfv', 'pf.value_id=lfv.feature_value_id');
-            // Алиас для таблицы с языками
+            // Аліас для таблиці з мовами
             $optionsPx = 'lfv';
         }
 
@@ -780,7 +780,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
 
             if (!empty($filter['visible'])) {
                 $subQuery->join('LEFT', '__products AS p', 'p.id=pf.product_id')
-                    ->where('p.visible = ' . (int)$filter['visible']); // TODO проверить, не может ли он удалиться ранее, когда применялся
+                    ->where('p.visible = ' . (int)$filter['visible']); // TODO перевірити, чи не може він видалитися раніше, коли застосовувався
             }
 
             $subQuery->from('__products_features_values AS pf')

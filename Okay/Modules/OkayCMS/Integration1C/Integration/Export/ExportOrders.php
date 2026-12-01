@@ -55,7 +55,7 @@ class ExportOrders extends AbstractExport
             $doc->addChild ( "Дата", $date->format('Y-m-d'));
             $doc->addChild ( "ХозОперация", "Заказ товара" );
             $doc->addChild ( "Роль", "Продавец" );
-            $doc->addChild ( "Валюта", "грн" );//Вводится в зависимости от валюты в 1С // todo валюта сайта и 1С
+            $doc->addChild ( "Валюта", "грн" );//Вводиться залежно від валюти в 1С // todo валюта сайту та 1С
             $doc->addChild ( "Курс", "1" );
             $doc->addChild ( "Сумма", $order->total_price);
             $doc->addChild ( "Время",  $date->format('H:i:s'));
@@ -81,7 +81,7 @@ class ExportOrders extends AbstractExport
 
             $name = $order->name . ($order->last_name ? ' '.$order->last_name : '');
 
-            // Контрагенты
+            // Контрагенти
             $k1 = $doc->addChild ( 'Контрагенты' );
             $k1_1 = $k1->addChild ( 'Контрагент' );
             $k1_2 = $k1_1->addChild ( "Ид", $name);
@@ -97,7 +97,7 @@ class ExportOrders extends AbstractExport
             $p1_4 = $p1_3->addChild ( "Ид", $name);
             $p1_4 = $p1_3->addChild ( "Наименование", $name);
 
-            // Доп параметры
+            // Дод. параметри
 //            $addr = $k1_1->addChild ('АдресРегистрации');
 //            $addr->addChild ( 'Представление', $order->address );
 //            $addrField = $addr->addChild ( 'АдресноеПоле' );
@@ -131,7 +131,7 @@ class ExportOrders extends AbstractExport
                         $this->integration1C->db->query($select);
                         $variantId = $this->integration1C->db->result('external_id');
 
-                        // Если нет внешнего ключа товара - указываем наш id
+                        // Якщо немає зовнішнього ключа товару - вказуємо наш id
                         if (!empty($productId)) {
                             $id = $productId;
                         } else {
@@ -141,7 +141,7 @@ class ExportOrders extends AbstractExport
                             $id = $purchase->product_id;
                         }
 
-                        // Если нет внешнего ключа варианта - указываем наш id
+                        // Якщо немає зовнішнього ключа варіанта - вказуємо наш id
                         if (!empty($variantId)) {
                             $id = $id . '#' . $variantId;
                         } else {
@@ -208,7 +208,7 @@ class ExportOrders extends AbstractExport
                 $t1_4 = $t1_3->addChild ( "Значение", "Услуга" );
             }
 
-            // Способ оплаты и доставки
+            // Спосіб оплати та доставки
             $s1_2 = $doc->addChild ( "ЗначенияРеквизитов");
             
             $paymentMethod = $paymentsEntity->get((int)$order->payment_method_id);

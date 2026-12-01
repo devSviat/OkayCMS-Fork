@@ -134,7 +134,7 @@ class FeedsEntity extends Entity
     {
         $feed = $this->findOne(['id' => $feedId]);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $feed->position;
 
         $newFeed = new \stdClass();
@@ -150,10 +150,10 @@ class FeedsEntity extends Entity
         $newFeed->id = null;
         $newFeed->url = '';
 
-        //Добавляем новую запись в бд
+        //Додаємо новий запис у бд
         $newFeedId = $this->add($newFeed);
 
-        // Сдвигаем страницы вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо сторінки вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table(self::getTable())
             ->set('position', 'position+1')

@@ -49,7 +49,7 @@ class ReportStatEntity extends Entity
         $this->buildFilter($filter);
         $this->select->cols(["COUNT( DISTINCT " . $this->getTableAlias() . ".variant_id) as count"]);
 
-        // Уберем группировку и сортировку при подсчете по умолчанию
+        // Приберемо групування та сортування при підрахунку за замовчуванням
         $this->select->resetGroupBy();
         $this->select->resetOrderBy();
 
@@ -66,7 +66,7 @@ class ReportStatEntity extends Entity
 
         $this->select->where('p.variant_id IS NULL');
         
-        // Уберем группировку и сортировку при подсчете по умолчанию
+        // Приберемо групування та сортування при підрахунку за замовчуванням
         $this->select->resetGroupBy();
         $this->select->resetOrderBy();
 
@@ -90,7 +90,7 @@ class ReportStatEntity extends Entity
     
     protected function customOrder($order = null, array $orderFields = [], array $additionalData = [])
     {
-        // Пример, как реализовать кастомную сортировку.
+        // Приклад, як реалізувати кастомне сортування.
         switch ($order) {
             case 'price' :
                 $orderFields = [
@@ -185,7 +185,7 @@ class ReportStatEntity extends Entity
         }
     }
 
-    /*Выборка категоризации продаж*/
+    /*Вибірка категоризації продажів*/
     public function getCategorizedStat($filter = [])
     {
         $select = $this->queryFactory->newSelect();

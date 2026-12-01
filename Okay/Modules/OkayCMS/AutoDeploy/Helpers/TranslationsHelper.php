@@ -100,7 +100,7 @@ class TranslationsHelper
 
     public function writeThemeTranslations($langLabel, $translations)
     {
-        // На локалке не нужно записывать локальные переводы
+        // На локалці не потрібно записувати локальні переклади
         if (!($channel = $this->settings->get('deploy_build_channel')) || $channel == 'local') {
             return;
         }
@@ -127,7 +127,7 @@ class TranslationsHelper
         $this->setLocalVars($langLabel, $translationsToWrite);
         $this->translationsEntity->initTranslations(true);
 
-        // Удалим временный файл
+        // Видалимо тимчасовий файл
         unlink(__DIR__ . '/../tmp/' . $langLabel . '.php');
     }
 
@@ -139,7 +139,7 @@ class TranslationsHelper
         $vendor,
         $name
     ) {
-        // На локалке не нужно записывать локальные переводы
+        // На локалці не потрібно записувати локальні переклади
         if (!($channel = $this->settings->get('deploy_build_channel')) || $channel == 'local') {
             return;
         }
@@ -165,12 +165,12 @@ class TranslationsHelper
         $this->setLocalVars($langLabel, $translationsToWrite);
         $this->translationsEntity->initTranslations(true);
 
-        // Удалим временный файл
+        // Видалимо тимчасовий файл
         unlink(__DIR__ . '/../tmp/' . $langLabel . '.php');
     }
 
     /**
-     * Метод дополняет переводы локальными
+     * Метод доповнює переклади локальними
      * 
      * @param $translations
      * @param $langLabel

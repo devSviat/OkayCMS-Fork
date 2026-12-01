@@ -67,7 +67,7 @@ class Router {
         Config          $config
     ) {
         
-        // SL будем использовать только для получения сервисов, которые запросили для контроллера
+        // SL будемо використовувати лише для отримання сервісів, які запросили для контролера
         $this->serviceLocator = ServiceLocator::getInstance();
         
         $this->router        = $router;
@@ -116,8 +116,8 @@ class Router {
     }
 
     /**
-     * Запуск роутера. Здесь происходит регистрация всех роутов и последующее определение текущего роута.
-     * Текущий роут определяется по полю slug из роута
+     * Запуск роутера. Тут відбувається реєстрація всіх роутів і подальше визначення поточного роута.
+     * Поточний роут визначається за полем slug із роута
      * @throws \Exception
      */
     public function run()
@@ -197,7 +197,7 @@ class Router {
                 $this->modules->registerSmartyPlugins();
                 $this->modules->indexingNotInstalledModules();
 
-                // Если язык выключен, отдадим 404
+                // Якщо мову вимкнено, віддамо 404
                 if (!$language->enabled && !\Okay\Core\Security\SessionNames::isAdmin()) {
                     $controllerName = self::DEFAULT_CONTROLLER_NAMESPACE . 'ErrorController';
                     $method = 'pageNotFound';
@@ -231,7 +231,7 @@ class Router {
                 include_once 'Okay/Core/SmartyPlugins/SmartyPlugins.php';
 
                 DebugBar::stopMeasure('router');
-                // Если контроллер вернул false, кидаем 404
+                // Якщо контролер повернув false, кидаємо 404
 
                 if ($this->config->get('debug_mode')) {
                     $result = $this->createControllerInstance($controllerName, $method, $params, $routeVars, $defaults);
@@ -258,7 +258,7 @@ class Router {
     }
 
     /**
-     * Метод определяет текущий язык и устанавливает его в класс Languages
+     * Метод визначає поточну мову і встановлює її в клас Languages
      */
     public function resolveCurrentLanguage()
     {
@@ -267,7 +267,7 @@ class Router {
         $languages = array_reverse($languages);
         $router = clone $this->router;
 
-        // Если в урле есть приставка основного языка, редиректим на без неё 
+        // Якщо в урлі є префікс основної мови, редиректимо на урл без нього 
         $mainLanguage = self::$languages->getMainLanguage();
         $pattern = '/' . $mainLanguage->label . '(\/.*)?';
         $router->all($pattern, function() use ($mainLanguage) {
@@ -302,7 +302,7 @@ class Router {
         $requiredParametersNames = [];
         $reflectionMethod = new \ReflectionMethod($controller, $methodName);
         foreach ($reflectionMethod->getParameters() as $parameter) {
-            if ($parameter->isDefaultValueAvailable() === false) {     // Если параметр не имеет значения по умолчанию в методе контроллера
+            if ($parameter->isDefaultValueAvailable() === false) {     // Якщо параметр не має значення за замовчуванням у методі контролера
                 $requiredParametersNames[] = $parameter->name;
             }
         }
@@ -320,7 +320,7 @@ class Router {
             DebugBar::stopMeasure("$controllerName::beforeController");
         }
 
-        // Передаем контроллеру, все, что запросили
+        // Передаємо контролеру все, що запросили
         if ($this->methodExists($controller, 'onInit')) {
             DebugBar::startMeasure("$controllerName::onInit", "$controllerName::onInit");
             call_user_func_array([$controller, 'onInit'], $this->getMethodParams($controller, 'onInit', $params, $routeVars, $defaults));
@@ -331,7 +331,7 @@ class Router {
         $controllerResult = call_user_func_array([$controller, $methodName], $this->getMethodParams($controller, $methodName, $params, $routeVars, $defaults));
         DebugBar::stopMeasure("$controllerName::$methodName");
 
-        // На 404 не вызываем afterController
+        // На 404 не викликаємо afterController
         if ($controllerResult !== false){
             if ($this->methodExists($controller, 'afterController')) {
                 DebugBar::startMeasure("$controllerName::afterController", "$controllerName::afterController");
@@ -344,8 +344,8 @@ class Router {
     
     /**
      * @return array
-     * Метод возвращает все параметры, для которых не задан type hint (текстовые)
-     * в виде ассоциативного массива, которые указаны в поле slug роута
+     * Метод повертає всі параметри, для яких не заданий type hint (текстові)
+     * у вигляді асоціативного масиву, які вказані в полі slug роута
      */
     public function getCurrentRouteParams()
     {
@@ -354,8 +354,8 @@ class Router {
     
     /**
      * @return array
-     * Метод возвращает все обязательные параметры, для которых не задан type hint (текстовые)
-     * в виде ассоциативного массива, которые указаны в поле slug роута
+     * Метод повертає всі обов'язкові параметри, для яких не заданий type hint (текстові)
+     * у вигляді асоціативного масиву, які вказані в полі slug роута
      */
     public function getCurrentRouteRequiredParams()
     {
@@ -363,8 +363,8 @@ class Router {
     }
 
     /**
-     * Метод добавляет в кеш роутов те, которых еще там нет. В кеш попадают урлы, для формирования 
-     * которых нужно выполнить дополнительные действия (для товаров достають категоии и т.д.)
+     * Метод додає в кеш роутів ті, яких там ще немає. У кеш потрапляють урли, для формування 
+     * яких потрібно виконати додаткові дії (для товарів дістаються категорії тощо)
      * 
      * @throws \Exception
      */
@@ -373,7 +373,7 @@ class Router {
         /** @var RouterCacheEntity $routerCacheEntity */
         $routerCacheEntity = self::$entityFactory->get(RouterCacheEntity::class);
 
-        // Если в генерации могут использоваться sql запросы, сгенерируем кеш для таких страниц
+        // Якщо в генерації можуть використовуватися sql запити, згенеруємо кеш для таких сторінок
         
         $categoryRoute = self::$routeFactory->create('category');
         if ($categoryRoute->getIsUsesSqlToGenerate()) {
@@ -425,11 +425,11 @@ class Router {
 
         unset($params['route']);
 
-        // Получим список всех переменных роута. Todo Вынести в отдельный метод
+        // Отримаємо список усіх змінних роута. Todo Винести в окремий метод
         preg_match_all('~{\$([^$]*)}~', $routeInfo['slug'], $matches);
         $routeVariables = $matches[1];
 
-        // Перебираем переданные параметры, чтобы подставить их как элементы роута
+        // Перебираємо передані параметри, щоб підставити їх як елементи роута
         $urlData = [];
         $query = [];
         if (!empty($params)) {
@@ -464,7 +464,7 @@ class Router {
         
         $result = trim(strtr($slug, $urlData), '/');
 
-        // Если это не внешний урл, добавим языковой префикс
+        // Якщо це не зовнішній урл, додамо мовний префікс
         if (!preg_match('~^https?://~', $result)) {
             $result = self::$languages->getLangLink($langId) . $result;
         }
@@ -475,13 +475,13 @@ class Router {
         if ($isAbsolute === true) {
             $result = Request::getRootUrl() . '/' . $result;
         } else {
-            // Все урлы строим абсолютными, относительно домена, даже если сайт в подпапке, добавим и подпапку
+            // Усі урли будуємо абсолютними, відносно домену, навіть якщо сайт у підпапці, додамо і підпапку
             $result = Request::getSubDir() . '/' . $result;
         }
 
         $result = trim(strip_tags(htmlspecialchars($result)));
         
-        // TODO здесь есть скрытая связь с FilterHelper. Это может привести к багам, подумать над тем, чтобы решить это
+        // TODO тут є прихований зв'язок з FilterHelper. Це може призвести до багів, подумати над тим, щоб це вирішити
         if (is_object($route) && method_exists($route, 'hasSlashAtEnd') && $route->hasSlashAtEnd()) {
             $result = rtrim($result, '/') . '/';
             if ($query) {
@@ -498,7 +498,7 @@ class Router {
     /**
      * @return string
      *
-     * Метод возвращает имя текущего роута
+     * Метод повертає ім'я поточного роута
      */
     public static function getCurrentRouteName()
     {
@@ -506,7 +506,7 @@ class Router {
     }
 
     /**
-     * Метод на основании поля slug роута генерирует регулярное выражение
+     * Метод на підставі поля slug роута генерує регулярний вираз
      * @param array $route
      * @param string $routeName
      * @return string pattern
@@ -519,7 +519,7 @@ class Router {
     }
 
     /**
-     * Добавляет новые маршруты в реестр класса роутера
+     * Додає нові маршрути до реєстру класу роутера
      * @param array $routes
      * @throws \Exception Route name already uses
      * @return void
@@ -537,9 +537,9 @@ class Router {
      * @param array $routeParams
      * @param array $routeVars
      * @param array $defaults
-     * @param bool $stringOnly - возвращать все параметры или только текстовые
-     * @return array ассоциативный массив, где ключ - название параметра, 
-     * значение - экземпляк класса, который указали как Type hint или строка, которая соответствует части урла
+     * @param bool $stringOnly - повертати всі параметри чи лише текстові
+     * @return array асоціативний масив, де ключ - назва параметра, 
+     * значення - екземпляр класу, який вказали як Type hint, або рядок, що відповідає частині урла
      * @throws \ReflectionException
      */
     private function getMethodParams($controller, $methodName, $routeParams = [], $routeVars = [], $defaults = [], $stringOnly = false)
@@ -547,7 +547,7 @@ class Router {
         $methodParams = [];
         $allParams = [];
         
-        // Перебираем переменные роута, чтобы заполнить их дефолтными значениями
+        // Перебираємо змінні роута, щоб заповнити їх типовими значеннями
         if (!empty($routeVars)) {
             foreach ($routeVars as $key => $routeVar) {
                 $param = $routeParams[$key] ?? null;
@@ -557,26 +557,26 @@ class Router {
             }
         }
         
-        // Проходимся рефлексией по параметрам метода, определяем их тип, и пытаемся через DI передать нужный объект
-        // Если тип не указан, тогда связываем название переменной в поле slug роута, с названием аргумента метода
+        // Проходимося рефлексією по параметрах методу, визначаємо їх тип і намагаємося через DI передати потрібний об'єкт
+        // Якщо тип не вказано, тоді зв'язуємо назву змінної в полі slug роута з назвою аргумента методу
         $reflectionMethod = new \ReflectionMethod($controller, $methodName);
         foreach ($reflectionMethod->getParameters() as $parameter) {
             
-            if (($parameterType = $parameter->getType()) !== null) { // если для аргумента указан type hint, передадим экземляр соответствующего класса
+            if (($parameterType = $parameter->getType()) !== null) { // якщо для аргумента вказано type hint, передамо екземпляр відповідного класу
                 if ($stringOnly === false) {
                     $parameterName = $parameterType->getName();
-                    // Определяем это Entity или сервис из DI
+                    // Визначаємо, це Entity чи сервіс із DI
                     if (is_subclass_of($parameterName, Entity::class)) {
                         $methodParams[$parameter->name] = self::$entityFactory->get($parameterName);
                     } else {
                         $methodParams[$parameter->name] = $this->serviceLocator->getService($parameterName);
                     }
                 }
-            } elseif (!empty($allParams[$parameter->name]) || array_key_exists($parameter->name, $allParams)) { // если тип не указан, передаем строковую переменную как значение из поля slug (то, что попало под регулярку)
+            } elseif (!empty($allParams[$parameter->name]) || array_key_exists($parameter->name, $allParams)) { // якщо тип не вказано, передаємо рядкову змінну як значення з поля slug (те, що потрапило під регулярку)
                 $methodParams[$parameter->name] = $allParams[$parameter->name];
-            } elseif (!empty($defaults['{$' . $parameter->name . '}'])) { // на крайний случай, может в поле defaults роута указано значение этой переменной
+            } elseif (!empty($defaults['{$' . $parameter->name . '}'])) { // на крайній випадок, може, у полі defaults роута вказано значення цієї змінної
                 $methodParams[$parameter->name] = $defaults['{$' . $parameter->name . '}'];
-            } elseif ($parameter->isDefaultValueAvailable() === false) { // Если не нашли значения аргументу, и он не имеет значения по умолчанию в методе контроллера, ошибка
+            } elseif ($parameter->isDefaultValueAvailable() === false) { // Якщо не знайшли значення аргументу, і він не має значення за замовчуванням у методі контролера, помилка
                 $controllerName = $reflectionMethod->getDeclaringClass()->name;
                 throw new \Exception("Missing argument \"\${$parameter->name}\" in \"{$controllerName}->{$methodName}()\"");
             }
@@ -591,7 +591,7 @@ class Router {
     }
 
     /**
-     * Метод инициализирует системные роуты, вызывать можно сколько угодно, отработает только раз
+     * Метод ініціалізує системні роути, викликати можна скільки завгодно, відпрацює лише раз
      */
     private static function initializeRoutes()
     {

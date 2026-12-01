@@ -38,8 +38,8 @@ class EntityMigrator
      * @param array $entityFields
      * @throws Exception
      * 
-     * Метод создаёт таблицу в БД 
-     * Метод принимает название класса сущности и массив объектов класса Okay\Core\Modules\EntityField
+     * Метод створює таблицю в БД 
+     * Метод приймає назву класу сутності та масив об'єктів класу Okay\Core\Modules\EntityField
      */
     public function migrateEntityTable($entityClassName, array $entityFields)
     {
@@ -109,7 +109,7 @@ class EntityMigrator
      * @param EntityField $entityField
      * @throws Exception
      * 
-     * Добавление одного поля в базу, к уже существующей таблице
+     * Додавання одного поля в базу до вже наявної таблиці
      */
     public function migrateField($entityClassName, EntityField $entityField)
     {

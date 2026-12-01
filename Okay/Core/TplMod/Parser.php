@@ -98,7 +98,7 @@ class Parser
             } elseif (!empty($matchesHtml)) {
                 $openTagName = $matchesHtml[2];
                 
-                // Экранируем символы, которые будут не правильно поняты
+                // Екрануємо символи, які будуть неправильно зрозумілі
                 $openTagName = strtr($openTagName, [
                     '$' => '\$',
                 ]);
@@ -120,7 +120,7 @@ class Parser
                         $node->append($childNode);
                     }
                     $this->string = $matchesScript[2];
-                    // todo ниже добавил регулярку, смотреть мож убрать эту часть условия
+                    // todo нижче додав регулярку, дивитися, може прибрати цю частину умови
                 } elseif (/*!preg_match('~^\s*(</' . $openTagName . '>)(.*)$~is', $this->string) && */!in_array(mb_strtolower($openTagName), $this->selfClosing)) {
                     $this->parseLevel($node, $openTagName);
                 }
@@ -175,7 +175,7 @@ class Parser
                 }
             }
 
-            // Если долистали до закрывающего родительского тега, выходим из этого уровня
+            // Якщо долистали до закриваючого батьківського тега, виходимо з цього рівня
             if (preg_match('~^\s*(</' . $parentOpenTagName . '>)(.*)$~is', $this->string) || preg_match('~^\s*({/' . $parentOpenTagName . '})(.*)$~is', $this->string)) {
                 return null;
             }

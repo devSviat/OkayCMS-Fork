@@ -20,9 +20,9 @@ class OrdersAdmin extends IndexAdmin
         OrdersEntity $ordersEntity,
         UsersEntity $usersEntity
     ) {
-        //> Обработка действий
+        //> Обробка дій
         if ($this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $this->request->post('check');
             if (is_array($ids)) {
                 switch ($this->request->post('action')) {
@@ -55,7 +55,7 @@ class OrdersAdmin extends IndexAdmin
 
         $countStatusesFilter = $backendOrdersHelper->buildCountStatusesFilter($filter);
         
-        // Считаем количество заказов по всем фильтрам, кроме статуса
+        // Рахуємо кількість замовлень за всіма фільтрами, крім статусу
         $countOrdersForStatuses = $ordersEntity->count($countStatusesFilter);
         if ($countOrdersForStatuses > 0) {
             if (empty($filter['from_date']) || empty($filter['to_date'])) {
@@ -115,7 +115,7 @@ class OrdersAdmin extends IndexAdmin
             $this->design->assign('orders_history', $ordersHistory);
         }
         
-        // Метки заказов
+        // Мітки замовлень
         $labels = $orderLabelsEntity->find();
         $this->design->assign('labels', $labels);
 

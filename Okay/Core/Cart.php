@@ -76,7 +76,7 @@ class Cart
      * @var int
      * Price after purchase discounts, but before cart discounts
      */
-    //TODO Discount undiscounted_total_price без доставки, хотя total_price с доставкой
+    //TODO Discount undiscounted_total_price без доставки, хоча total_price з доставкою
     public $undiscounted_total_price = 0;
 
     /**

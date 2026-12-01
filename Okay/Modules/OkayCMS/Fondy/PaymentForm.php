@@ -52,11 +52,11 @@ class PaymentForm extends AbstractModule implements PaymentFormInterface
 
         $price = round($this->money->convert($order->total_price, $payment_method->currency_id, false), 2);
 
-        // описание заказа
+        // опис замовлення
         // order description
         $desc = 'Заказ номер: '.$order->id;
 
-        // Способ оплаты
+        // Спосіб оплати
         $paymode = $settings['fondy_paymode'];
         
         $resultUrl = Router::generateUrl('OkayCMS_Fondy_callback', [], true);

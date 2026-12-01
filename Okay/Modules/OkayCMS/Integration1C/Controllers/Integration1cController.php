@@ -22,7 +22,7 @@ class Integration1cController extends AbstractController
         
         $this->response->setContentType(RESPONSE_TEXT);
         
-        // Аутентификация (лигинимся под менеджером из админки)
+        // Автентифікація (логінимося під менеджером з адмінки)
         if ($integration1C->checkAuth() === false) {
             $this->response->addHeader("WWW-Authenticate: Basic realm=\"1C integration for OkayCMS {$this->config->version} {$this->config->version_type}\"");
             $this->response->setStatusCode(401);
@@ -49,15 +49,15 @@ class Integration1cController extends AbstractController
             $this->response->setContent(session_id()."\n");
         }
 
-        // Инициализация обмена
+        // Ініціалізація обміну
         if ($this->request->get('mode') == 'init') {
 
             $integration1C->rrmdir($integration1C->getTmpDir());
 
-            // Очищаем все временнные данные
+            // Очищаємо всі тимчасові дані
             $integration1C->clearStorage();
 
-            // Если нужно, очищаем базу
+            // Якщо потрібно, очищаємо базу
             if ($integration1C->deleteAll === true) {
                 $integration1C->flushDatabase();
             }
@@ -71,17 +71,17 @@ class Integration1cController extends AbstractController
             $filename = $this->request->get('filename');
             $xmlFileName = $integration1C->getFullPath($filename);
 
-            // Загружаем файл
+            // Завантажуємо файл
             $integration1C->uploadFile($xmlFileName);
 
-            // Если файл не валидный, прекращаем всё
+            // Якщо файл не валідний, припиняємо все
             if ($integration1C->validateFile($xmlFileName) === false) {
                 $this->response->setContent("error import file\n");
                 $this->response->sendContent();
                 return;
             }
 
-            // Здесь "success" отвечаем только когда импортируется каталог, в случае с заказами, ответ отдаст клас импорта заказов
+            // Тут "success" відповідаємо лише коли імпортується каталог, у випадку із замовленнями відповідь віддасть клас імпорту замовлень
             if ($this->request->get('type') == 'catalog') {
                 $this->response->setContent("success\n");
             }
@@ -119,7 +119,7 @@ class Integration1cController extends AbstractController
 
             if ($this->request->get('mode') == 'import') {
                 $filename = $this->request->get('filename');
-                // Определяем какую фабрику импорта создать, импорта товаров или предложений
+                // Визначаємо, яку фабрику імпорту створити: імпорту товарів чи пропозицій
                 if (preg_match('~^.*import.*\.xml$~', $filename)) {
                     $import = $importFactory->create('products');
                 } elseif (preg_match('~^.*(offers|prices|rests).*\.xml$~', $filename)) {
@@ -130,13 +130,13 @@ class Integration1cController extends AbstractController
             }
         }
         
-        // Если определили импорт, тогда запустим его
+        // Якщо визначили імпорт, тоді запустимо його
         if (!empty($import) && $import instanceof AbstractImport) {
 
             $filename = $this->request->get('filename');
             $xmlFile = $integration1C->getFullPath($filename);
 
-            // Запускаем импорт, и утанавливаем результат как контент ответа
+            // Запускаємо імпорт і встановлюємо результат як контент відповіді
             $result = $import->import($xmlFile);
             $this->response->setContent($result);
         }

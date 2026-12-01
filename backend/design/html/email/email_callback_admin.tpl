@@ -1,6 +1,6 @@
 {*
-Для отладки данного сообщение пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCallbackAdmin&callback_id=1
-если потребуется, измените параметр callback_id
+Для налагодження цього повідомлення перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCallbackAdmin&callback_id=1
+якщо буде потрібно, змініть параметр callback_id
 *}
 
 {$subject="`$btr->email_callback_request` `$callback->name|escape`" scope=global}

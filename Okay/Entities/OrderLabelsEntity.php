@@ -120,7 +120,7 @@ class OrderLabelsEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $result, func_get_args());
     }
     
-    /*Обновление меток заказа*/
+    /*Оновлення міток замовлення*/
     public function updateOrderLabels($orderId, array $labelsIds)
     {
         if (!empty($labelsIds)) {
@@ -143,7 +143,7 @@ class OrderLabelsEntity extends Entity
         ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
     }
 
-    /*Добавление меток к заказу*/
+    /*Додавання міток до замовлення*/
     public function addOrderLabels($orderId, array $labelsIds)
     {
         if (!empty($labelsIds)) {
@@ -163,7 +163,7 @@ class OrderLabelsEntity extends Entity
         ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
     }
 
-    /*Удаление меток с заказа*/
+    /*Видалення міток із замовлення*/
     public function deleteOrderLabels($orderId, array $labelsIds)
     {
         if (!empty($labelsIds)) {

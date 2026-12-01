@@ -36,7 +36,7 @@ class SeoFilterPatternsAdmin extends IndexAdmin
                 $result->features = $featuresEntity->find($filterFeatures);
                 $result->success = true;
             }
-            /*Получение SEO шаблонов*/
+            /*Отримання SEO шаблонів*/
             if ($this->request->post("action") == "get") {
 
                 $isDefaultCategory = false;
@@ -90,7 +90,7 @@ class SeoFilterPatternsAdmin extends IndexAdmin
                 $result->tpl = $this->design->fetch("seo_filter_patterns_ajax.tpl");
             }
 
-            /*Копирование SEO шаблонов*/
+            /*Копіювання SEO шаблонів*/
             if ($this->request->post("action") == "copy_patterns_from_category") {
 
                 $isDefaultToCopyCategory = false;
@@ -107,7 +107,7 @@ class SeoFilterPatternsAdmin extends IndexAdmin
 
                 if ($categoryFromCopyId && ($categoryToCopyId || $isDefaultToCopyCategory)) {
 
-                    // Собираем ключи, для понимания есть ли в базе такой ключ для категории в которую копируем
+                    // Збираємо ключі, щоб зрозуміти, чи є в базі такий ключ для категорії, в яку копіюємо
                     $indexesValuesTo = [];
                     foreach ($SEOFilterPatternsEntity->find(['category_id'=>$categoryToCopyId]) as $p) {
                         $indexesValuesTo[$p->id] = "{$categoryToCopyId}_{$p->type}_{$p->feature_id}_{$p->second_feature_id}";
@@ -130,7 +130,7 @@ class SeoFilterPatternsAdmin extends IndexAdmin
                 }
             }
 
-            /*Обновление шаблона данных категории*/
+            /*Оновлення шаблону даних категорії*/
             if ($this->request->post("action") == "set") {
 
                 $result->success = true;
@@ -163,7 +163,7 @@ class SeoFilterPatternsAdmin extends IndexAdmin
                             }
                         }
                     }
-                    // Удалим паттерны которые не запостили
+                    // Видалимо патерни, які не запостили
                     $currentPatterns = $SEOFilterPatternsEntity->find(['category_id' => $category->id]);
                     foreach ($currentPatterns as $current_pattern) {
                         if (!in_array($current_pattern->id, $patternsIds)) {

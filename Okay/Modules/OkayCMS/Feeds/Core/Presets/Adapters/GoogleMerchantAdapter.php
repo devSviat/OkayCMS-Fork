@@ -142,7 +142,7 @@ class GoogleMerchantAdapter extends AbstractPresetAdapter
         $price = round($product->price, 2);
         $comparePrice = round($product->compare_price, 2);
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($product->price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);
@@ -175,7 +175,7 @@ class GoogleMerchantAdapter extends AbstractPresetAdapter
 
         $result['g:adult']['data'] = $this->feed->settings['adult'] ? 'true' : 'false';
 
-        //добавляем атрибуты в product_detail, согласно настройкам в ok_okay_cms__feeds__feeds
+        //додаємо атрибути в product_detail відповідно до налаштувань в ok_okay_cms__feeds__feeds
         if (isset($product->features)) {
             foreach ($product->features as $keyFeature => $feature) {
                 $attributeName = $this->xmlFeedHelper->escape($feature['name']);
@@ -185,7 +185,7 @@ class GoogleMerchantAdapter extends AbstractPresetAdapter
                 }
                 if (isset($attributeName) && $attributeName
                     && isset($attributeValue) && $attributeValue
-                    && (!isset($this->feed->features_settings[$feature['id']])  //показываем свойство, если под него нет вообще настроек
+                    && (!isset($this->feed->features_settings[$feature['id']])  //показуємо властивість, якщо для неї взагалі немає налаштувань
                         || $this->feed->features_settings[$feature['id']]['to_feed']
                     )
                 ) {
@@ -203,7 +203,7 @@ class GoogleMerchantAdapter extends AbstractPresetAdapter
                 }
             }
         }
-        ///добавляем атрибуты в product_detail, согласно настройкам в ok_okay_cms__feeds__feeds
+        ///додаємо атрибути в product_detail відповідно до налаштувань в ok_okay_cms__feeds__feeds
 
         if (($featureId = $this->feed->settings['color']) && isset($product->features[$featureId])) {
             $result['g:color']['data'] = $this->xmlFeedHelper->escape($product->features[$featureId]['values_string']);

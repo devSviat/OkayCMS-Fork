@@ -110,7 +110,7 @@ class SiteMapHelper
     public function writeFooter()
     {
         $this->writeString("</urlset>\n");
-        // Если пишем в файл, создадим один итоговый файл со ссылками на все сайтмапы
+        // Якщо пишемо у файл, створимо один підсумковий файл із посиланнями на всі сайтмапи
         if ($this->params['output'] == 'file') {
             $last_modify = date("Y-m-d");
             $file = 'sitemap'.$this->params['lang_label'].'.xml';
@@ -129,7 +129,7 @@ class SiteMapHelper
     }
 
     /**
-     * Метод по умолчанию ничего не делает, но модули могут через него что-то своё добавить
+     * Метод за замовчуванням нічого не робить, але модулі можуть через нього щось своє додати
      */
     public function writeCustomProcedure()
     {
@@ -144,7 +144,7 @@ class SiteMapHelper
         /** @var BlogEntity $blogEntity */
         $blogEntity = $this->entityFactory->get(BlogEntity::class);
 
-        // Главная страница
+        // Головна сторінка
         $page = [
             'url' => Router::generateUrl('main', [], true),
             'changefreq' => 'daily',

@@ -30,7 +30,7 @@ class FeaturesAliasesAdmin extends IndexAdmin
         if ($this->request->post("ajax")){
             $result = new \stdClass();
 
-            /*Обновление шаблона данных категории*/
+            /*Оновлення шаблону даних категорії*/
             if ($this->request->post("action") == "set") {
                 $result->success = false;
 
@@ -75,7 +75,7 @@ class FeaturesAliasesAdmin extends IndexAdmin
                             }
                         }
 
-                        // Добавим все значения для алиасов которые нам запостили
+                        // Додамо всі значення для аліасів, які нам запостили
                         if (isset($featuresAliasesValues[$k]) && $featuresAlias->id) {
                             $aliasValue = $featuresAliasesValues[$k];
                             $aliasValue->feature_id = $feature->id;
@@ -120,7 +120,7 @@ class FeaturesAliasesAdmin extends IndexAdmin
                     }
 
                     if ($optionsAliases = $this->request->post('options_aliases')) {
-                        // Удалим все алиасы значений свойств для текущего языка
+                        // Видалимо всі аліаси значень властивостей для поточної мови
                         $delete = $queryFactory->newDelete();
                         $delete->from(FeaturesValuesAliasesValuesEntity::getTable())
                             ->where('feature_id=:feature_id AND lang_id=:lang_id')

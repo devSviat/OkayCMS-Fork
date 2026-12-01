@@ -23,7 +23,7 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
     /** @var LoggerInterface */
     private $logger;
 
-    // Сообщаем что данная стратегия может использовать sql для формирования урла
+    // Повідомляємо, що ця стратегія може використовувати sql для формування урла
     protected $isUsesSqlToGenerate = true;
     protected $cacheInitFromDb = false;
 
@@ -42,9 +42,9 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
     {
         if (empty($url)) {
             return '';
-        } elseif ($route = CategoryRoute::getUrlSlugAlias($url)) {// Может уже указали для этого урла его slug
+        } elseif ($route = CategoryRoute::getUrlSlugAlias($url)) {// Можливо, для цього урла вже вказали його slug
             return $route;
-        } elseif (CategoryRoute::getUseSqlToGenerate() === false) {// Если запретили выполнять запросы для генерации урла
+        } elseif (CategoryRoute::getUseSqlToGenerate() === false) {// Якщо заборонили виконувати запити для генерації урла
             $this->logger->notice('For generate route to category "'.$url.'" need execute SQL query. Or set url through "Okay\Core\Routes\CategoryRoute::setUrlSlugAlias()"');
             return '';
         }
@@ -63,7 +63,7 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
         $category = $this->categoriesEntity->get((string) $url);
         $slug = trim($category->path_url, '/');
 
-        // Запоминаем в оперативке slug для этого урла
+        // Запам'ятовуємо в оперативній пам'яті slug для цього урла
         CategoryRoute::setUrlSlugAlias($url, $slug);
         
         $this->cacheEntity->add([
@@ -84,7 +84,7 @@ class NoPrefixAndPathStrategy extends AbstractRouteStrategy
             $categoriesPathUrls[] = $category->path_url;
         }
         
-        // Сортируем урлы категорий по длине, от большей к меньшей
+        // Сортуємо урли категорій за довжиною, від більшої до меншої
         usort($categoriesPathUrls, function($a, $b) {
             $difference =  strlen($b) - strlen($a);
             return $difference ?: strcmp($a, $b);

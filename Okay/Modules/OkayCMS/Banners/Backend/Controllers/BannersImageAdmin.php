@@ -17,11 +17,11 @@ class BannersImageAdmin extends IndexAdmin
         BannersImagesRequest $bannersImagesRequest,
         BannersImagesHelper $bannersImagesHelper
     ) {
-        /*Принимаем данные о слайде*/
+        /*Приймаємо дані про слайд*/
         if ($this->request->method('post')) {
             $bannersImage = $bannersImagesRequest->postBannerImage();
             
-            /*Добавляем/удаляем слайд*/
+            /*Додаємо/видаляємо слайд*/
             if (empty($bannersImage->id)) {
                 $preparedBannersImage = $bannersImagesHelper->prepareAdd($bannersImage);
                 $bannersImage->id     = $bannersImagesHelper->add($preparedBannersImage);
@@ -31,7 +31,7 @@ class BannersImageAdmin extends IndexAdmin
                 $isNewBannersImage = true;
             } else {
                 
-                // если сняли галочку "Мультиязычный баннер", проставим изображение баннера с основного языка для всех
+                // якщо зняли галочку "Мультиязычный баннер", проставимо зображення банера з основної мови для всіх
                 if (!$bannersImage->is_lang_banner) {
                     $currentLangId = $this->languages->getLangId();
                     $mainLang = $this->languages->getMainLanguage();
@@ -80,7 +80,7 @@ class BannersImageAdmin extends IndexAdmin
         } else {
             $bannersImageId = $this->request->get('id', 'integer');
 
-            // Если пришли с меню быстрого редактирования
+            // Якщо прийшли з меню швидкого редагування
             if ($bannerSlideId = $this->request->get('banner_slide_id')) {
                 [$bannerId, $bannersImageId] = explode(':', $bannerSlideId);
             } elseif ($bannerSlideId = $this->request->get('banner_slide_id_add')) {

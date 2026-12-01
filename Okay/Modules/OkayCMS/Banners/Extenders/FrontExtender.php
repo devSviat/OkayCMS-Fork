@@ -56,7 +56,7 @@ class FrontExtender implements ExtensionInterface
     
     public function init()
     {
-        // Устанавливаем директорию HTML из модуля
+        // Встановлюємо директорію HTML із модуля
         $this->design->setModuleDir(__CLASS__);
 
         $showOnFilter = $this->bannersHelper->getShowOnFilter();
@@ -83,7 +83,7 @@ class FrontExtender implements ExtensionInterface
                     $banner->settings = new BannerSettingsDTO();
                 }
                 $this->design->assign('banner_data', $banner);
-                // Если баннер отмечен как шорткод, передадим такую переменную в дизайн
+                // Якщо банер позначено як шорткод, передамо таку змінну в дизайн
                 if (!empty($banner->as_individual_shortcode)) {
                     $bannerHtml = $this->design->fetch('show_banner.tpl');
                     $this->shortCodesParts['banner_shortcode_' . $banner->group_name] = $bannerHtml;
@@ -93,7 +93,7 @@ class FrontExtender implements ExtensionInterface
             }
         }
         
-        // Вернём обратно стандартную директорию шаблонов
+        // Повернемо назад стандартну директорію шаблонів
         $this->design->rollbackTemplatesDir();
     }
 }

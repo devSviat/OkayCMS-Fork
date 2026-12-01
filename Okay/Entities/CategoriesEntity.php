@@ -134,7 +134,7 @@ class CategoriesEntity extends Entity
     {
         $category = (object) $category;
 
-        // При обновлении категории не обновляем уровень вложенности, если его не возможно корректно определить
+        // Під час оновлення категорії не оновлюємо рівень вкладеності, якщо його неможливо коректно визначити
         if (($levelDepth = $this->determineLevelDepth($category)) !== false) {
             $category->level_depth = $levelDepth;
         }
@@ -222,7 +222,7 @@ class CategoriesEntity extends Entity
                 ->bindValue('category_id', $category->children);
 
             $this->db->query($select);
-            //Получим товары для которых нужно будет обновить информацию о главных категориях
+            //Отримаємо товари, для яких потрібно буде оновити інформацію про головні категорії
             $productIds = $this->db->results('product_id');
 
             $delete = $this->queryFactory->newDelete();
@@ -231,7 +231,7 @@ class CategoriesEntity extends Entity
                 ->bindValue('category_id', $category->children);
 
             $this->db->query($delete);
-            //Обновим информацию о главной категории
+            //Оновимо інформацію про головну категорію
             $this->updateMainProductsCategory($productIds);
 
             $SEOFilterPatternsEntity = $this->entity->get(SEOFilterPatternsEntity::class);
@@ -252,7 +252,7 @@ class CategoriesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], true, func_get_args());
     }
 
-    //Обновление информацию о главной категории товара
+    //Оновлення інформації про головну категорію товару
     public function updateMainProductsCategory($productsIds)
     {
         $productsIds = (array)$productsIds;
@@ -320,7 +320,7 @@ class CategoriesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], true, func_get_args());
     }
 
-    /*Выбираем категории определенного товара*/
+    /*Вибираємо категорії певного товару*/
     public function getProductCategories($productsIds = [])
     {
         $select = $this->queryFactory->newSelect();
@@ -342,7 +342,7 @@ class CategoriesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $results, func_get_args());
     }
 
-    /*Выборка категорий яндекс маркета*/
+    /*Вибірка категорій яндекс маркету*/
     public function getMarket($query = '')
     {
         $query = mb_strtolower($query);
@@ -430,37 +430,37 @@ class CategoriesEntity extends Entity
         $tree = new \stdClass();
         $tree->subcategories = [];
 
-        // Указатели на узлы дерева
+        // Вказівники на вузли дерева
         $pointers = [];
         $pointers[0] = &$tree;
         $pointers[0]->path = [];
         $pointers[0]->level = 0;
 
         $finish = false;
-        // Не кончаем, пока не кончатся категории, или пока ниодну из оставшихся некуда приткнуть
+        // Не закінчуємо, поки не закінчаться категорії або поки жодну з тих, що залишилися, нікуди приткнути
         while (!empty($categories) && !$finish) {
             $flag = false;
-            // Проходим все выбранные категории
+            // Проходимо всі вибрані категорії
             foreach ($categories as $k => $category) {
                 if (isset($pointers[$category->parent_id])) {
-                    // В дерево категорий (через указатель) добавляем текущую категорию
+                    // У дерево категорій (через вказівник) додаємо поточну категорію
                     $pointers[$category->id] = $pointers[$category->parent_id]->subcategories[$category->id] = $category;
 
-                    // Путь к текущей категории
+                    // Шлях до поточної категорії
                     $curr = $pointers[$category->id];
                     $pointers[$category->id]->path = array_merge((array)$pointers[$category->parent_id]->path, [$curr]);
 
-                    // Путь к текущей категории в виде строки
+                    // Шлях до поточної категорії у вигляді рядка
                     $pathUrl = [];
                     foreach ((array)$pointers[$category->id]->path as $singleCategoryInPath) {
                         $pathUrl[] = $singleCategoryInPath->url;
                     }
                     $pointers[$category->id]->path_url = implode('/', $pathUrl);
 
-                    // Уровень вложенности категории
+                    // Рівень вкладеності категорії
                     $pointers[$category->id]->level = 1+$pointers[$category->parent_id]->level;
 
-                    // Убираем использованную категорию из массива категорий
+                    // Прибираємо використану категорію з масиву категорій
                     unset($categories[$k]);
                     $flag = true;
                 }
@@ -468,7 +468,7 @@ class CategoriesEntity extends Entity
             if (!$flag) $finish = true;
         }
 
-        // Для каждой категории id всех ее деток узнаем
+        // Для кожної категорії дізнаємося id усіх її діток
         $ids = array_reverse(array_keys($pointers));
         foreach ($ids as $id) {
             if ($id>0) {
@@ -528,7 +528,7 @@ class CategoriesEntity extends Entity
 
     private function getAllCategoriesFromDb()
     {
-        // Подключаем языковую таблицу
+        // Підключаємо мовну таблицю
         $langQuery = $this->lang->getQuery(
             $this->getTableAlias(),
             $this->getLangTable(),
@@ -580,7 +580,7 @@ class CategoriesEntity extends Entity
         $categoryId = (int)$categoryId;
         $category = $this->get((int)$categoryId);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $category->position;
 
         $newCategory = new \stdClass();
@@ -598,7 +598,7 @@ class CategoriesEntity extends Entity
         $newCategory->parent_id = $parentId;
         $newCategoryId = $this->add($newCategory);
 
-        // Сдвигаем категории вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо категорії вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table('__categories')
             ->set('position', 'position+1')

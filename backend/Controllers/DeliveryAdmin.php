@@ -20,14 +20,14 @@ class DeliveryAdmin extends IndexAdmin
         BackendValidateHelper    $backendValidateHelper,
         Modules                  $modules
     ) {
-        /*Принимаем данные о способе доставки*/
+        /*Приймаємо дані про спосіб доставки*/
         if ($this->request->method('post')) {
             $delivery         = $backendDeliveriesRequest->postDelivery();
 
             if ($error = $backendValidateHelper->getDeliveriesValidateError($delivery)) {
                 $this->design->assign('message_error', $error);
             } else {
-                /*Добавление/Обновление способа доставки*/
+                /*Додавання/Оновлення способу доставки*/
                 if (empty($delivery->id)) {
                     $preparedDelivery = $backendDeliveriesHelper->prepareAdd($delivery);
                     $delivery->id     = $backendDeliveriesHelper->add($preparedDelivery);

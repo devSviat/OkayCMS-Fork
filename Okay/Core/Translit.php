@@ -107,7 +107,7 @@ class Translit
         return $res;
     }
 
-    //Добавляет к массиву пар для транслита, пары для замены спецсимволов на буквенные обозначения
+    //Додає до масиву пар для транслітерації пари для заміни спецсимволів на літерні позначення
     private static function specPairs($pair) {
         foreach (self::$specPairs as $symbol => $alias) {
             $pair['from'][] = $symbol;

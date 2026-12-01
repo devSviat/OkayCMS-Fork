@@ -71,7 +71,7 @@ class YmlAdapter extends AbstractPresetAdapter
 
     public function getItem(object $product, bool $addVariantUrl = false): array
     {
-        // Указываем связку урла товара и его slug
+        // Вказуємо зв'язку урла товару та його slug
         ProductRoute::setUrlSlugAlias($product->url, $product->slug_url);
         if ($addVariantUrl) {
             $result['url']['data'] = Router::generateUrl('product', ['url' => $product->url, 'variantId' => $product->variant_id], true);
@@ -84,7 +84,7 @@ class YmlAdapter extends AbstractPresetAdapter
         $price = $product->price;
         $comparePrice = $product->compare_price;
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($product->price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);
@@ -138,15 +138,15 @@ class YmlAdapter extends AbstractPresetAdapter
             $result['weight']['data'] = $this->xmlFeedHelper->escape($product->weight);
         }
 
-        //  добавляем описание
+        //  додаємо опис
         if (!empty($product->description)) {
-            if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаем html полностью в CDATA
+            if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаємо html повністю в CDATA
                 $result['description']['data'] = '<![CDATA['. $product->description .']]>';
             } else {
                 $result['description']['data'] = $this->xmlFeedHelper->escape($product->description);
             }
         } else if (!empty($product->annotation)) {
-            if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаем html полностью в CDATA
+            if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаємо html повністю в CDATA
                 $result['description']['data'] = '<![CDATA['. $product->annotation .']]>';
             } else {
                 $result['description']['data'] = $this->xmlFeedHelper->escape($product->annotation);

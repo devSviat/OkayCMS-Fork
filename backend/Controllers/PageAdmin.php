@@ -18,14 +18,14 @@ class PageAdmin extends IndexAdmin
         BackendValidateHelper $backendValidateHelper,
         BackendPagesHelper    $backendPagesHelper
     ){
-        /*Прием информации о страницу*/
+        /*Приймання інформації про сторінку*/
         if ($this->request->method('POST')) {
             $page = $pagesRequest->postPage();
 
             if ($error = $backendValidateHelper->getPageValidateError($page)) {
                 $this->design->assign('message_error', $error);
             } else {
-                /*Добавление/Обновление страницы*/
+                /*Додавання/Оновлення сторінки*/
                 if (empty($page->id)) {
                     $page     = $backendPagesHelper->prepareAdd($page);
                     $page->id = $backendPagesHelper->add($page);
@@ -34,7 +34,7 @@ class PageAdmin extends IndexAdmin
                     $this->postRedirectGet->storeMessageSuccess('added');
                     $this->postRedirectGet->storeNewEntityId($page->id);
                 } else {
-                    // Запретим изменение системных url.
+                    // Забороним зміну системних url.
                     if ($error = $backendValidateHelper->getChangeSystemUrlValidateErrors($page)) {
                         $checkPage = $pagesEntity->get((int) $page->id);
                         $page->url = $checkPage->url;
@@ -47,7 +47,7 @@ class PageAdmin extends IndexAdmin
                 }
 
                 if (! $this->design->getVar('message_error')) {
-                    //  сохранить и выход в список
+                    //  зберегти і вихід у список
                     $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                     if (($buttonRedirectToList == 1) && !empty($urlRedirectToList = $this->request->getRootUrl() . '/backend/index.php?controller=PagesAdmin')) {
                         $this->postRedirectGet->redirect($urlRedirectToList);

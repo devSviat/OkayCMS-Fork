@@ -4,7 +4,7 @@
     {$meta_title = $btr->product_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -27,7 +27,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -54,7 +54,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -87,14 +87,14 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" id="product" enctype="multipart/form-data" class="clearfix fn_fast_button">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
     <div class="row">
         <div class="col-xs-12">
             <div class="boxed">
-                {*Название элемента сайта*}
+                {*Назва елемента сайту*}
                 <div class="row d_flex">
                     <div class="col-lg-10 col-md-9 col-sm-12">
                         <div class="fn_step-1">
@@ -153,7 +153,7 @@
         </div>
     </div>
 
-    {*Дополнительные настройки*}
+    {*Додаткові налаштування*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap ">
@@ -187,7 +187,7 @@
         </div>
     </div>
 
-    {*Изображения товара*}
+    {*Зображення товару*}
     <div class="row">
         <div class="col-lg-8 col-md-12 pr-0 ">
             <div class="fn_step-5 boxed fn_toggle_wrap min_height_230px">
@@ -233,7 +233,7 @@
             </div>
         </div>
 
-        {*Параметры элемента*}
+        {*Параметри елемента*}
         <div class="col-lg-4 col-md-12 ">
             <div class="boxed min_height_230px">
                 <div class="fn_step-6">
@@ -293,7 +293,7 @@
         </div>
     </div>
 
-    {*Варианты товара*}
+    {*Варіанти товару*}
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
             <div class="fn_step-8 boxed fn_toggle_wrap">
@@ -462,7 +462,7 @@
         </div>
     </div>
 
-    {*Промо-изображения товара*}
+    {*Промо-зображення товару*}
     <div class="row">
         <div class="col-lg-8 col-md-12 pr-0 ">
             <div class="fn_step-9 boxed fn_toggle_wrap min_height_230px">
@@ -548,7 +548,7 @@
         </div>
     </div>
 
-    {*Свойства товара*}
+    {*Властивості товару*}
     <div class="row">
         <div class="col-lg-6 col-md-12 pr-0 ">
             <div class="fn_step-10 boxed fn_toggle_wrap min_height_210px">
@@ -664,7 +664,7 @@
             {get_design_block block="product_features"}
         </div>
 
-        {*Связанные товары*}
+        {*Пов'язані товари*}
         <div class="col-lg-6 col-md-12">
             <div class="fn_step-11 boxed fn_toggle_wrap min_height_210px">
                 {backend_compact_product_list title=$btr->general_recommended
@@ -678,7 +678,7 @@
         </div>
     </div>
 
-    {*Метаданные товара*}
+    {*Метадані товару*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-12 boxed match fn_toggle_wrap">
@@ -756,7 +756,7 @@
         </div>
     {/if}
 
-    {*Описание элемента*}
+    {*Опис елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-13 boxed match fn_toggle_wrap tabs">
@@ -819,7 +819,7 @@
         $(document).on("click", ".fn_show_images",function () {
            $(this).prev().find($(".fn_toggle_hidden")).toggleClass("hidden");
         });
-        // Удаление товара
+        // Видалення товару
         $(document).on( "click", ".fn_remove_item", function() {
             $(this).closest(".fn_row").fadeOut(200, function() { $(this).remove(); });
             return false;
@@ -829,7 +829,7 @@
         $(".fn_new_image_item").remove();
         var new_image_tem_clone = $(".fn_new_spec_image_item").clone(true).removeClass('hidden');
         $(".fn_new_spec_image_item").remove();
-        // Или перетаскиванием
+        // Або перетягуванням
         if(window.File && window.FileReader && window.FileList) {
 
             $(".fn_dropzone").on('dragover', function (e){
@@ -911,7 +911,7 @@
             $(this).closest(".variants_list_item ").remove();
         });
 
-        // Добавление варианта
+        // Додавання варіанта
         var variant = $(".fn_new_row_variant").clone(false).removeClass('hidden');
         $(".fn_new_row_variant").remove();
         variant.find('.bootstrap-select').replaceWith(function() { return $('select', this); });
@@ -1085,7 +1085,7 @@
             $(this).closest(".feature_row").remove();
         });
 
-        // Автодополнение свойств
+        // Автодоповнення властивостей
         $(".fn_auto_option").each(function() {
             var feature_id = $(this).data("id"),
                 id_input = $(this).closest(".feature_value").find(".fn_value_id_input");
@@ -1107,7 +1107,7 @@
         {/if}
         {literal}
 
-        // Добавление нового свойства товара
+        // Додавання нової властивості товару
         var new_feature = $(".fn_new_feature").clone(true);
         $(".fn_new_feature").remove();
         new_feature.removeClass("fn_new_feature");

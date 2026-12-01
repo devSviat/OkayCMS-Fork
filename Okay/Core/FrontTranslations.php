@@ -39,7 +39,7 @@ class FrontTranslations
     
     public function __get($var)
     {
-        // Если не нашли перевода на текущем языке, посмотрим может есть этот перевод на основном языке или уже на английском
+        // Якщо не знайшли перекладу поточною мовою, подивимося, чи немає цього перекладу основною мовою або вже англійською
         /** @var TranslationsEntity $translations */
         $translations = $this->_entityFactory->get(TranslationsEntity::class);
         $mainLanguage = $this->_languages->getMainLanguage();
@@ -53,7 +53,7 @@ class FrontTranslations
 
             $this->$var = $translation;
 
-            // Если включили дебаг переводов, выведим соответствующее сообщение на неизвестный перевод
+            // Якщо ввімкнули налагодження перекладів, виведемо відповідне повідомлення для невідомого перекладу
             if ($this->_debugTranslation === true) {
                 $translation .= '<b style="color: red!important;">$lang->' . $var . ' from other language</b>';
             }

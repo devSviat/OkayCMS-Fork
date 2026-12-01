@@ -118,7 +118,7 @@ class BackendOrdersHelper
     }
 
     /**
-     * Метод используется для поиска нового товара в заказ
+     * Метод використовується для пошуку нового товару в замовлення
      * 
      * @param $keyword
      * @return mixed|void|null
@@ -179,7 +179,7 @@ class BackendOrdersHelper
     
     /**
      * @var $order
-     * Метод заглушка, чтобы модули могли зацепиться
+     * Метод-заглушка, щоб модулі могли зачепитися
      */
     public function executeCustomPost($order)
     {
@@ -452,7 +452,7 @@ class BackendOrdersHelper
             $filter['keyword'] = $keyword;
         }
 
-        // Фильтр по метке
+        // Фільтр за міткою
         $label = $this->orderLabelsEntity->get($this->request->get('label', 'int'));
         
         if (!empty($label)) {
@@ -476,7 +476,7 @@ class BackendOrdersHelper
         }
 
         $ordersCount = $this->ordersEntity->count($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if($this->request->get('page') == 'all') {
             $filter['limit'] = $ordersCount;
         }
@@ -571,7 +571,7 @@ class BackendOrdersHelper
 
     public function attachLastUpdate($orders)
     {
-        // Метки заказов
+        // Мітки замовлень
         if (!empty($orders)) {
             $ordersHistory = $this->orderHistoryEntity->getOrdersLastChanges(array_keys($orders));
             if ($ordersHistory) {
@@ -586,7 +586,7 @@ class BackendOrdersHelper
 
     public function attachLabels($orders)
     {
-        // Метки заказов
+        // Мітки замовлень
         if (!empty($orders)) {
             $ordersLabels = $this->orderLabelsEntity->getOrdersLabels(array_keys($orders));
             if ($ordersLabels) {
