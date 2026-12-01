@@ -9939,6 +9939,48 @@ textarea:focus-visible,
     font-size: 13px;
     color: var(--ok-ink-soft);
 }
+/* Код відновлення замість коду із застосунку: «або-або», без двох полів одночасно.
+   Без :has() (старі браузери) просто видно обидва поля. */
+.auth_2fa_switch {
+    display: block;
+    margin: 0 0 16px;
+    list-style: none;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ok-accent);
+    cursor: pointer;
+}
+.auth_2fa_switch::-webkit-details-marker {
+    display: none;
+}
+.auth_2fa_switch:hover {
+    color: var(--ok-accent-hover);
+    text-decoration: underline;
+}
+.auth_2fa_switch:focus {
+    outline: none;
+}
+.auth_2fa_switch:focus-visible {
+    outline: 2px solid var(--ok-accent);
+    outline-offset: 2px;
+    border-radius: var(--ok-radius-control);
+}
+.auth_2fa_recovery[open] .auth_2fa_switch__to_recovery,
+.auth_2fa_recovery:not([open]) .auth_2fa_switch__to_app {
+    display: none;
+}
+.auth_2fa_recovery_code.form-control {
+    width: 100%;
+    height: 52px;
+    text-align: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+form:has(.auth_2fa_recovery[open]) .auth_2fa_app_only {
+    display: none;
+}
 .auth_2fa_back {
     display: block;
     margin: 12px auto 0;
