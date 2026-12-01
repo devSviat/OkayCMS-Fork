@@ -1,6 +1,6 @@
 ---
 name: verify
-description: Verify a change in OkayCMS-Fork before a commit or PR — run PHPStan, rector, php -l and PHPUnit on a clean tree the way CI does (the dev stack also mounts okay-lab modules and pollutes those checks), check the app log, run the smoke script after environment changes, and drive the change in a browser on both themes. Use before every commit, before opening a PR, and before saying "done" or "works".
+description: Verify a change in OkayCMS-Fork before a commit or PR — run PHPStan, rector, php -l and PHPUnit on a clean tree the way CI does (the dev stack may also mount external module checkouts, which pollutes those checks), check the app log, run the smoke script after environment changes, and drive the change in a browser on both themes. Use before every commit, before opening a PR, and before saying "done" or "works".
 ---
 
 # verify — OkayCMS-Fork
@@ -9,14 +9,14 @@ Goal: prove the change works and state how it was proven.
 
 ## 0. Two traps of the dev stack
 
-- **It is not a clean tree.** `okaycmsdev-php85-1` mounts `~/Projects/OkayCMS-Fork` *and* the okay-lab modules into `Okay/Modules/Sviat/*`. PHPStan, rector and the full PHPUnit run inside it report the modules' findings (hundreds of PHPStan errors, `vibe_shop` anchor failures), not the fork's.
+- **It may not be a clean tree.** A local compose override can mount external module checkouts into `Okay/Modules/<Vendor>/*` of the `php85` container. PHPStan, rector and the full PHPUnit run inside it then report those modules' findings (hundreds of PHPStan errors, `vibe_shop` anchor failures), not the fork's.
 - **It sees only the main checkout.** From a worktree, `docker compose exec` checks the main checkout.
 
-So the gate checks run in a **throwaway container over the tree being changed** (main checkout or worktree), with `vendor/` borrowed from the main checkout (same `composer.lock` only):
+So the gate checks run in a **throwaway container over the tree being changed** (main checkout or worktree), with `vendor/` borrowed from the main checkout (`MAIN_CHECKOUT`, same `composer.lock` only):
 
 ```sh
 R=(docker run --rm --entrypoint php -u "$(id -u)" -v "$PWD":/var/www/html \
-   -v "$HOME/Projects/OkayCMS-Fork/vendor":/var/www/html/vendor:ro -w /var/www/html okaycmsdev-php85)
+   -v "$MAIN_CHECKOUT/vendor":/var/www/html/vendor:ro -w /var/www/html okaycmsdev-php85)
 "${R[@]}" vendor/bin/phpstan analyse --no-progress
 "${R[@]}" vendor/bin/rector process --dry-run --no-progress-bar
 "${R[@]}" vendor/bin/phpunit                 # ~30 s; or a dir: vendor/bin/phpunit tests/Core
@@ -37,7 +37,7 @@ git diff --name-only $(git merge-base HEAD origin/dev)   # plus git status --sho
 
 | Changed | Run / check |
 |---|---|
-| `Okay/Core/**`, `backend/**` | the matching `tests/*` dir, then the full suite; a core change is usually **paired** with `devSviat/broken` — the same diff lands there |
+| `Okay/Core/**`, `backend/**` | the matching `tests/*` dir, then the full suite; a core change that a downstream shop also carries must land there with the same diff |
 | Entity, filter, any SQL | SQL errors are swallowed and the page still answers 200: after exercising the path, `tail -n 50 Okay/log/app-$(date +%F).log` |
 | `design/okay_shop/**`, `design/vibe_shop/**`, `modifications`, `*.tpl` | both themes in the browser; `tests/TplMod` |
 | `dev/**`, `docker/**`, nginx or PHP config | `dev/bin/smoke.sh` (about 3 minutes, main checkout, stack up) |

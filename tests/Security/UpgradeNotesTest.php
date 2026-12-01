@@ -54,12 +54,12 @@ class UpgradeNotesTest extends TestCase
         ];
     }
 
-    public function testNotesAreLinkedFromClaudeMd()
+    public function testNotesAreLinkedFromAgentsMd()
     {
-        $claude = file_get_contents(dirname(__DIR__, 2) . '/CLAUDE.md');
-        $this->assertIsString($claude);
+        $agents = file_get_contents(dirname(__DIR__, 2) . '/AGENTS.md');
+        $this->assertIsString($agents);
 
-        $this->assertStringContainsString('docs/UPGRADE-security.md', $claude);
+        $this->assertStringContainsString('docs/UPGRADE-security.md', $agents);
     }
 
     /**
