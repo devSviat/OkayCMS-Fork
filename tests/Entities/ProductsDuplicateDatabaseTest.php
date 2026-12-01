@@ -18,6 +18,7 @@ class ProductsDuplicateDatabaseTest extends TestCase
 {
     private ExtendedPdo $pdo;
     private string $px;
+    private bool $inTransaction = false;
 
     protected function setUp(): void
     {
@@ -34,11 +35,12 @@ class ProductsDuplicateDatabaseTest extends TestCase
         }
         $this->px = $prefix;
         $this->pdo->beginTransaction();
+        $this->inTransaction = true;
     }
 
     protected function tearDown(): void
     {
-        if (isset($this->pdo) && $this->pdo->inTransaction()) {
+        if ($this->inTransaction && $this->pdo->inTransaction()) {
             $this->pdo->rollBack();
         }
     }
