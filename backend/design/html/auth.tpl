@@ -49,8 +49,11 @@
                                     </div>
                                     {if $recovery_two_factor}
                                         {* З 2FA пароль з листа міняється лише разом із кодом (AuthAdmin) *}
-                                        <input type="text" name="totp_code" value="" autocomplete="one-time-code" class="form-control two_factor_code auth_2fa_code mb-1" placeholder="000000" aria-label="{$btr->auth_2fa_placeholder|escape}" maxlength="24" required>
-                                        <p class="text_grey font_12 mb-1">{$btr->auth_2fa_recovery_hint|escape}</p>
+                                        <input type="text" name="totp_code" value="" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" class="form-control two_factor_code auth_2fa_code mb-1" placeholder="000000" aria-label="{$btr->auth_2fa_placeholder|escape}" maxlength="7">
+                                        <details class="auth_2fa_recovery">
+                                            <summary class="auth_2fa_hint">{$btr->auth_2fa_recovery_hint|escape}</summary>
+                                            <input type="text" name="recovery_code" value="" autocomplete="off" autocapitalize="characters" spellcheck="false" class="form-control mb-1" placeholder="{$btr->auth_2fa_recovery_placeholder|escape}" aria-label="{$btr->auth_2fa_recovery_placeholder|escape}" maxlength="24">
+                                        </details>
                                     {/if}
                                     {if $error_message}
                                         <div class="mb-1 error_box" role="alert">
@@ -79,7 +82,7 @@
                                     <h1 class="auth_heading heading-divider">{$btr->auth_2fa_title|escape}</h1>
                                     <p class="auth_heading_promo">{$btr->auth_2fa_promo|escape}</p>
                                     <p class="auth_2fa_account">{$btr->auth_2fa_account|escape} <b>{$two_factor_login|escape}</b></p>
-                                    <input type="text" name="totp_code" value="" autocomplete="one-time-code" autofocus="" tabindex="1" class="form-control two_factor_code auth_2fa_code mb-1" placeholder="000000" aria-label="{$btr->auth_2fa_placeholder|escape}" maxlength="24" {if $error_message}aria-invalid="true"{/if} required>
+                                    <input type="text" name="totp_code" value="" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9 ]*" autofocus="" tabindex="1" class="form-control two_factor_code auth_2fa_code mb-1" placeholder="000000" aria-label="{$btr->auth_2fa_placeholder|escape}" maxlength="7" {if $error_message}aria-invalid="true"{/if}>
                                     {if $error_message}
                                         <div class="mb-1 error_box" role="alert">
                                             {if $error_message == 'key_unavailable'}
@@ -89,7 +92,10 @@
                                             {/if}
                                         </div>
                                     {/if}
-                                    <p class="auth_2fa_hint">{$btr->auth_2fa_recovery_hint|escape}</p>
+                                    <details class="auth_2fa_recovery">
+                                        <summary class="auth_2fa_hint">{$btr->auth_2fa_recovery_hint|escape}</summary>
+                                        <input type="text" name="recovery_code" value="" autocomplete="off" autocapitalize="characters" spellcheck="false" class="form-control mb-1" placeholder="{$btr->auth_2fa_recovery_placeholder|escape}" aria-label="{$btr->auth_2fa_recovery_placeholder|escape}" maxlength="24">
+                                    </details>
                                     <div class="auth_buttons">
                                         <button type="submit" value="login" class="auth_buttons__login btn btn_blue btn_big btn-block" tabindex="2">{$btr->auth_2fa_submit|escape}</button>
                                         {* Окрема форма: Enter у полі коду надсилає лише форму коду, а не скасовує вхід *}

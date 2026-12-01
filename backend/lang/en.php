@@ -1018,6 +1018,7 @@ $lang['auth_2fa_wrong'] = 'Wrong code. Check that the time on your phone is corr
 $lang['auth_2fa_limit'] = 'Too many wrong codes. Try again later: the pause grows with each series of mistakes.';
 $lang['auth_2fa_key_unavailable'] = 'The two-factor key is unavailable on the server. Sign in with a recovery code.';
 $lang['auth_2fa_recovery_hint'] = 'No phone? Enter one of your recovery codes.';
+$lang['auth_2fa_recovery_placeholder'] = 'Recovery code';
 $lang['auth_2fa_back'] = 'Different account';
 $lang['auth_2fa_submit'] = 'Verify';
 $lang['auth_recovery_label'] = 'Enter admin email to reset password';

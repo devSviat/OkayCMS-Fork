@@ -9939,6 +9939,12 @@ textarea:focus-visible,
     font-size: 13px;
     color: var(--ok-ink-soft);
 }
+.auth_2fa_recovery summary {
+    cursor: pointer;
+}
+.auth_2fa_recovery[open] summary {
+    margin-bottom: 8px;
+}
 .auth_2fa_back {
     display: block;
     margin: 12px auto 0;

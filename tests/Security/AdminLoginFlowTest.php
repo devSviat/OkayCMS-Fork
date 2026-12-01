@@ -114,7 +114,7 @@ class AdminLoginFlowTest extends TestCase
         $auth = $this->source('backend/Controllers/AuthAdmin.php');
 
         $recoveryStart = strpos($auth, '$manager = $managerToRecovery;');
-        $recoveryVerify = strpos($auth, '$twoFactor->verify((int)$manager->id, $this->request->post(\'totp_code\'))', (int)$recoveryStart);
+        $recoveryVerify = strpos($auth, '$twoFactor->verify((int)$manager->id, self::twoFactorCode($this->request->post(\'totp_code\'), $this->request->post(\'recovery_code\')))', (int)$recoveryStart);
         $recoveryRefused = strpos($auth, 'return;', (int)$recoveryVerify);
         $this->assertNotFalse($recoveryStart);
         $this->assertNotFalse($recoveryVerify);
@@ -137,6 +137,40 @@ class AdminLoginFlowTest extends TestCase
         // Гілка 2FA закінчується редіректом на код, а не падає до signIn().
         $this->assertSame(1, substr_count($auth, '$twoFactor->startChallenge('));
         $this->assertMatchesRegularExpression('~startChallenge\([^;]*\);\s*(unset\(\$_SESSION\[\'before_auth_url\'\]\);\s*)?\$response->redirectTo\(~s', $auth);
+    }
+
+    /**
+     * Менеджер паролів розпізнає поле одноразового коду за розміткою: шість цифр,
+     * цифрова клавіатура. Код відновлення (16 літер і цифр) має власне поле,
+     * інакше одне довге текстове поле виглядає як поле пошти (Proton Pass, 2026-12).
+     */
+    public function testCodeFieldsAreOneTimeCodeAndRecoverySeparately(): void
+    {
+        $tpl = $this->source('backend/design/html/auth.tpl');
+        preg_match_all('~<input[^\n]*name="totp_code"[^\n]*~', $tpl, $codes);
+        preg_match_all('~<details[^>]*>.*?</details>~s', $tpl, $details);
+
+        $this->assertCount(2, $codes[0], 'код на кроці входу і при зміні пароля з листа');
+        foreach ($codes[0] as $input) {
+            $this->assertStringContainsString('autocomplete="one-time-code"', $input);
+            $this->assertStringContainsString('inputmode="numeric"', $input);
+            $this->assertStringContainsString('maxlength="7"', $input);
+            $this->assertStringNotContainsString('required', $input, 'вхід кодом відновлення лишає це поле порожнім');
+        }
+        $this->assertCount(2, $details[0]);
+        foreach ($details[0] as $block) {
+            $this->assertMatchesRegularExpression('~<input[^>]*name="recovery_code"[^>]*autocomplete="off"~', $block);
+        }
+    }
+
+    public function testCodeFromTheAppWinsOverTheRecoveryField(): void
+    {
+        $this->assertSame('123 456', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode('123 456', 'ABCD-EFGH'));
+        $this->assertSame('ABCD-EFGH', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode('  ', 'ABCD-EFGH'));
+        $this->assertSame('ABCD-EFGH', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode(null, 'ABCD-EFGH'));
+        $this->assertSame('', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode('', null), 'форму надіслано порожньою — це хибний код, а не відсутність форми');
+        $this->assertNull(\Okay\Admin\Controllers\AuthAdmin::twoFactorCode(null, null));
+        $this->assertSame('', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode(['x'], null), 'масив замість рядка не проходить далі');
     }
 
     /** 2FA вмикають, коли пароль міг витекти: сесії, відкриті лише паролем, закриваються. */

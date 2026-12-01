@@ -1120,6 +1120,7 @@ $lang['manager_totp_manual'] = 'Не сканируется? Введите кл
 $lang['manager_totp_qr_alt'] = 'QR-код для приложения-аутентификатора';
 $lang['auth_2fa_key_unavailable'] = 'The two-factor key is unavailable on the server. Sign in with a recovery code.';
 $lang['auth_2fa_recovery_hint'] = 'No phone? Enter one of your recovery codes.';
+$lang['auth_2fa_recovery_placeholder'] = 'Код восстановления';
 $lang['auth_2fa_back'] = 'Different account';
 $lang['auth_2fa_submit'] = 'Verify';
 $lang['auth_recovery_label'] = 'Введите email администратора для восстановления пароля';
