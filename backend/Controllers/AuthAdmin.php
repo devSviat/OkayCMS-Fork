@@ -118,6 +118,7 @@ class AuthAdmin extends IndexAdmin
                     // Доступ до пошти не має обходити 2FA, і без коду пароль не
                     // міняється: інакше сама пошта дозволяла б забрати власнику
                     // пароль і викинути його з усіх сесій.
+                    $this->design->assign('two_factor_recovery', self::isRecoveryAttempt($this->request->post('totp_code'), $this->request->post('recovery_code')));
                     $codeResult = $twoFactor->isEnabled((int)$manager->id)
                         ? $twoFactor->verify((int)$manager->id, self::twoFactorCode($this->request->post('totp_code'), $this->request->post('recovery_code')))
                         : null;
@@ -247,6 +248,7 @@ class AuthAdmin extends IndexAdmin
 
         $error = null;
         $code = self::twoFactorCode($this->request->post('totp_code'), $this->request->post('recovery_code'));
+        $this->design->assign('two_factor_recovery', self::isRecoveryAttempt($this->request->post('totp_code'), $this->request->post('recovery_code')));
         if ($this->request->method('post') && $code !== null) {
             $result = $twoFactor->verify($challenge['manager_id'], $code);
 
@@ -308,5 +310,11 @@ class AuthAdmin extends IndexAdmin
         }
 
         return '';
+    }
+
+    /** Менеджер вводив код відновлення: після помилки форма лишається в цьому режимі й каже про код відновлення. */
+    public static function isRecoveryAttempt(mixed $appCode, mixed $recoveryCode): bool
+    {
+        return !(is_string($appCode) && trim($appCode) !== '') && is_string($recoveryCode) && trim($recoveryCode) !== '';
     }
 }

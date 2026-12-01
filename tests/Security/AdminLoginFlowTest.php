@@ -156,6 +156,8 @@ class AdminLoginFlowTest extends TestCase
             $this->assertStringContainsString('inputmode="numeric"', $input);
             $this->assertStringContainsString('maxlength="7"', $input);
             $this->assertStringNotContainsString('required', $input, 'вхід кодом відновлення лишає це поле порожнім');
+            // Proton Pass і з цією розміткою пропонує тут пошту (перевірено власником 01.12.2026).
+            $this->assertStringContainsString('data-protonpass-ignore="true"', $input);
         }
         $this->assertCount(2, $details[0]);
         foreach ($details[0] as $block) {
@@ -171,6 +173,9 @@ class AdminLoginFlowTest extends TestCase
         $this->assertSame('', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode('', null), 'форму надіслано порожньою — це хибний код, а не відсутність форми');
         $this->assertNull(\Okay\Admin\Controllers\AuthAdmin::twoFactorCode(null, null));
         $this->assertSame('', \Okay\Admin\Controllers\AuthAdmin::twoFactorCode(['x'], null), 'масив замість рядка не проходить далі');
+        $this->assertTrue(\Okay\Admin\Controllers\AuthAdmin::isRecoveryAttempt('', 'ABCD-EFGH'));
+        $this->assertFalse(\Okay\Admin\Controllers\AuthAdmin::isRecoveryAttempt('123456', 'ABCD-EFGH'), 'код із застосунку перевіряється першим');
+        $this->assertFalse(\Okay\Admin\Controllers\AuthAdmin::isRecoveryAttempt(null, ' '));
     }
 
     /** 2FA вмикають, коли пароль міг витекти: сесії, відкриті лише паролем, закриваються. */
