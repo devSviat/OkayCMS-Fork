@@ -111,13 +111,13 @@
                                         <span class="input-group-addon">
                                             {include file='svg_icon.tpl' svgId='user_icon'}
                                         </span>
-                                        <input name="login" value="{$login|escape}" type="text" class="form-control" autofocus="" tabindex="1" placeholder="{$btr->auth_form_login_placeholder|escape}">
+                                        <input name="login" value="{$login|escape}" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" class="form-control" autofocus="" tabindex="1" placeholder="{$btr->auth_form_login_placeholder|escape}">
                                     </div>
                                     <div class="input-group mb-1">
                                         <span class="input-group-addon">
                                             {include file='svg_icon.tpl' svgId='pass_icon'}
                                         </span>
-                                        <input type="password" name="password" value="" tabindex="2" class="form-control" placeholder="{$btr->auth_form_pass|escape}">
+                                        <input type="password" name="password" value="" autocomplete="current-password" tabindex="2" class="form-control" placeholder="{$btr->auth_form_pass|escape}">
                                     </div>
                                     {if $error_message}
                                     <div class="mb-1 error_box">

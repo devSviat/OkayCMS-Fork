@@ -139,6 +139,14 @@ class AdminLoginFlowTest extends TestCase
         $this->assertMatchesRegularExpression('~startChallenge\([^;]*\);\s*(unset\(\$_SESSION\[\'before_auth_url\'\]\);\s*)?\$response->redirectTo\(~s', $auth);
     }
 
+    /** Логін — не пошта: без autocomplete менеджер паролів пропонує в це поле адресу (Proton Pass). */
+    public function testLoginFieldsAreUsernameAndCurrentPassword(): void
+    {
+        $tpl = $this->source('backend/design/html/auth.tpl');
+        $this->assertMatchesRegularExpression('~<input[^\n]*name="login"[^\n]*autocomplete="username"~', $tpl);
+        $this->assertMatchesRegularExpression('~<input[^\n]*name="password"[^\n]*autocomplete="current-password"~', $tpl);
+    }
+
     /**
      * Менеджер паролів розпізнає поле одноразового коду за розміткою: шість цифр,
      * цифрова клавіатура. Код відновлення (16 літер і цифр) має власне поле,
