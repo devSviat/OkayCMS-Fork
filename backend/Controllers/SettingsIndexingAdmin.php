@@ -68,9 +68,17 @@ class SettingsIndexingAdmin extends IndexAdmin
             $this->settings->set('robots_category_brand', 
                 $this->request->post('robots_category_brand', null, ROBOTS_INDEX_FOLLOW)
             );
-            $this->settings->set('robots_category_brand_min_products',
-                self::categoryBrandMinProducts($this->request->post('robots_category_brand_min_products', 'integer'))
-            );
+            $invalid = false;
+            $number = function (string $field) use (&$invalid): ?int {
+                $value = self::wholeNumber($this->request->post($field));
+                $invalid = $invalid || $value === null;
+
+                return $value;
+            };
+
+            if (($minProducts = $number('robots_category_brand_min_products')) !== null) {
+                $this->settings->set('robots_category_brand_min_products', self::categoryBrandMinProducts($minProducts));
+            }
             $this->settings->set('robots_all_products_brand',
                 self::allowedOrInherit(
                     $this->request->post('robots_all_products_brand', 'integer'),
@@ -87,17 +95,20 @@ class SettingsIndexingAdmin extends IndexAdmin
                 $this->request->post('robots_catalog_filter_pagination', null, ROBOTS_INDEX_FOLLOW)
             );
 
-            $this->settings->set('max_brands_filter_depth', $this->request->post('max_brands_filter_depth', 'integer', 0));
-            $this->settings->set('max_other_filter_depth', $this->request->post('max_other_filter_depth', 'integer', 0));
-            $this->settings->set('max_features_filter_depth', $this->request->post('max_features_filter_depth', 'integer', 0));
-            $this->settings->set('max_features_values_filter_depth', $this->request->post('max_features_values_filter_depth', 'integer', 0));
-            $this->settings->set('max_filter_depth', $this->request->post('max_filter_depth', 'integer', 0));
+            foreach (['max_brands_filter_depth', 'max_other_filter_depth', 'max_features_filter_depth', 'max_features_values_filter_depth', 'max_filter_depth'] as $setting) {
+                if (($depth = $number($setting)) !== null) {
+                    $this->settings->set($setting, $depth);
+                }
+            }
 
             foreach (array_keys(BrandFeatureLandingsHelper::SETTINGS_MAX) as $setting) {
-                $this->settings->set($setting, self::brandFeatureLandingsSetting($setting, $this->request->post($setting, 'integer')));
+                if (($landings = $number($setting)) !== null) {
+                    $this->settings->set($setting, self::brandFeatureLandingsSetting($setting, $landings));
+                }
             }
-            
-            $this->design->assign('message_success', 'saved');
+
+            // Поле з літерами лишає попереднє значення: тихий 0 означав би «без обмеження».
+            $this->design->assign($invalid ? 'message_error' : 'message_success', $invalid ? 'number_invalid' : 'saved');
         }
         
         $this->design->assign('brand_feature_landings_defaults', [
@@ -123,5 +134,22 @@ class SettingsIndexingAdmin extends IndexAdmin
     private static function brandFeatureLandingsSetting(string $setting, int $value): int
     {
         return $value >= 1 && $value <= BrandFeatureLandingsHelper::SETTINGS_MAX[$setting] ? $value : 0;
+    }
+
+    /** @return ?int ціле невід'ємне число; порожнє поле — 0, як і раніше; null — у полі не число */
+    public static function wholeNumber(mixed $raw): ?int
+    {
+        if ($raw === null) {
+            return 0;
+        }
+        if (!is_string($raw)) {
+            return null;
+        }
+        $raw = trim($raw);
+        if ($raw === '') {
+            return 0;
+        }
+
+        return ctype_digit($raw) && strlen($raw) <= 9 ? (int)$raw : null;
     }
 }

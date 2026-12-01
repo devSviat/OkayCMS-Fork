@@ -118,8 +118,9 @@ class AuthAdmin extends IndexAdmin
                     // Доступ до пошти не має обходити 2FA, і без коду пароль не
                     // міняється: інакше сама пошта дозволяла б забрати власнику
                     // пароль і викинути його з усіх сесій.
+                    $this->design->assign('two_factor_recovery', self::isRecoveryAttempt($this->request->post('totp_code'), $this->request->post('recovery_code')));
                     $codeResult = $twoFactor->isEnabled((int)$manager->id)
-                        ? $twoFactor->verify((int)$manager->id, $this->request->post('totp_code'))
+                        ? $twoFactor->verify((int)$manager->id, self::twoFactorCode($this->request->post('totp_code'), $this->request->post('recovery_code')))
                         : null;
                     if ($codeResult !== null && $codeResult !== ManagerTwoFactor::OK && $codeResult !== ManagerTwoFactor::OK_RECOVERY) {
                         $this->design->assign('error_message', $codeResult === ManagerTwoFactor::LIMIT ? 'code_limit' : ($codeResult === ManagerTwoFactor::KEY_UNAVAILABLE ? 'key_unavailable' : 'code_wrong'));
@@ -246,8 +247,10 @@ class AuthAdmin extends IndexAdmin
         }
 
         $error = null;
-        if ($this->request->method('post') && $this->request->post('totp_code') !== null) {
-            $result = $twoFactor->verify($challenge['manager_id'], $this->request->post('totp_code'));
+        $code = self::twoFactorCode($this->request->post('totp_code'), $this->request->post('recovery_code'));
+        $this->design->assign('two_factor_recovery', self::isRecoveryAttempt($this->request->post('totp_code'), $this->request->post('recovery_code')));
+        if ($this->request->method('post') && $code !== null) {
+            $result = $twoFactor->verify($challenge['manager_id'], $code);
 
             if ($result === ManagerTwoFactor::OK || $result === ManagerTwoFactor::OK_RECOVERY) {
                 $manager = $managersEntity->get($challenge['manager_id']);
@@ -287,5 +290,31 @@ class AuthAdmin extends IndexAdmin
         $this->response->setContent($this->design->fetch('auth.tpl'));
 
         return true;
+    }
+
+    /**
+     * Код із застосунку, а коли його поле порожнє — код відновлення. Поля окремі, щоб
+     * менеджер паролів бачив у першому одноразовий код, а не поле пошти.
+     *
+     * @return ?string null — форму з кодом не надсилали; порожній рядок — надіслали без коду
+     */
+    public static function twoFactorCode(mixed $appCode, mixed $recoveryCode): ?string
+    {
+        if ($appCode === null && $recoveryCode === null) {
+            return null;
+        }
+        foreach ([$appCode, $recoveryCode] as $code) {
+            if (is_string($code) && trim($code) !== '') {
+                return $code;
+            }
+        }
+
+        return '';
+    }
+
+    /** Менеджер вводив код відновлення: після помилки форма лишається в цьому режимі й каже про код відновлення. */
+    public static function isRecoveryAttempt(mixed $appCode, mixed $recoveryCode): bool
+    {
+        return !(is_string($appCode) && trim($appCode) !== '') && is_string($recoveryCode) && trim($recoveryCode) !== '';
     }
 }
