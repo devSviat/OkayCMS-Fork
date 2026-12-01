@@ -8,6 +8,29 @@
     </div>
 </div>
 
+{if $message_success == 'saved' && empty($message_error)}
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="alert alert--center alert--icon alert--success">
+                <div class="alert__content">
+                    <div class="alert__title">{$btr->settings_indexing_saved|escape}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+{/if}
+{if $message_error == 'number_invalid'}
+    <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12">
+            <div class="alert alert--center alert--icon alert--error">
+                <div class="alert__content">
+                    <div class="alert__title">{$btr->settings_indexing_number_invalid|escape}</div>
+                </div>
+            </div>
+        </div>
+    </div>
+{/if}
+
 <form class="fn_form_list" method="post">
     <input type="hidden" name="session_id" value="{$smarty.session.id}">
     <div class="row">
@@ -126,7 +149,7 @@
         </div>
     
         {*Блок меток заказов*}
-        <div class="col-lg-6 col-md-12 hidden-md-down">
+        <div class="col-lg-6 col-md-12">
             <div class="boxed fn_toggle_wrap">
                 <div class="heading_box">
                     {$btr->settings_indexing_table_title|escape} <span class="text_green">&lt;meta name="robots"&gt;</span> 
@@ -178,7 +201,7 @@
                                     <div class="okay_list_boding okay_list_settings_indexing_name">
                                         <div class="mt-h">
                                             <div class="heading_label">{$btr->settings_indexing_category_brand_min_products|escape}</div>
-                                            <input name="robots_category_brand_min_products" class="form-control" type="text" value="{if $settings->robots_category_brand_min_products > 0}{$settings->robots_category_brand_min_products|escape}{/if}" placeholder="{$btr->settings_indexing_category_brand_min_products_off|escape}" />
+                                            <input name="robots_category_brand_min_products" class="form-control" type="number" min="1" step="1" inputmode="numeric" value="{if $settings->robots_category_brand_min_products > 0}{$settings->robots_category_brand_min_products|escape}{/if}" placeholder="{$btr->settings_indexing_category_brand_min_products_off|escape}" />
                                         </div>
                                     </div>
                                 </div>
@@ -267,31 +290,31 @@
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->max_filter_brands|escape}</div>
                             <div class="mb-1">
-                                <input name="max_brands_filter_depth" class="form-control" type="text" value="{$settings->max_brands_filter_depth|escape}" />
+                                <input name="max_brands_filter_depth" class="form-control" type="number" min="0" step="1" inputmode="numeric" value="{$settings->max_brands_filter_depth|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->max_filter_filter|escape}</div>
                             <div class="mb-1">
-                                <input name="max_other_filter_depth" class="form-control" type="text" value="{$settings->max_other_filter_depth|escape}" />
+                                <input name="max_other_filter_depth" class="form-control" type="number" min="0" step="1" inputmode="numeric" value="{$settings->max_other_filter_depth|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->max_filter_features|escape}</div>
                             <div class="mb-1">
-                                <input name="max_features_filter_depth" class="form-control" type="text" value="{$settings->max_features_filter_depth|escape}" />
+                                <input name="max_features_filter_depth" class="form-control" type="number" min="0" step="1" inputmode="numeric" value="{$settings->max_features_filter_depth|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->max_filter_features_values|escape}</div>
                             <div class="mb-1">
-                                <input name="max_features_values_filter_depth" class="form-control" type="text" value="{$settings->max_features_values_filter_depth|escape}" />
+                                <input name="max_features_values_filter_depth" class="form-control" type="number" min="0" step="1" inputmode="numeric" value="{$settings->max_features_values_filter_depth|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->max_filter_depth|escape}</div>
                             <div class="mb-1">
-                                <input name="max_filter_depth" class="form-control" type="text" value="{$settings->max_filter_depth|escape}" />
+                                <input name="max_filter_depth" class="form-control" type="number" min="0" step="1" inputmode="numeric" value="{$settings->max_filter_depth|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6 ">
@@ -322,13 +345,13 @@
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->settings_brand_feature_landings_min_products|escape}</div>
                             <div class="mb-1">
-                                <input name="brand_feature_landings_min_products" class="form-control" type="text" value="{if $settings->brand_feature_landings_min_products > 0}{$settings->brand_feature_landings_min_products|escape}{/if}" placeholder="{$brand_feature_landings_defaults.min_products|escape}" />
+                                <input name="brand_feature_landings_min_products" class="form-control" type="number" min="1" step="1" inputmode="numeric" value="{if $settings->brand_feature_landings_min_products > 0}{$settings->brand_feature_landings_min_products|escape}{/if}" placeholder="{$brand_feature_landings_defaults.min_products|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-6 col-md-6">
                             <div class="heading_label">{$btr->settings_brand_feature_landings_max_share|escape}</div>
                             <div class="mb-1">
-                                <input name="brand_feature_landings_max_share" class="form-control" type="text" value="{if $settings->brand_feature_landings_max_share > 0}{$settings->brand_feature_landings_max_share|escape}{/if}" placeholder="{$brand_feature_landings_defaults.max_share|escape}" />
+                                <input name="brand_feature_landings_max_share" class="form-control" type="number" min="1" max="100" step="1" inputmode="numeric" value="{if $settings->brand_feature_landings_max_share > 0}{$settings->brand_feature_landings_max_share|escape}{/if}" placeholder="{$brand_feature_landings_defaults.max_share|escape}" />
                             </div>
                         </div>
                         <div class="col-lg-12 col-md-12">
