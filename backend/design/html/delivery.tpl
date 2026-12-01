@@ -4,7 +4,7 @@
     {$meta_title = $btr->delivery_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-md-12">
         <div class="wrap_heading">
@@ -19,7 +19,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -44,7 +44,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -63,7 +63,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="fn_fast_button">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -73,7 +73,7 @@
             <div class="boxed">
                 <div class="row d_flex">
                     <div class="col-lg-10 col-md-9 col-sm-12">
-                        {*Название элемента сайта*}
+                        {*Назва елемента сайту*}
                         <div class="fn_step-1">
                             <div class="heading_label">
                                 {$btr->general_name|escape}
@@ -107,7 +107,7 @@
         </div>
     </div>
 
-    {*Дополнительные настройки*}
+    {*Додаткові налаштування*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap ">
@@ -136,7 +136,7 @@
         </div>
     </div>
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-4 col-md-12 pr-0">
             <div class="fn_step-3 boxed fn_toggle_wrap min_height_230px">
@@ -321,7 +321,7 @@
         </div>
     </div>
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-6 boxed fn_toggle_wrap min_height_230px">
@@ -363,7 +363,7 @@
         </div>
     </div>
 
-    {*Описание элемента*}
+    {*Опис елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-7 boxed match fn_toggle_wrap tabs">

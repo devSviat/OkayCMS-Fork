@@ -98,9 +98,9 @@ class CategoriesHelper
     }
 
     /**
-     * Метод проверяет доступность категории для показа в контроллере
-     * если категория корректна, можно переопределить логику работы контроллера и отменить дальнейшие действия
-     * для этого после реализации другой логики необходимо вернуть true из экстендера
+     * Метод перевіряє доступність категорії для показу в контролері
+     * якщо категорія коректна, можна перевизначити логіку роботи контролера та скасувати подальші дії
+     * для цього після реалізації іншої логіки необхідно повернути true з екстендера
      *
      * @param object $category
      * @return object
@@ -115,7 +115,7 @@ class CategoriesHelper
     }
 
     /**
-     * Метод генерирует оглавление
+     * Метод генерує зміст
      *
      * @param $text
      * @param null $postUrl
@@ -140,13 +140,13 @@ class CategoriesHelper
                 $id = preg_replace('~^[^a-zA-Z]*(.+?)[^a-zA-Z0-9]*$~', '$1', $id);
                 $anchorUrl = $objectUrl . '#' . $id;
 
-                // формируем массив где ключ оригинальный заголовок (H) значение заголовок со вставленным в него якорем
+                // формуємо масив, де ключ - оригінальний заголовок (H), значення - заголовок із вставленим у нього якорем
                 $parts[$sourceHeader] = str_replace($string, '<a id="'.$id.'" href="'.$anchorUrl.'" class="fn_auto_navigation_anchor"></a>'.$string, $sourceHeader);
 
                 // Если у заголовка есть свой клас, добавим наш клас к существующим
                 if (preg_match("~.*?class=['\"](.*?)?['\"].*~", $items[3][$key], $headerAttr)) {
                     $parts[$sourceHeader] = str_replace($headerAttr[1], "{$headerAttr[1]} fn_auto_navigation_header", $parts[$sourceHeader]);
-                    // Иначе добавляем только наш клас
+                    // Інакше додаємо лише наш клас
                 } else {
                     $parts[$sourceHeader] = str_replace("<{$items[1][$key]}", "<{$items[1][$key]} class=\"fn_auto_navigation_header\"", $parts[$sourceHeader]);
                 }
@@ -154,7 +154,7 @@ class CategoriesHelper
                 $tableOfContentItem['anchor_text']  = strip_tags($string);
                 $tableOfContentItem['anchor_id']    = $id;
                 $tableOfContentItem['url']          = $anchorUrl;
-                $tableOfContentItem['header_level'] = $items[2][$key]; // Уровень заголовка, который поймали
+                $tableOfContentItem['header_level'] = $items[2][$key]; // Рівень заголовка, який спіймали
 
                 $tableOfContent[] = $tableOfContentItem;
             }

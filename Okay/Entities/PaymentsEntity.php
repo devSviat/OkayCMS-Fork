@@ -54,7 +54,7 @@ class PaymentsEntity extends Entity
 
         $ids = (array)$ids;
 
-        // Удаляем связь доставки с методоми оплаты
+        // Видаляємо зв'язок доставки з методами оплати
         $delete = $this->queryFactory->newDelete();
         $delete->from('__delivery_payment')
             ->where('payment_method_id IN (:payment_method_id)')
@@ -75,7 +75,7 @@ class PaymentsEntity extends Entity
         return parent::delete($ids);
     }
 
-    /*Выборка настроек способа оплаты*/
+    /*Вибірка налаштувань способу оплати*/
     public function getPaymentSettings($methodId)
     {
         $select = $this->queryFactory->newSelect();
@@ -94,7 +94,7 @@ class PaymentsEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $settings, func_get_args());
     }
 
-    /*Обновление настроек способа оплаты*/
+    /*Оновлення налаштувань способу оплати*/
     public function updatePaymentSettings($methodId, array $settings)
     {
         $settings = serialize($settings);
@@ -108,7 +108,7 @@ class PaymentsEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $methodId, func_get_args());
     }
 
-    /*Выборка доступных способов оплаты для данного способа доставки*/
+    /*Вибірка доступних способів оплати для цього способу доставки*/
     public function getPaymentDeliveries($paymentId)
     {
         $select = $this->queryFactory->newSelect();
@@ -122,7 +122,7 @@ class PaymentsEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $result, func_get_args());
     }
 
-    /*Обновление способов оплаты у данного способа доставки*/
+    /*Оновлення способів оплати в цього способу доставки*/
     public function updatePaymentDeliveries($paymentId, array $deliveriesIds)
     {
         $delete = $this->queryFactory->newDelete();

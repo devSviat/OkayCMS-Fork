@@ -17,7 +17,7 @@ class BrandsAdmin extends IndexAdmin
         $filter = $backendBrandsHelper->buildFilter();
         $this->design->assign('current_limit', $filter['limit']);
 
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             // Сортировка
             $positions = $brandsRequest->postPositions();
@@ -27,7 +27,7 @@ class BrandsAdmin extends IndexAdmin
                 $backendBrandsHelper->sortBrandsPositionsAlphabet();
             }
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $brandsRequest->postCheck();
             switch ($brandsRequest->postAction()) {
                 case 'enable': {

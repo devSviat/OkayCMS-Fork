@@ -112,7 +112,7 @@ class FeaturesEntity extends Entity
         
     }
 
-    /*Удаление свойства*/
+    /*Видалення властивості*/
     public function delete($ids)
     {
         if (empty($ids)) {
@@ -139,7 +139,7 @@ class FeaturesEntity extends Entity
                 $this->db->query($update);
             }
 
-            /*Удаляем значения свойств*/
+            /*Видаляємо значення властивостей*/
             /** @var FeaturesValuesEntity $featuresValues */
             $featuresValues = $this->entity->get(FeaturesValuesEntity::class);
             if ($valuesIds = $featuresValues->cols(['id'])->find(['feature_id' => $ids])) {
@@ -162,9 +162,9 @@ class FeaturesEntity extends Entity
     }
 
     /**
-     * @var $featureId - id свойства
+     * @var $featureId - id властивості
      * @return array
-     * Выборка категорий, закрепленных за свойством
+     * Вибірка категорій, закріплених за властивістю
      */
     public function getFeatureCategories($featureId)
     {
@@ -183,7 +183,7 @@ class FeaturesEntity extends Entity
     /**
      * @var $featureId
      * @var $categoryId
-     * Добавление связки категории и свойства
+     * Додавання зв'язки категорії та властивості
      */
     public function addFeatureCategory($featureId, $categoryId) {
         
@@ -202,7 +202,7 @@ class FeaturesEntity extends Entity
     /**
      * @var int $featureId
      * @var array $categoriesIds
-     * Обновление связки категории и свойства
+     * Оновлення зв'язки категорії та властивості
      * @throws \Exception
      * @return
      */
@@ -288,7 +288,7 @@ class FeaturesEntity extends Entity
                 $this->db->query($insert);
             }
             
-            // Удаляем значения свойств из категорий которые не запостили (их могли отжать)
+            // Видаляємо значення властивостей з категорій, які не надіслали (їх могли відтиснути)
             $sql = $this->queryFactory->newSqlQuery();
             $sql->setStatement("DELETE `pv` FROM `__products_features_values` AS `pv`
                             INNER JOIN `__features_values` AS `fv` ON `pv`.`value_id`=`fv`.`id`
@@ -301,7 +301,7 @@ class FeaturesEntity extends Entity
             $sql->bindValue('categories_ids', $categoriesIds);
             $this->db->query($sql);
         } else {
-            // Если не прислали категорий, тогда удаляем все значения этого свойства для товаров
+            // Якщо не надіслали категорій, тоді видаляємо всі значення цієї властивості для товарів
             $sql = $this->queryFactory->newSqlQuery();
             $sql->setStatement("DELETE `pf` FROM `__products_features_values` AS `pf`
                             INNER JOIN `__features_values` AS `fv` ON `pf`.`value_id`=`fv`.`id` AND `fv`.`feature_id` = :feature_id");
@@ -364,7 +364,7 @@ class FeaturesEntity extends Entity
         $this->select->bindValue('brands_ids', (array)$brandsIds);
     }
 
-    // Особый фильтр по категории. Фильтрует не по связке свойства и категории, а по имеющимся значениям свойств
+    // Особливий фільтр за категорією. Фільтрує не за зв'язкою властивості та категорії, а за наявними значеннями властивостей
     // у товаров указанной категории.
     protected function filter__product_category_id($categoriesIds)
     {

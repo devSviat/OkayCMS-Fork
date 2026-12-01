@@ -220,7 +220,7 @@ class BackendSettingsHelper
     {
         $error = '';
 
-        // Водяной знак
+        // Водяний знак
         $clearImageCache = false;
         if ($this->request->post('delete_watermark')) {
             $clearImageCache = true;
@@ -248,7 +248,7 @@ class BackendSettingsHelper
             $clearImageCache = true;
         }
 
-        // Удаление заресайзеных изображений
+        // Видалення заресайзених зображень
         if ($clearImageCache === true) {
             $this->dataCleaner->clearResizeImages();
         }
@@ -536,7 +536,7 @@ class BackendSettingsHelper
         $multiLangLogo = $this->request->post('multilang_logo', 'integer');
         $designImagesDir = $this->config->get('root_dir') . '/' . $this->config->get('design_images');
 
-        // если лого мультиязычное, добавим префикс в виде лейбла языка
+        // якщо лого мультимовне, додамо префікс у вигляді лейбла мови
         if ($multiLangLogo == 1) {
             $currentLang = $this->languagesEntity->get($this->languages->getLangId());
             $logoLang = '_' . $currentLang->label;
@@ -548,10 +548,10 @@ class BackendSettingsHelper
             $siteLogoName = 'logo' . $logoLang . '.' . $ext;
 
             if (in_array($ext, $this->allowedImageExtensions)) {
-                // Удаляем старое лого
+                // Видаляємо старе лого
                 @unlink($designImagesDir . $this->settings->get('site_logo'));
 
-                // Загружаем новое лого
+                // Завантажуємо нове лого
                 if (move_uploaded_file($tmpName, $designImagesDir . $siteLogoName)) {
                     $siteLogoVersion = ltrim((string) $this->settings->get('site_logo_version'), '0');
                     if (!$siteLogoVersion) {
@@ -572,7 +572,7 @@ class BackendSettingsHelper
             }
         }
 
-        // Если раньше лого было не мультиязычным, а теперь будет, нужно его продублировать на все языки
+        // Якщо раніше лого було не мультимовним, а тепер буде, потрібно його продублювати на всі мови
         if ($this->settings->get('multilang_logo') == 0 && $multiLangLogo == 1) {
             $currentLang = $this->languagesEntity->get($this->languages->getLangId());
             $ext = pathinfo($siteLogoName, PATHINFO_EXTENSION);
@@ -582,7 +582,7 @@ class BackendSettingsHelper
 
                 $langLogoName = 'logo_' . $language->label . '.' . $ext;
 
-                // Дублируем лого на все языки
+                // Дублюємо лого на всі мови
                 if (file_exists($designImagesDir . $siteLogoName) && $siteLogoName != $langLogoName) {
                     copy($designImagesDir . $siteLogoName, $designImagesDir . $langLogoName);
                 }
@@ -590,13 +590,13 @@ class BackendSettingsHelper
                 $this->settings->update('site_logo', $langLogoName);
             }
 
-            // Удалим старое, не мультиязычное лого
+            // Видалимо старе, не мультимовне лого
             if (file_exists($designImagesDir . $siteLogoName) && $siteLogoName != 'logo_' . $currentLang->label . '.' . $ext) {
                 unlink($designImagesDir . $siteLogoName);
             }
 
             $this->languages->setLangId($currentLang->id);
-        } // Если раньше лого было мультиязычным, а теперь будет не мультиязычным, нужно сохранить его из основного языка
+        } // Якщо раніше лого було мультимовним, а тепер буде не мультимовним, потрібно зберегти його з основної мови
         elseif ($this->settings->get('multilang_logo') == 1 && $multiLangLogo == 0) {
             $currentLangId = $this->languages->getLangId();
             $mainLang = $this->languagesEntity->getMainLanguage();
@@ -604,7 +604,7 @@ class BackendSettingsHelper
             $langLogoName = 'logo_' . $mainLang->label . '.' . $ext;
             $siteLogoName = 'logo.' . $ext;
 
-            // Дублируем лого из основного языка
+            // Дублюємо лого з основної мови
             if (file_exists($designImagesDir . $langLogoName)) {
                 copy($designImagesDir . $langLogoName, $designImagesDir . $siteLogoName);
             }
@@ -613,11 +613,11 @@ class BackendSettingsHelper
                 $this->languages->setLangId($language->id);
                 $this->settings->initSettings();
 
-                // Удалим все мультиязычные лого
+                // Видалимо всі мультимовні лого
                 @unlink($designImagesDir . $this->settings->get('site_logo'));
             }
 
-            // Удалим упоминание о лого в мультиленгах
+            // Видалимо згадку про лого в мультимовних
             $delete = $this->queryFactory->newDelete();
             $delete->from('__settings_lang')
                 ->where("param ='site_logo'")
@@ -625,7 +625,7 @@ class BackendSettingsHelper
 
             $this->settings->set('site_logo', $siteLogoName);
 
-            // Вернем lang_id и мультиязычные настройки
+            // Повернемо lang_id та мультимовні налаштування
             $this->languages->setLangId($currentLangId);
         }
 

@@ -16,7 +16,7 @@ class SettingsRouterAdmin extends IndexAdmin
     ) {
         if ($this->request->method('POST')) {
 
-            // Если сменили стратегию генерации урла, очистим кеш для прежней стратегии
+            // Якщо змінили стратегію генерації урла, очистимо кеш для попередньої стратегії
             if ($this->settings->get('product_routes_template') != $this->request->post('product_routes_template')) {
                 $cacheEntity->deleteProductsCache();
             }

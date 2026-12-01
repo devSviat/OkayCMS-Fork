@@ -14,7 +14,7 @@ use Okay\Entities\ManagersEntity;
 class EmailTemplatesAdmin extends IndexAdmin
 {
 
-    /*Чтение файлов шаблона*/
+    /*Читання файлів шаблону*/
     public function fetch(
         Notify               $notify,
         BackendNotifyHelper  $notifyHelper,
@@ -47,9 +47,9 @@ class EmailTemplatesAdmin extends IndexAdmin
                     $orderId = $this->request->get('order_id', 'integer', 1);
                     $this->response->setContent($notify->emailOrderUser($orderId, true));
                     break;
-                /*Отправка емейла с ответом на комментарий клиенту*/
+                /*Надсилання емейлу з відповіддю на коментар клієнту*/
                 case 'emailCommentAnswerToUser':
-                    //  если не указан конкрентый id тогда чтобы отобразить верстку шаблона производится поиск первого
+                    //  якщо не вказано конкретний id, тоді щоб відобразити верстку шаблону виконується пошук першого
                     if (empty($commentAnswerPostId = $this->request->get('comment_id', 'integer'))) {
                         $commentAnswerId = $queryFactory->newSelect()
                             ->from(CommentsEntity::getTable().' AS c1')
@@ -59,7 +59,7 @@ class EmailTemplatesAdmin extends IndexAdmin
                             ->where("c2.email != ''")
                             ->result('id');
                     } else {
-                        //  проверяем существует ли такой дочерний комментарий
+                        //  перевіряємо чи існує такий дочірній коментар
                         $commentAnswerId = $queryFactory->newSelect()
                             ->from(CommentsEntity::getTable().' AS c')
                             ->cols(['id'])
@@ -82,9 +82,9 @@ class EmailTemplatesAdmin extends IndexAdmin
                         $this->response->setContent('No data');
                     }
                     break;
-                /*Отправка емейла с ответом на заявку с формы обратной связи клиенту*/
+                /*Надсилання емейлу з відповіддю на заявку з форми зворотного зв'язку клієнту*/
                 case 'emailFeedbackAnswerFoUser':
-                    //  если не указан конкрентый id тогда чтобы отобразить верстку шаблона производится поиск первого
+                    //  якщо не вказано конкретний id, тоді щоб відобразити верстку шаблону виконується пошук першого
                     if (empty($feedbackAnswerPostId = $this->request->get('feedback_id', 'integer'))) {
                         $feedbackAnswerId = $queryFactory->newSelect()
                             ->from(FeedbacksEntity::getTable().' AS f1')
@@ -94,7 +94,7 @@ class EmailTemplatesAdmin extends IndexAdmin
                             ->where("f2.email != ''")
                             ->result('id');
                     } else {
-                        //  проверяем существует ли такой дочерний feedback
+                        //  перевіряємо чи існує такий дочірній feedback
                         $feedbackAnswerId = $queryFactory->newSelect()
                             ->from(FeedbacksEntity::getTable().' AS f')
                             ->cols(['id'])

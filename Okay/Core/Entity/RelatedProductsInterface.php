@@ -7,8 +7,8 @@ namespace Okay\Core\Entity;
 interface RelatedProductsInterface
 {
     /**
-     * Метод возвращает связанные товары для сущностей
-     * Структура объекта:
+     * Метод повертає пов'язані товари для сутностей
+     * Структура об'єкта:
         'post_id'|'product_id',
         'related_id',
         'position'

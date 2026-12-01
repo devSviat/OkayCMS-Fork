@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title = $btr->okay_cms__feeds__feeds scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -18,9 +18,9 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
-    {*Блок фильтров*}
+    {*Блок фільтрів*}
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
             <div class="fn_toggle_wrap">
@@ -71,7 +71,7 @@
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
                     <div class="okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_check">
@@ -84,7 +84,7 @@
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
 
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div id="sortable" class="okay_list_body sortable">
                             {foreach $feeds as $feed}
                                 <div class="fn_row okay_list_body_item">
@@ -142,7 +142,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_boding okay_list_drag"></div>
@@ -183,7 +183,7 @@
 {literal}
     <script>
         $(function() {
-            // Дублировать страницу
+            // Дублювати сторінку
             $(document).on("click", ".fn_copy", function () {
                 $('.fn_form_list input[type="checkbox"][name*="check"]').prop('checked', false);
                 $(this).closest(".fn_form_list").find('select[name="action"] option[value=duplicate]').prop('selected', true);

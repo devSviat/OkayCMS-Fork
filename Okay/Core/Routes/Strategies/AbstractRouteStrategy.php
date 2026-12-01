@@ -10,7 +10,7 @@ abstract class AbstractRouteStrategy
     protected $isUsesSqlToGenerate = false;
 
     /**
-     * Метод генерирует параметры, нужные роутеру для рендеринга страницы
+     * Метод генерує параметри, потрібні роутеру для рендерингу сторінки
      * 
      * @param $url
      * @return mixed
@@ -18,7 +18,7 @@ abstract class AbstractRouteStrategy
     abstract public function generateRouteParams($url);
 
     /**
-     * Метод генерирует и возвращает урл на основе slug роута (шаблона роута)
+     * Метод генерує та повертає урл на основі slug роута (шаблону роута)
      * 
      * @param $url
      * @return null

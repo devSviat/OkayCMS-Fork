@@ -20,7 +20,7 @@ class ReportStatsAdmin extends IndexAdmin
             $this->design->assign('date_filter', $date_filter);
         }
 
-        /*Фильтр по датам*/
+        /*Фільтр за датами*/
         $date_from = $this->request->get('date_from');
         $date_to = $this->request->get('date_to');
         $filter_check = $this->request->get('filter_check');
@@ -72,7 +72,7 @@ class ReportStatsAdmin extends IndexAdmin
         $this->design->assign('pages_count', ceil($statCount/$filter['limit']));
         $this->design->assign('current_page', $filter['page']);
 
-        /*Выборка товаров для статистики*/
+        /*Вибірка товарів для статистики*/
         $report_stat_purchases = $reportStatEntity->find($filter);
         
         foreach ($report_stat_purchases as $id=>$r) {

@@ -170,20 +170,20 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
         $sql->setStatement('SET SQL_BIG_SELECTS=1');
         $this->database->query($sql);
 
-        // Делаем это, чтобы не обновлять настройки, если такого ресайза нет
+        // Робимо це, щоб не оновлювати налаштування, якщо такого ресайзу немає
         $this->image->addImagesSize('1200x1200', 'product');
 
-        // На всякий случай наполним кеш роутов
+        // На всяк випадок наповнимо кеш роутів
         Router::generateRouterCache();
 
-        // Запрещаем выполнять запросы в БД во время генерации урла т.к. мы работаем с небуферизированными запросами
+        // Забороняємо виконувати запити в БД під час генерації урла, бо ми працюємо з небуферизованими запитами
         ProductRoute::setNotUseSqlToGenerate();
 
-        // Увеличиваем лимит ф-ции GROUP_CONCAT()
+        // Збільшуємо ліміт ф-ції GROUP_CONCAT()
         $query = $this->queryFactory->newSqlQuery();
         $query->setStatement('SET SESSION group_concat_max_len = 1000000;')->execute();
 
-        // Для экономии памяти работаем с небуферизированными запросами
+        // Для економії пам'яті працюємо з небуферизованими запитами
         // PDO::MYSQL_ATTR_USE_BUFFERED_QUERY застарів у PHP 8.5.
         $this->pdo->setAttribute(\Pdo\Mysql::ATTR_USE_BUFFERED_QUERY, false);
 
@@ -259,11 +259,11 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Метод возвращает итоговый запрос, который достаёт все товары с изображениями с свойствами.
-     * По результатам замеров, лучшие результаты производительности достигаются при джоине ленговых таблиц
-     * после фильтрации.
-     * Фильтрация результатов и группировка свойств с изображениями вынесена в подзапрос,
-     * который формируется методом getSubSelect()
+     * Метод повертає підсумковий запит, який дістає всі товари із зображеннями та властивостями.
+     * За результатами замірів, найкращі результати продуктивності досягаються при джойні ленг-таблиць
+     * після фільтрації.
+     * Фільтрація результатів і групування властивостей із зображеннями винесені в підзапит,
+     * який формується методом getSubSelect()
      */
     protected function getQuery($feedId): Select
     {
@@ -285,8 +285,8 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Метод возвращает подзапрос, который фильтрует и сортирует результаты, здесь достаются только не мультиязычные
-     * данные, кроме свойств. Свойства нужно доставать здесь, т.к. их группируем через GROUP_CONCAT()
+     * Метод повертає підзапит, який фільтрує та сортує результати, тут дістаються лише немультимовні
+     * дані, окрім властивостей. Властивості потрібно діставати тут, бо їх групуємо через GROUP_CONCAT()
      */
     protected function getSubSelect($feedId): Select
     {
@@ -332,8 +332,8 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Добавляет к запросу условия включающие товары в выгрузку. Выгрузка формируется на основании суммы всех условий,
-     * а не их пересечении
+     * Додає до запиту умови, що включають товари у вивантаження. Вивантаження формується на підставі суми всіх умов,
+     * а не їх перетину
      */
     protected function addSubSelectInclusions(Select $sql, $feedId): Select
     {
@@ -358,7 +358,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Добавляет к запросу условия исключающие товары из выгрузки. Товар исключается, если удовлетворяет хотя бы одному из условий
+     * Додає до запиту умови, що виключають товари з вивантаження. Товар виключається, якщо задовольняє хоча б одну з умов
      */
     protected function addSubSelectExclusions(Select $sql, $feedId): Select
     {
@@ -385,7 +385,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Получает список категорий, которые нужно включить в выгрузку. Делаем это на php, так как нужно строить дерево.
+     * Отримує список категорій, які потрібно включити у вивантаження. Робимо це на php, бо потрібно будувати дерево.
      */
     protected function getIncludedCategoryIds($feedId): array
     {
@@ -403,7 +403,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Получает список категорий, которые нужно исключить из выгрузки. Делаем это на php, так как нужно строить дерево.
+     * Отримує список категорій, які потрібно виключити з вивантаження. Робимо це на php, бо потрібно будувати дерево.
      */
     protected function getExcludedCategoryIds($feedId): array
     {
@@ -421,7 +421,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Строит подзапрос для получения списка сущностей из таблицы условий в самой простой реализации.
+     * Будує підзапит для отримання списку сутностей із таблиці умов у найпростішій реалізації.
      */
     protected function buildSelectFromEntitiesConditions(string $entity, string $type): string
     {
@@ -431,7 +431,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Получает название свойства используя таблицу сопоставления свойств
+     * Отримує назву властивості, використовуючи таблицю зіставлення властивостей
      */
     protected function getFeatureSettings($featureId)
     {
@@ -441,7 +441,7 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Получает название свойства используя таблицу сопоставления свойств
+     * Отримує назву властивості, використовуючи таблицю зіставлення властивостей
      */
     protected function getCategorySettings($categoryId)
     {
@@ -451,8 +451,8 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Вызов методов модифицирующих товар.
-     * Последняя возможность для расширений изменить товар перед сборкой объекта под шаблон
+     * Виклик методів, що модифікують товар.
+     * Остання можливість для розширень змінити товар перед збиранням об'єкта під шаблон
      */
     protected function modifyItem(object $item): object
     {
@@ -476,11 +476,11 @@ abstract class AbstractPresetAdapter implements PresetAdapterInterface
     }
 
     /**
-     * Формируем описание офера в виде массива
+     * Формуємо опис офера у вигляді масиву
      *
-     * @param object $product строка выборки из базы (запрос формирующийся методом getQuery),
-     * но после отработки методов attachFeatures и attachImages.
-     * @param bool $addVariantUrl Если true будет добавлен урл на определенный вариант
+     * @param object $product рядок вибірки з бази (запит, що формується методом getQuery),
+     * але після відпрацювання методів attachFeatures та attachImages.
+     * @param bool $addVariantUrl Якщо true, буде додано урл на певний варіант
      */
     abstract protected function getItem(object $product, bool $addVariantUrl = false): array;
 

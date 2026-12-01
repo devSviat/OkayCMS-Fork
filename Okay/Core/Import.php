@@ -7,7 +7,7 @@ namespace Okay\Core;
 class Import
 {
 
-    /*Соответствие полей в базе и имён колонок в файле*/
+    /*Відповідність полів у базі та назв колонок у файлі*/
     private $columnsNames = [
         'category'=>         ['category', 'категория'],
         'brand'=>            ['brand', 'бренд'],
@@ -32,19 +32,19 @@ class Import
 
     ];
 
-    // Соответствие имени колонки и поля в базе
+    // Відповідність назви колонки та поля в базі
     protected $internalColumnsNames;
 
-    protected $importFilesDir       = 'backend/files/import/'; // Временная папка
-    protected $import_file          = 'import.csv';            // Временный файл
-    protected $categoryDelimiter    = ',,';                    // Разделитель каегорий в файле
-    protected $subCategoryDelimiter = '/';                     // Разделитель подкаегорий в файле
-    protected $valuesDelimiter      = ',,';                    // Разделитель значений свойства в товаре
+    protected $importFilesDir       = 'backend/files/import/'; // Тимчасова папка
+    protected $import_file          = 'import.csv';            // Тимчасовий файл
+    protected $categoryDelimiter    = ',,';                    // Роздільник категорій у файлі
+    protected $subCategoryDelimiter = '/';                     // Роздільник підкатегорій у файлі
+    protected $valuesDelimiter      = ',,';                    // Роздільник значень властивості в товарі
     protected $columnDelimiter      = ';';
     protected $columns              = [];
     protected $locale               = 'uk_UA.UTF-8';
 
-    // Заменяем имена колонок из файла на внутренние имена колонок
+    // Замінюємо назви колонок із файлу на внутрішні назви колонок
     public function initInternalColumns($fields = [])
     {
         if (isset($this->internalColumnsNames)) {
@@ -70,7 +70,7 @@ class Import
         return true;
     }
 
-    // Определяем колонки из первой строки файла
+    // Визначаємо колонки з першого рядка файлу
     public function initColumns()
     {
         $f = fopen($this->importFilesDir.$this->import_file, 'r');
@@ -78,7 +78,7 @@ class Import
         fclose($f);
     }
 
-    // Возвращает внутренние название колонки по названию колонки в файле
+    // Повертає внутрішню назву колонки за назвою колонки у файлі
     private function internalColumnName($name)
     {
         $name = trim($name);

@@ -11,10 +11,10 @@ class SubscribeMailingAdmin extends IndexAdmin
     
     private $export_files_dir = 'backend/files/export_users/';
 
-    /*Отображение подписчиков сайта*/
+    /*Відображення підписників сайту*/
     public function fetch(SubscribesEntity $subscribesEntity)
     {
-        /*Экспорт подписчиков*/
+        /*Експорт підписників*/
         if ($this->request->post('is_export')) {
             $this->design->assign('export_files_dir', $this->export_files_dir);
             $this->design->assign('sort', $this->request->get('sort'));
@@ -32,7 +32,7 @@ class SubscribeMailingAdmin extends IndexAdmin
             if (is_array($ids)) {
                 switch ($this->request->post('action')) {
                     case 'delete': {
-                        /*Удалить подписчика*/
+                        /*Видалити підписника*/
                         $subscribesEntity->delete($ids);
                         break;
                     }
@@ -50,7 +50,7 @@ class SubscribeMailingAdmin extends IndexAdmin
             $this->design->assign('keyword', $keyword);
         }
         $subscribesCount = $subscribesEntity->count($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if ($this->request->get('page') == 'all') {
             $filter['limit'] = $subscribesCount;
         }

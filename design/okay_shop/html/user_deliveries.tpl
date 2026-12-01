@@ -11,7 +11,7 @@
 			{foreach $deliveries as $delivery}
 				<div class="delivery__item fn_delivery_item">
 					<label class="checkbox delivery__label{if $active_delivery->id == $delivery->id} active{/if}" for="deliveries_{$delivery->id}">
-						{*NOTICE: Обратите внимание, data-total_price хранится в основной валюте сайта*}
+						{*NOTICE: Зверніть увагу, data-total_price зберігається в основній валюті сайту*}
 						<input class="checkbox__input delivery__input" 
 							    id="deliveries_{$delivery->id}"
 							   onchange="okay.change_payment_method();"

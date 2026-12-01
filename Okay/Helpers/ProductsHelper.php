@@ -119,7 +119,7 @@ class ProductsHelper implements GetListInterface
         /** @var ProductsEntity $productsEntity */
         $productsEntity = $this->entityFactory->get(ProductsEntity::class);
 
-        // Исключаем колонки, которые нам не нужны
+        // Виключаємо колонки, які нам не потрібні
         if (is_array($excludedFields) && !empty($excludedFields)) {
             $productsEntity->cols(ProductsEntity::getDifferentFields($excludedFields));
         }
@@ -143,7 +143,7 @@ class ProductsHelper implements GetListInterface
         $products = $this->attachVariants($products);
         $products = $this->attachMainImages($products);
 
-        // Укажем связки урла товара и его slug, чтобы уже были в оперативке
+        // Вкажемо зв'язки урла товару та його slug, щоб вони вже були в оперативці
         foreach ($products as $p) {
             ProductRoute::setUrlSlugAlias($p->url, $p->slug_url);
         }
@@ -162,7 +162,7 @@ class ProductsHelper implements GetListInterface
         return ExtenderFacade::execute(__METHOD__, $excludedFields, func_get_args());
     }
     
-    // Данный метод остаётся для обратной совместимости, но объявлен как deprecated, и будет удалён в будущих версиях
+    // Цей метод залишається для зворотної сумісності, але оголошений як deprecated і буде видалений у майбутніх версіях
     public function getProductList($filter = [], $sortProducts = null)
     {
         trigger_error('Method ' . __METHOD__ . ' is deprecated. Please use getList', E_USER_DEPRECATED);
@@ -209,12 +209,12 @@ class ProductsHelper implements GetListInterface
     }
 
     /**
-     * Метод добавляет к списку товаров свойства и их значения
+     * Метод додає до списку товарів властивості та їхні значення
      * 
-     * @param array $products список товаров, к которому нужно добавить свойства
-     * @param array $featuresFilter дополнительные параметры фильтрации по свойствам
-     * @param array $featuresValuesFilter дополнительные параметры фильтрации по значениям свойств
-     * @return array список товаров, к каждому товару добавлены его свойства в свойство объекта features (простите за тавтологию)
+     * @param array $products список товарів, до якого потрібно додати властивості
+     * @param array $featuresFilter додаткові параметри фільтрації за властивостями
+     * @param array $featuresValuesFilter додаткові параметри фільтрації за значеннями властивостей
+     * @return array список товарів, до кожного товару додано його властивості у властивість об'єкта features (вибачте за тавтологію)
      * @throws \Exception
      */
     public function attachFeatures(array $products, array $featuresFilter = [], array $featuresValuesFilter = [])
@@ -389,9 +389,9 @@ class ProductsHelper implements GetListInterface
     }
 
     /**
-     * Метод проверяет доступность товара для показа в контроллере
-     * можно переопределить логику работы контроллера и отменить дальнейшие действия
-     * для этого после реализации другой логики необходимо вернуть true из экстендера
+     * Метод перевіряє доступність товару для показу в контролері
+     * можна перевизначити логіку роботи контролера та скасувати подальші дії
+     * для цього після реалізації іншої логіки необхідно повернути true з екстендера
      *
      * @param object $product
      * @return object

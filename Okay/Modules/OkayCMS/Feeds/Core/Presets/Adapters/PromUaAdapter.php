@@ -132,7 +132,7 @@ class PromUaAdapter extends AbstractPresetAdapter
     {
         $sql = parent::getQuery(...func_get_args());
 
-        //  получаем украинские данные
+        //  отримуємо українські дані
         if (!empty($this->uaLang) && !empty($uaLangId = $this->uaLang->id)) {
             if ($this->feed->settings['use_full_description']) {
                 $sql->cols([
@@ -203,7 +203,7 @@ class PromUaAdapter extends AbstractPresetAdapter
                 ->bindValues(['filter_stock_value' => $value]);
         }
 
-        //  получаем украинские данные
+        //  отримуємо українські дані
         if (!empty($this->uaLang) && !empty($uaLangId = $this->uaLang->id)) {
             $sql->cols([
                 'GROUP_CONCAT(DISTINCT lf_ua.feature_id, "!-", lf_ua.name SEPARATOR "@|@") AS features_string_ua',
@@ -221,7 +221,7 @@ class PromUaAdapter extends AbstractPresetAdapter
     {
         $item = parent::modifyItem($item);
 
-        //  получаем украинские данные
+        //  отримуємо українські дані
         if (!empty($this->uaLang) && !empty($this->uaLang->id)) {
             $item = $this->xmlFeedHelper->attachFeatures(
                 $item,
@@ -309,7 +309,7 @@ class PromUaAdapter extends AbstractPresetAdapter
 
     public function getItem(object $product, bool $addVariantUrl = false): array
     {
-        // Указываем связку урла товара и его slug
+        // Вказуємо зв'язку урла товару та його slug
         ProductRoute::setUrlSlugAlias($product->url, $product->slug_url);
         if ($addVariantUrl) {
             $result['url']['data'] = Router::generateUrl('product', ['url' => $product->url, 'variantId' => $product->variant_id], true);
@@ -326,7 +326,7 @@ class PromUaAdapter extends AbstractPresetAdapter
         $price = $product->price;
         $comparePrice = $product->compare_price;
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($product->price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);
@@ -374,8 +374,8 @@ class PromUaAdapter extends AbstractPresetAdapter
             $result['weight']['data'] = $this->xmlFeedHelper->escape($product->weight);
         }
 
-        //  добавляем описание
-        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаем html текст полностью в CDATA
+        //  додаємо опис
+        if (!empty($this->feed->settings['description_in_html']) && $this->feed->settings['description_in_html'] == 1) {    //  передаємо html-текст повністю в CDATA
             if (!empty($product->description)) {
                 $result['description']['data'] = '<![CDATA['.$product->description.']]>';
             } else if (!empty($product->annotation)) {
@@ -388,7 +388,7 @@ class PromUaAdapter extends AbstractPresetAdapter
                 $result['description_ua']['data'] = '<![CDATA['.$product->annotation_ua.']]>';
             }
         } else {
-            if (!empty($product->description)) {    //  передаем описание без верстки
+            if (!empty($product->description)) {    //  передаємо опис без верстки
                 $result['description']['data'] = $this->xmlFeedHelper->escape($product->description);
             } else if (!empty($product->annotation)) {
                 $result['description']['data'] = $this->xmlFeedHelper->escape($product->annotation);

@@ -25,7 +25,7 @@ class PostAdmin extends IndexAdmin
         AuthorsEntity $authorsEntity
     ) {
 
-        /*Прием информации о записи*/
+        /*Приймання інформації про запис*/
         if ($this->request->method('post')) {
             $post = $backendBlogRequest->postArticle();
             $postCategories = $backendBlogRequest->postCategories();
@@ -35,7 +35,7 @@ class PostAdmin extends IndexAdmin
             if ($error = $backendValidateHelper->getBlogValidateError($post)) {
                 $this->design->assign('message_error', $error);
             } else {
-                /*Добавление/Обновление записи*/
+                /*Додавання/Оновлення запису*/
                 if (empty($post->id)) {
                     $preparedPost = $backendBlogHelper->prepareAdd($post);
                     $post->id     = $backendBlogHelper->add($preparedPost);
@@ -64,11 +64,11 @@ class PostAdmin extends IndexAdmin
                     $backendBlogHelper->uploadImage($image, $post);
                 }
 
-                // Связанные товары
+                // Пов'язані товари
                 $relatedProducts = $backendBlogHelper->prepareUpdateRelatedProducts($post, $relatedProducts);
                 $backendBlogHelper->updateRelatedProducts($post, $relatedProducts);
 
-                //  сохранить и выход в список
+                //  зберегти і вихід у список
                 $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                 if ($buttonRedirectToList == 1) {
                     $urlRedirectToList = $this->postRedirectGet->getUrlRedirectToList('BlogAdmin');

@@ -17,7 +17,7 @@ class JsConfig
 
     /**
      * @param Js $js
-     * @param string $fullPath полный путь к файлу
+     * @param string $fullPath повний шлях до файлу
      */
     public function register(Js $js, $fullPath)
     {
@@ -55,10 +55,10 @@ class JsConfig
     }
     
     /**
-     * Метод компилирует все зарегистрированные JS файлы
-     * @param string $position head|footer указание куда файл генерируется
-     * @param string $compileJsDir путь к директории, в которой нужно сохранить скомпилированные css файлы
-     * @param string $compiledFilenamePrefix префикс имени скомпилированного файла. Может понадобиться для компиляции
+     * Метод компілює всі зареєстровані JS файли
+     * @param string $position head|footer вказівка, куди файл генерується
+     * @param string $compileJsDir шлях до директорії, в якій потрібно зберегти скомпільовані css файли
+     * @param string $compiledFilenamePrefix префікс імені скомпільованого файлу. Може знадобитися для компіляції
      * @return string compiled filename
      */
     public function compileRegistered($position, $compileJsDir, $compiledFilenamePrefix = null)
@@ -68,16 +68,16 @@ class JsConfig
         $compiledFilename = '';
         if (!empty($this->templateJs[$position])) {
 
-            // Определяем название выходного файла, на основании хешей всех входящих файлов
+            // Визначаємо назву вихідного файлу на основі хешів усіх вхідних файлів
             foreach ($this->templateJs[$position] as $file) {
                 $compiledFilename .= md5_file($file);
             }
 
             $compiledFilename = $compileJsDir . (!empty($compiledFilenamePrefix) ? $compiledFilenamePrefix . '.' : '') . $position . '.' . md5($compiledFilename) . '.js';
 
-            // Если файл уже скомпилирован, отдаем его.
+            // Якщо файл уже скомпільований, віддаємо його.
             if (file_exists($compiledFilename)) {
-                // Обновляем дату редактирования файла, чтобы он не инвалидировался
+                // Оновлюємо дату редагування файлу, щоб він не інвалідувався
                 touch($compiledFilename);
                 return $compiledFilename;
             }
@@ -88,7 +88,7 @@ class JsConfig
                 $resultFile .= '/*! #File ' . $filename . ' */' . PHP_EOL;
                 $resultFile .= file_get_contents($file) . PHP_EOL . PHP_EOL;
 
-                // Удаляем скомпилированный файл из зарегистрированных, чтобы он повторно не компилировался
+                // Видаляємо скомпільований файл із зареєстрованих, щоб він повторно не компілювався
                 unset($this->templateJs[$position][$k]);
             }
         }
@@ -103,10 +103,10 @@ class JsConfig
     }
 
     /**
-     * Метод компилирует зарегистрированные индивидуальные JS файлы
-     * @param string $position head|footer указание куда файл генерируется
-     * @param string $compileJsDir путь к директории, в которой нужно сохранить скомпилированные css файлы
-     * @param string $compiledFilenamePrefix префикс имени скомпилированного файла. Может понадобиться для компиляции
+     * Метод компілює зареєстровані індивідуальні JS файли
+     * @param string $position head|footer вказівка, куди файл генерується
+     * @param string $compileJsDir шлях до директорії, в якій потрібно зберегти скомпільовані css файли
+     * @param string $compiledFilenamePrefix префікс імені скомпільованого файлу. Може знадобитися для компіляції
      * @return array
      */
     public function compileRegisteredIndividual($position, $compileJsDir, $compiledFilenamePrefix = null)
@@ -130,7 +130,7 @@ class JsConfig
                 }
 
                 if (file_exists($compiledFilename)) {
-                    // Обновляем дату редактирования файла, чтобы он не инвалидировался
+                    // Оновлюємо дату редагування файлу, щоб він не інвалідувався
                     touch($compiledFilename);
                 } else {
                     $result_file = file_get_contents($fullFilePath) . PHP_EOL . PHP_EOL;
@@ -141,7 +141,7 @@ class JsConfig
 
                     $this->saveCompileFile($result_file, $compiledFilename);
                 }
-                // Удаляем скомпилированный файл из зарегистрированных, чтобы он повторно не компилировался
+                // Видаляємо скомпільований файл із зареєстрованих, щоб він повторно не компілювався
                 unset($this->individualJs[$position][$k]);
             }
         }
@@ -153,7 +153,7 @@ class JsConfig
         $compiledFilename = $compileCssDir . (!empty($compiledFilenamePrefix) ? $compiledFilenamePrefix . '.' : '') . pathinfo($fullFilePath, PATHINFO_BASENAME) . '.' . md5_file($fullFilePath) . '.js';
 
         if (file_exists($compiledFilename)) {
-            // Обновляем дату редактирования файла, чтобы он не инвалидировался
+            // Оновлюємо дату редагування файлу, щоб він не інвалідувався
             touch($compiledFilename);
         } else {
             $result_file = file_get_contents($fullFilePath) . PHP_EOL . PHP_EOL;
@@ -179,12 +179,12 @@ class JsConfig
     /**
      * @param $content
      * @param $file
-     * Метод сохраняет скомпилированный js в кеш
+     * Метод зберігає скомпільований js у кеш
      */
     private function saveCompileFile($content, $file)
     {
         if (!empty($content)) {
-            // Сохраняем скомпилированный CSS
+            // Зберігаємо скомпільований CSS
             file_put_contents($file, $content);
         }
     }

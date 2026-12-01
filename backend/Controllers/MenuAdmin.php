@@ -21,7 +21,7 @@ class MenuAdmin extends IndexAdmin
 
         $menuItems = [];
         
-        /*Принимаем данные о меню*/
+        /*Приймаємо дані про меню*/
         if ($this->request->method('POST')) {
             $menu = $backendMenuRequest->postMenu();
             $menuItems = $backendMenuRequest->postMenuItems();
@@ -33,7 +33,7 @@ class MenuAdmin extends IndexAdmin
                 $this->design->assign('message_error', 'empty_group_id');
                 $menuItems = $backendMenuHelper->buildTree($menuItems);
             } else {
-                /*Добавляем/обновляем меню*/
+                /*Додаємо/оновлюємо меню*/
                 if (empty($menu->id)) {
                     $preparedMenu = $backendMenuHelper->prepareAdd($menu);
                     $menu->id  = $backendMenuHelper->add($preparedMenu);
@@ -79,7 +79,7 @@ class MenuAdmin extends IndexAdmin
                         }
                     }
 
-                    // удаляем не переданные элементы меню
+                    // видаляємо не передані елементи меню
                     $currentMenuItemsIds = $menuItemsEntity->cols(['id'])->find(['menu_id' => $menu->id]);
                     foreach ($currentMenuItemsIds as $menuItemId) {
                         if (!in_array($menuItemId, $menuItemsIds)) {
@@ -87,7 +87,7 @@ class MenuAdmin extends IndexAdmin
                         }
                     }
 
-                    // Отсортировать  элементы меню
+                    // Відсортувати  елементи меню
                     asort($menuItemsIds);
                     $i = 0;
                     foreach($menuItemsIds as $menu_item_id) {
@@ -100,7 +100,7 @@ class MenuAdmin extends IndexAdmin
                 $this->postRedirectGet->redirect();
             }
         } else {
-            /*Отображение меню*/
+            /*Відображення меню*/
             $id = $this->request->get('id', 'integer');
             if (!empty($id)) {
                 $menu = $backendMenuHelper->getMenu($id);

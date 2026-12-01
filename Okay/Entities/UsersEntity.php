@@ -50,7 +50,7 @@ class UsersEntity extends Entity
     protected static $langTable;
     protected static $langObject;
 
-    // осторожно, при изменении соли испортятся текущие пароли пользователей
+    // обережно, при зміні солі зіпсуються поточні паролі користувачів
     private $salt = '8e86a279d6e182b3c811c559e6b15484';
     
     public function find(array $filter = [])

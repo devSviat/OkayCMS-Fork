@@ -52,7 +52,7 @@ class NovaposhtaCostSearchController
         }
     }
     
-    // Метод ищет города, куда может быть осущствлена доставка курьером
+    // Метод шукає міста, куди може бути здійснена доставка кур'єром
     public function findCityForDoor(
         Request $request,
         Response $response,

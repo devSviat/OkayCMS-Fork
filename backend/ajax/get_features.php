@@ -9,7 +9,7 @@ if (!$managers->access('products', $manager)) {
     exit();
 }
 
-/*Принимаем данные о товаре и категории*/
+/*Приймаємо дані про товар і категорію*/
 $categoryId = $request->get('category_id', 'integer');
 $productId = $request->get('product_id', 'integer');
 
@@ -25,7 +25,7 @@ if (!empty($categoryId)) {
     $features = $featuresEntity->find();
 }
 
-/*Выборка значений свойств*/
+/*Вибірка значень властивостей*/
 $featuresValues = [];
 if (!empty($productId)) {
     foreach ($featuresValuesEntity->find(['product_id'=>$productId]) as $fv) {

@@ -30,7 +30,7 @@ class SubscribeController
             /** @var SubscribesEntity $subscribesEntity */
             $subscribesEntity = $entityFactory->get(SubscribesEntity::class);
 
-            /*Валидация данных клиента*/
+            /*Валідація даних клієнта*/
             if ($error = $validateHelper->getSubscribeValidateError($subscribe)) {
                 $result = [
                     'error' => $error,

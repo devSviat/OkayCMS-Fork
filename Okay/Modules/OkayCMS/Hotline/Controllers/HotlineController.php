@@ -38,7 +38,7 @@ class HotlineController extends AbstractController
         if ($currencies = $currenciesEntity->find()) {
             $this->design->assign('main_currency', reset($currencies));
             
-            // Передаем валюты, чтобы класс потом не лез в базу за валютами, т.к. мы работаем с небуферизированными запросами
+            // Передаємо валюти, щоб клас потім не ліз у базу по валюти, бо ми працюємо з небуферизованими запитами
             foreach ($currencies as $c) {
                 $money->setCurrency($c);
             }
@@ -63,17 +63,17 @@ class HotlineController extends AbstractController
         $this->response->sendHeaders();
         $this->response->sendStream($this->design->fetch('feed_head.xml.tpl'));
         
-        // На всякий случай наполним кеш роутов
+        // На всяк випадок наповнимо кеш роутів
         Router::generateRouterCache();
 
-        // Запрещаем выполнять запросы в БД во время генерации урла т.к. мы работаем с небуферизированными запросами
+        // Забороняємо виконувати запити в БД під час генерації урла, бо ми працюємо з небуферизованими запитами
         ProductRoute::setNotUseSqlToGenerate();
 
-        // Увеличиваем лимит ф-ции GROUP_CONCAT()
+        // Збільшуємо ліміт ф-ції GROUP_CONCAT()
         $query = $queryFactory->newSqlQuery();
         $query->setStatement('SET SESSION group_concat_max_len = 1000000;')->execute();
         
-        // Для экономии памяти работаем с небуферизированными запросами
+        // Для економії пам'яті працюємо з небуферизованими запитами
         // PDO::MYSQL_ATTR_USE_BUFFERED_QUERY застарів у PHP 8.5.
         $pdo->setAttribute(\Pdo\Mysql::ATTR_USE_BUFFERED_QUERY, false);
         $query = $hotlineHelper->getQuery($feed->id, $uploadCategories);

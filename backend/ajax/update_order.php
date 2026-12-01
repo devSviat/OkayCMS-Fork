@@ -23,7 +23,7 @@ $design->setTemplatesDir('backend/design/html');
 $design->setCompiledDir('backend/design/compiled');
 
 $result = [];
-/*Принимаем метки, с которыми нужно сделать действие*/
+/*Приймаємо мітки, з якими потрібно виконати дію*/
 if ($request->method("post")) {
     $order_id = $request->post("order_id", "integer");
     $state = $request->post("state", "string");

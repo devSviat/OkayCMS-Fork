@@ -12,7 +12,7 @@ class DeliveriesAdmin extends IndexAdmin
     
     public function fetch(BackendDeliveriesHelper $backendDeliveriesHelper, BackendDeliveriesRequest $backendDeliveriesRequest)
     {
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             $ids = $backendDeliveriesRequest->postCheck();
 

@@ -64,7 +64,7 @@ class BackendUsersHelper
     public function getUsersSort()
     {
         $usersSort = null;
-        // Сортировка пользователей, сохраняем в сессии, чтобы текущая сортировка не сбрасывалась
+        // Сортування користувачів, зберігаємо в сесії, щоб поточне сортування не скидалося
         if ($sort = $this->request->get('sort', 'string')) {
             $_SESSION['users_admin_sort'] = $sort;
         }
@@ -143,7 +143,7 @@ class BackendUsersHelper
             $filter['keyword'] = $keyword;
         }
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if ($this->request->get('page') == 'all') {
             $filter['limit'] = $this->usersEntity->count($filter);
         }

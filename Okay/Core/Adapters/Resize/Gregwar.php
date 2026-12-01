@@ -24,7 +24,7 @@ class Gregwar extends AbstractResize
     {
         $image = $this->gregwar->open($srcFile);
 
-        // размеры исходного изображения
+        // розміри вихідного зображення
         $srcW = $image->width();
         $srcH = $image->height();
 
@@ -44,7 +44,7 @@ class Gregwar extends AbstractResize
         if ($setWatermark === true && $this->watermark && is_readable($this->watermark)) {
             $watermarkImage = $this->gregwar->open($this->watermark);
 
-            // размеры водяного знака
+            // розміри водяного знака
             $watermarkWidth  = $watermarkImage->width();
             $watermarkHeight = $watermarkImage->height();
 

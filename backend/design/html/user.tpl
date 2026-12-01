@@ -2,7 +2,7 @@
     {$meta_title = $user->name|escape scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -14,7 +14,7 @@
     <div class="col-md-12 col-lg-12 col-sm-12 float-xs-right"></div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -41,7 +41,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -64,7 +64,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="clearfix">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -78,7 +78,7 @@
                         <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                     </div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="toggle_body_wrap on fn_card">
                     <div class="row">
                         <div class="col-lg-6 col-md-6 col-sm-12">
@@ -151,7 +151,7 @@
         </div>
     {/if}
     
-{*История покупок*}
+{*Історія покупок*}
 {if $user->orders}
     <div class="row">
         <div class="col-md-12">

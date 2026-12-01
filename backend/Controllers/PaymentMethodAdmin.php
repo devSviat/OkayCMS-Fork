@@ -22,7 +22,7 @@ class PaymentMethodAdmin extends IndexAdmin
         DeliveriesEntity       $deliveriesEntity,
         Modules                $modules
     ) {
-        /*Принимаем данные о способе доставки*/
+        /*Приймаємо дані про спосіб доставки*/
         if ($this->request->method('post')) {
 
             $paymentMethod     = $backendPaymentsRequest->postPayment();
@@ -33,7 +33,7 @@ class PaymentMethodAdmin extends IndexAdmin
             if ($error = $backendValidateHelper->getPaymentValidateError($paymentMethod)) {
                 $this->design->assign('message_error', $error);
             } else {
-                /*Добавление/Обновление способа доставки*/
+                /*Додавання/Оновлення способу доставки*/
                 if (empty($paymentMethod->id)) {
                     $preparedPayment = $backendPaymentsHelper->prepareAdd($paymentMethod);
                     $paymentMethod->id     = $backendPaymentsHelper->add($preparedPayment);

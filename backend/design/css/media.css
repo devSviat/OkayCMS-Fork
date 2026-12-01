@@ -168,7 +168,7 @@
     .okay_list .okay_list_body .okay_list_menu_name .okay_list_menu_item{
         min-height: 40px;
      }
-    /* Скрытые блоки списков */
+    /* Приховані блоки списків */
     .variants_toggle,
     .okay_list_name_brand,
     .okay_list_price,
@@ -190,7 +190,7 @@
     .okay_list_modyle_type,
     .okay_list_products_setting{display: none;}
 
-    /* Переопределение размеров списков */
+    /* Перевизначення розмірів списків */
     .okay_list .okay_list_module_name {width: calc(100% - 320px);}
     .okay_list .okay_list_currency_exchange {width: calc(100% - 380px);}
     .okay_list .okay_list_brands_tag {width: 260px;}
@@ -459,7 +459,7 @@
     .view_info_visited__count {font-size: 30px;font-weight: 700;}
     .view_info_visited__status{font-size: 13px;}
 
-    /* Скрытые блоки списков */
+    /* Приховані блоки списків */
     .okay_list .okay_list_features_tag,
     .boxed_sorting,
     .okay_list_status,
@@ -516,7 +516,7 @@
         display: -ms-flexbox;
     }
 
-    /* Переопределение размеров списков */
+    /* Перевизначення розмірів списків */
     .okay_list .okay_list_module_name {
         width: calc(100% - 130px);
     }
@@ -733,7 +733,7 @@
         flex-direction: column !important;
     }
     
-    /* Дополнительное (с правой стороны) меню */
+    /* Додаткове (з правого боку) меню */
     #quickview {
         position: fixed;
         right: -285px;
@@ -992,7 +992,7 @@
     .delivery_type{display: block;margin-bottom: 10px;} 
     .delivery_inline_block {display: block;margin-right: 0px;}
 
-    /* Переопределение размеров списков */
+    /* Перевизначення розмірів списків */
     .okay_list .okay_list_currency_name {width: calc(100% - 0px);}
     .okay_list .okay_list_bransimages_name {width: calc(100% - 140px);}
     .okay_list .okay_list_log_status {width: 80px;}
@@ -1008,7 +1008,7 @@
         width: 100%;
         padding-left: 10px !important;
     }
-    /* Скрытые блоки списков */
+    /* Приховані блоки списків */
     .okay_list_users_group,
     .okay_list_brands_group,
     .cur_settings,

@@ -28,7 +28,7 @@ class UsersAdmin extends IndexAdmin
         }
         
         if ($this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $backendUsersRequest->postCheck();
             if (is_array($ids)) {
                 switch ($backendUsersRequest->postAction()) {
@@ -37,7 +37,7 @@ class UsersAdmin extends IndexAdmin
                         break;
                     }
                     case 'move_to': {
-                        /*Переместить пользователя в группу*/
+                        /*Перемістити користувача в групу*/
                         $backendUsersHelper->moveToGroup($ids, $this->request->post('move_group', 'integer'));
                         break;
                     }

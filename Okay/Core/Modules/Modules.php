@@ -21,7 +21,7 @@ use Okay\Core\EntityFactory;
 use Okay\Core\ServiceLocator;
 use Okay\Core\SmartyPlugins\Plugin;
 
-class Modules // TODO: подумать, мож сюда переедет CRUD Entity/Modules
+class Modules // TODO: подумати, може, сюди переїде CRUD Entity/Modules
 {
     /**
      * @var Module
@@ -54,17 +54,17 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     private $smarty;
 
     /**
-     * @var array список контроллеров бекенда
+     * @var array список контролерів бекенду
      */
     private $backendControllersList = [];
 
     /**
-     * @var array список запущенных модулей
+     * @var array список запущених модулів
      */
     private $runningModules = [];
 
     /**
-     * @var ModuleParamsDTO[] параметры модулей из файла module.json
+     * @var ModuleParamsDTO[] параметри модулів з файлу module.json
      */
     private $modulesParams = [];
     private array $modulesModifications = ['front' => [], 'backend' => []];
@@ -94,7 +94,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     }
 
     /**
-     * Метод возвращает список зарегистрированных контроллеров для бекенда
+     * Метод повертає список зареєстрованих контролерів для бекенду
      * @return array
      */
     public function getBackendControllers()
@@ -108,8 +108,8 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     }
 
     /**
-     * Процедура запуска включенных подулей. Включает в себя загрузку конфигураций,
-     * маршрутов и сервисов обявленных в рамках модулей
+     * Процедура запуску увімкнених модулів. Включає в себе завантаження конфігурацій,
+     * маршрутів і сервісів, оголошених у межах модулів
      *
      * @throws \Exception
      * @return void
@@ -133,7 +133,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
         ModuleCache::set($modules);
 
         foreach ($modules as $module) {
-            // Запоминаем какие модули мы запустили, они понадобятся, чтобы активировать их js и css
+            // Запам'ятовуємо, які модулі ми запустили, вони знадобляться, щоб активувати їхні js і css
             $this->runningModules[$module->vendor . '/' . $module->module_name] = [
                 'vendor' => $module->vendor,
                 'module_name' => $module->module_name,
@@ -151,7 +151,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
                 continue;
             }
 
-            // TODO: подумать над тем, чтобы перенести этот код отсюда
+            // TODO: подумати над тим, щоб перенести цей код звідси
             if ($activeOnly === true && (int)$module->enabled !== 1) {
                 $plugins = $this->module->getSmartyPlugins($module->vendor, $module->module_name);
                 foreach ($plugins as $plugin) {
@@ -225,7 +225,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
             $modulesParams = array_reverse($this->modulesParams);
             foreach ($modulesParams as $vendorModule => $modulesParamDTO) {
 
-                // Для выключенных модулей не нужно инициализировать модификаторы
+                // Для вимкнених модулів не потрібно ініціалізувати модифікатори
                 if (!isset($this->runningModules[$vendorModule]) || !$this->runningModules[$vendorModule]['is_active']) {
                     continue;
                 }
@@ -265,13 +265,13 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
 
                 foreach ($modulesParamDTO->getBackendModifications() as $modification) {
                     foreach ($modification->getChanges() as $changeDTO) {
-                        // Если не указали комментарий, добавим название модуля
+                        // Якщо не вказали коментар, додамо назву модуля
                         if (empty($changeDTO->getComment())) {
                             $changeDTO->setComment($vendorModule);
                         }
 
                         foreach ($allowedModifiers as $setMethod => $getMethod) {
-                            // Если в значении модификатора указано имя файла - значение считаем с самого файла
+                            // Якщо в значенні модифікатора вказано ім'я файлу - значення беремо з самого файлу
                             if (!empty($changeDTO->$getMethod())) {
                                 if (is_file($moduleDir . 'Backend/design/html/' . $changeDTO->$getMethod())) {
                                     $changeDTO->$setMethod(file_get_contents($moduleDir . 'Backend/design/html/' . $changeDTO->$getMethod()));
@@ -291,7 +291,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     }
 
     /**
-     * Возвращаем массив запущенных модулей в формате указанном ниже
+     * Повертаємо масив запущених модулів у форматі, указаному нижче
      *
      *  [
             'vendor' => $module->vendor,
@@ -304,7 +304,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     }
 
     /**
-     * Метод проверяет активен ли модуль
+     * Метод перевіряє, чи активний модуль
      * @param $vendor
      * @param $moduleName
      * @return bool
@@ -479,7 +479,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     }
 
     /**
-     * Метод возвращает массив переводов
+     * Метод повертає масив перекладів
      * @param string $vendor
      * @param string $moduleName
      * @param string $langLabel
@@ -537,7 +537,7 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
     {
         $moduleDir = $this->module->getModuleDirectory($vendor, $moduleName);
 
-        // TODO: подумать что делать с локатором и циклической зависимостью из-за которой нельзя заинжектить сервис
+        // TODO: подумати, що робити з локатором і циклічною залежністю, через яку не можна заінжектити сервіс
         $serviceLocator = ServiceLocator::getInstance();
 
         /** @var FrontTemplateConfig $frontTemplateConfig */
@@ -584,8 +584,8 @@ class Modules // TODO: подумать, мож сюда переедет CRUD E
      * @param $design
      * @return array
      * @throws \Exception
-     * Запуск определенного модуля, по большому счету сделано чтобы можно было контроллировать
-     * какие модули запускать (для лайта), та и чтобы нельзя было просто так удалить лицензию
+     * Запуск певного модуля, по більшому рахунку зроблено, щоб можна було контролювати,
+     * які модулі запускати (для лайта), та і щоб не можна було просто так видалити ліцензію
      */
     public function startModule($moduleId, $vendor, $moduleName)
     {

@@ -51,7 +51,7 @@ class Languages
         $this->mainLanguage = reset($this->languagesList);
     }
     
-    /*Выборка списка языков сайта*/
+    /*Вибірка списку мов сайту*/
     public function getLangList()
     {
         if (!isset($this->availableLanguages)) {
@@ -71,7 +71,7 @@ class Languages
         return $this->mainLanguage;
     }
     
-    /*Выборка ID текущего языка*/
+    /*Вибірка ID поточної мови*/
     public function getLangId()
     {
         if (empty($this->languagesList)) {
@@ -92,7 +92,7 @@ class Languages
         return $this->langId;
     }
 
-    /*Установка ID языка*/
+    /*Встановлення ID мови*/
     public function setLangId($id)
     {
         $id = (int)$id;
@@ -144,7 +144,7 @@ class Languages
         return $langLink;
     }
 
-    /*Выборка мультиязычных данных*/
+    /*Вибірка мультимовних даних*/
     public function getDescription($data, $fields, $clear = true)
     {
         if (empty($this->languagesList)) {
@@ -169,7 +169,7 @@ class Languages
         return false;
     }
 
-    /*Выборка мультиязычных данных и их дальнейшая обработка*/
+    /*Вибірка мультимовних даних та їх подальша обробка*/
     public function actionDescription($objectIds, $description, $fields, $langObject, $langTable, $updateLangId = null)
     {
         $objectIds = (array)$objectIds;
@@ -194,7 +194,7 @@ class Languages
 
     public function getQuery($tableAlias, $langTable, $langObject, $params = [])
     {
-        // Если не передали языковую таблицу, значит языков для данной сущности нет
+        // Якщо не передали мовну таблицю, значить мов для цієї сутності немає
         if (empty($langTable)) {
             return null;
         }
@@ -280,7 +280,7 @@ class Languages
         return $results;
     }
     
-    /*Действия над мультиязычным контентом*/
+    /*Дії над мультимовним контентом*/
     private function actionData($objectId, $data, $langObject, $langTable)
     {
         $select = $this->queryFactory->newSelect();

@@ -142,7 +142,7 @@
                 {literal}}{/literal},
 
             language : "{$manager->lang|escape}",
-            /* Замена тега P на BR при разбивке на абзацы
+            /* Заміна тега P на BR при розбитті на абзаци
              force_br_newlines : true,
              force_p_newlines : false,
              forced_root_block : '',

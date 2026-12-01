@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->payment_methods_methods scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -18,7 +18,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     {$block = {get_design_block block="payments_custom_block"}}
     {if $block}
@@ -30,7 +30,7 @@
         <form class="fn_form_list" method="post" enctype="multipart/form-data">
             <div class="okay_list products_list fn_sort_list">
                 <input type="hidden" name="session_id" value="{$smarty.session.id}">
-                {*Шапка таблицы*}
+                {*Шапка таблиці*}
                 <div class="okay_list_head">
                     <div class="okay_list_boding okay_list_drag"></div>
                     <div class="okay_list_heading okay_list_check">
@@ -44,7 +44,7 @@
                     <div class="okay_list_heading okay_list_close"></div>
                 </div>
 
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="deliveries_wrap okay_list_body sortable">
                     {foreach $payment_methods as $payment_method}
                         <div class="fn_step-1 fn_row okay_list_body_item fn_sort_item">
@@ -97,7 +97,7 @@
                     {/foreach}
                 </div>
 
-                {*Блок массовых действий*}
+                {*Блок масових дій*}
                 <div class="okay_list_footer fn_action_block">
                     <div class="okay_list_foot_left">
                         <div class="okay_list_boding okay_list_drag"></div>

@@ -66,7 +66,7 @@ class AuthorMetadataHelper extends CommonMetadataHelper
             $metaTitle = (string)$this->author->meta_title;
         }
 
-        // Добавим номер страницы к тайтлу
+        // Додамо номер сторінки до тайтлу
         if ((int)$this->currentPageNum > 1 && $this->isAllPages !== true) {
             /** @var FrontTranslations $translations */
             $translations = $this->SL->getService(FrontTranslations::class);

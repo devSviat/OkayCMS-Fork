@@ -10,24 +10,24 @@ class LanguagesAdmin extends IndexAdmin
 {
     
     public function fetch(LanguagesEntity $languagesEntity) {
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $this->request->post('check');
             if (is_array($ids)) {
                 switch ($this->request->post('action')) {
                     case 'delete': {
-                        /*Удаление языка*/
+                        /*Видалення мови*/
                         $languagesEntity->delete($ids);
                         break;
                     }
                     case 'disable': {
-                        /*Выключение языка*/
+                        /*Вимкнення мови*/
                         $languagesEntity->update($ids, ['enabled'=>0]);
                         break;
                     }
                     case 'enable': {
-                        /*Включение языка*/
+                        /*Увімкнення мови*/
                         $languagesEntity->update($ids, ['enabled'=>1]);
                         break;
                     }

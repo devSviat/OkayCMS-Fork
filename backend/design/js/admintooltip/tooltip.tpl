@@ -28,7 +28,7 @@ $(function() {
             }
         });
         
-        // Скрываем тултип при клике вне его
+        // Ховаємо тултіп при кліку поза ним
         $(document).on('click', function(e) {
             let tool = $(".admTools");
             if (!tool.is(e.target) && tool.has(e.target).length === 0) {

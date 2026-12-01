@@ -12,7 +12,7 @@ trait filter
 
     /**
      * @var int
-     * Количество сущностей в списке по умолчанию
+     * Кількість сутностей у списку за замовчуванням
      */
     private $entitiesLimit = 100;
 
@@ -20,22 +20,22 @@ trait filter
      * @param array $filter
      * @return void
      * @throws \ReflectionException
-     * Чтобы применить кастомный фильтр (напр. $filter['price']),
-     * нужно в классе сущности объявить метод filter__price($price) {...}
-     * Внутри метода фильтра работаем с экземпляром класса Aura\SqlQuery\Common\Select
+     * Щоб застосувати кастомний фільтр (напр. $filter['price']),
+     * потрібно в класі сутності оголосити метод filter__price($price) {...}
+     * Усередині методу фільтра працюємо з екземпляром класу Aura\SqlQuery\Common\Select
      * https://github.com/auraphp/Aura.SqlQuery/blob/3.x/docs/select.md
      * @example: https://github.com/OkayCMS/Okay3/tree/example_custom_entity_filter
      */
     final protected function buildFilter($filter)
     {
-        // Сортируем фильтр, в соответствии с приоритетом (какие индексы использовать в первую очередь)
+        // Сортуємо фільтр відповідно до пріоритету (які індекси використовувати в першу чергу)
         $filter = $this->orderFilterByPriority($filter);
         $entityClass = new ReflectionClass(static::class);
         foreach ($filter as $filterName => $value) {
             $filterMethod = 'filter__' . $filterName;
             if ($this->modulesFilters->hasFilter(static::class, $filterName)) {
                 
-                // Применяем фильтр из модуля
+                // Застосовуємо фільтр із модуля
                 $filterClass = $this->modulesFilters->getFilterClassName(static::class, $filterName);
                 $filterMethod = $this->modulesFilters->getFilterMethod(static::class, $filterName);
                 /** @var AbstractModuleEntityFilter $filterObject */
@@ -45,7 +45,7 @@ trait filter
                 unset($filterObject);
                 
             } elseif ($entityClass->hasMethod($filterMethod)) {
-                // Применяем фильтр
+                // Застосовуємо фільтр
                 $this->$filterMethod($value, $filter);
             } else {
                 $this->autoFilter($filterName, $value);
@@ -86,12 +86,12 @@ trait filter
         $fields = $this->getFields();
         $allFields = array_merge($langFields, $fields);
         
-        // Если есть фильтр по полю, добавим такой фильтр автоматически
+        // Якщо є фільтр за полем, додамо такий фільтр автоматично
         if (array_search($filterName, $allFields) !== false) {
 
             $tableAlias = $this->getTableAlias();
 
-            // Если применили фильтр по полю, которое объявлено как мультиленговое, установим соответствующий алиас
+            // Якщо застосували фільтр за полем, яке оголошене як мультимовне, встановимо відповідний аліас
             if (in_array($filterName, $langFields)) {
                 $tableAlias = $this->lang->getLangAlias(
                     $this->getTableAlias()

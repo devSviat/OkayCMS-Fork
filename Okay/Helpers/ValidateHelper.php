@@ -45,7 +45,7 @@ class ValidateHelper
         $usersEntity = $entityFactory->get(UsersEntity::class);
 
         $error = null;
-        /*Валидация данных клиента*/
+        /*Валідація даних клієнта*/
         if (($u = $usersEntity->get((string)$user->email)) && $u->id != $currentUserId) {
             $error = 'user_exists';
         } elseif (!$this->validator->isName($user->name, true) || !$this->validator->isName($user->last_name ?? '')) {
@@ -70,7 +70,7 @@ class ValidateHelper
         $error = null;
         $userExists = $usersEntity->count(['email'=>$user->email]);
 
-        /*Валидация данных клиента*/
+        /*Валідація даних клієнта*/
         if ($userExists) {
             $error = 'user_exists';
         } elseif (!$this->validator->isName($user->name, true) || !$this->validator->isName($user->last_name ?? '')) {
@@ -99,7 +99,7 @@ class ValidateHelper
         
         $userId = $usersEntity->checkPassword($email, $password);
 
-        /*Валидация данных клиента*//*todo мож разделить проверку*/
+        /*Валідація даних клієнта*//*todo може розділити перевірку*/
         if (!$this->validator->isEmail($email, true) || empty($password) || !$userId) {
             $error = 'login_incorrect';
         } 

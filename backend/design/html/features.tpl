@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->features_features scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -31,7 +31,7 @@
     </div>
 </div>
 
-{*Блок фильтров*}
+{*Блок фільтрів*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -87,13 +87,13 @@
         </div>
     {/if}
 
-    {*Главная форма страницы*}
+    {*Головна форма сторінки*}
     {if $features}
         <form method="post" class="fn_form_list fn_fast_button">
             <input type="hidden" name="session_id" value="{$smarty.session.id}"/>
 
             <div class="okay_list products_list fn_sort_list">
-                {*Шапка таблицы*}
+                {*Шапка таблиці*}
                 <div class="okay_list_head">
                     <div class="okay_list_heading okay_list_drag"></div>
                     <div class="okay_list_heading okay_list_check">
@@ -110,7 +110,7 @@
                     <div class="okay_list_heading okay_list_status">{$btr->feature_show_in_product|escape}</div>
                     <div class="okay_list_heading okay_list_close"></div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="okay_list_body features_wrap sort_extended">
                 {foreach $features as $feature}
                     <div class="fn_step-2 fn_row okay_list_body_item fn_sort_item">
@@ -198,7 +198,7 @@
                 {/foreach}
                 </div>
 
-                {*Блок массовых действий*}
+                {*Блок масових дій*}
                 <div class="okay_list_footer fn_action_block">
                     <div class="okay_list_foot_left">
                         <div class="okay_list_heading okay_list_drag"></div>

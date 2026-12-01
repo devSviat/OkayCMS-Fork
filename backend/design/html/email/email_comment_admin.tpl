@@ -1,6 +1,6 @@
 {*
-Для отладки данного сообщение пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCommentAdmin&comment_id=1
-если потребуется, измените параметр comment_id
+Для налагодження цього повідомлення перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailCommentAdmin&comment_id=1
+якщо буде потрібно, змініть параметр comment_id
 *}
 
 {if $comment->approved}

@@ -1,13 +1,13 @@
 {$meta_title = $btr->seo_patterns_auto scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->seo_patterns_auto|escape}</div>
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -30,7 +30,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -39,7 +39,7 @@
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap ">
                 <div class="row">
-                    {*Параметры элемента*}
+                    {*Параметри елемента*}
                     <div class="col-lg-5 col-md-12">
                         <div class="heading_box">{$btr->seo_patterns_cat_name|escape}</div>
                         <div class="">

@@ -187,7 +187,7 @@ class AbstractExtenderTest extends TestCase
                         false
                     ]
                 ],
-                [ // Ожидаемый результат
+                [ // Очікуваний результат
                     'Okay\TestClass1::testMethod1' => [
                         ['Okay\TestClass1', 'testMethod1'],
                         ['Okay\TestClass2', 'testMethod2']
@@ -309,7 +309,7 @@ class AbstractExtenderTest extends TestCase
                    'Okay\TestClass',
                     'testMethod'
                 ],
-                ['test'] // Ожидаемый результат
+                ['test'] // Очікуваний результат
             ],
             'Correct array trigger' => [
                 'Okay\TestClass::testMethod',

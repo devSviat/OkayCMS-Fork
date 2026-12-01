@@ -48,7 +48,7 @@ class CheckoutPaymentForm extends Func
             return '';
         }
         
-        // Устанавливаем директорию HTML из модуля
+        // Встановлюємо директорію HTML з модуля
         $moduleTemplateDir = $this->module->generateModuleTemplateDir(
             $vendor,
             $name
@@ -62,7 +62,7 @@ class CheckoutPaymentForm extends Func
         
         $paymentForm = $paymentFormService->checkoutForm($params['order_id']);
         
-        // Возвращаем для смарти директорию как была.
+        // Повертаємо для смарті директорію як була.
         $this->design->useDefaultDir();
         return $paymentForm;
     }

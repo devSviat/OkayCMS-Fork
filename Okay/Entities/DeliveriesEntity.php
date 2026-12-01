@@ -59,7 +59,7 @@ class DeliveriesEntity extends Entity
         
         $ids = (array)$ids;
         
-        // Удаляем связь доставки с методоми оплаты
+        // Видаляємо зв'язок доставки з методами оплати
         $delete = $this->queryFactory->newDelete();
         $delete->from('__delivery_payment')
             ->where('delivery_id IN (:delivery_id)')
@@ -80,7 +80,7 @@ class DeliveriesEntity extends Entity
         return parent::delete($ids);
     }
 
-    /*Выборка доступных способов оплаты для данного способа доставки*/
+    /*Вибірка доступних способів оплати для цього способу доставки*/
     public function getDeliveryPayments($deliveryId)
     {
         $select = $this->queryFactory->newSelect();
@@ -95,7 +95,7 @@ class DeliveriesEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $results, func_get_args());
     }
 
-    /*Обновление способов оплаты у данного способа доставки*/
+    /*Оновлення способів оплати в цього способу доставки*/
     public function updateDeliveryPayments($deliveryId, array $paymentMethodsIds)
     {
         $delete = $this->queryFactory->newDelete();

@@ -254,8 +254,8 @@ class EntityField
 
     /**
      * @param null $length
-     * @param EntityField ...$fields Экземпляры класса EntityField в сочетании с которыми нужно сделать
-     * составной индекс
+     * @param EntityField ...$fields Екземпляри класу EntityField, у поєднанні з якими потрібно зробити
+     * складений індекс
      * @return $this
      */
     public function setIndex($length = null, EntityField ...$fields)
@@ -277,8 +277,8 @@ class EntityField
 
     /**
      * @param null $length
-     * @param EntityField ...$fields Экземпляры класса EntityField в сочетании с которыми нужно сделать 
-     * составной индекс
+     * @param EntityField ...$fields Екземпляри класу EntityField, у поєднанні з якими потрібно зробити 
+     * складений індекс
      * @return $this
      */
     public function setIndexUnique($length = null, EntityField ...$fields)

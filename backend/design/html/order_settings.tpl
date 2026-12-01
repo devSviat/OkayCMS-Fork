@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->order_settings_labels scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->order_settings_orders|escape}</div>
@@ -22,7 +22,7 @@
 {/if}
 
 <div class="row">
-    {*Блок статусов заказов*}
+    {*Блок статусів замовлень*}
     <div class="col-lg-7 col-md-12 pr-0">
         <div class="boxed fn_toggle_wrap">
             <div class="heading_box">
@@ -48,7 +48,7 @@
                     <input type="hidden" value="status" name="status">
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
                     <div class="okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_order_stg_sts_name">{$btr->general_name|escape}</div>
@@ -157,7 +157,7 @@
                             </div>
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer">
                             <div class="okay_list_foot_left"></div>
                             <button type="submit" value="labels" class="btn btn_small btn_blue">
@@ -171,7 +171,7 @@
         </div>
     </div>
 
-    {*Блок меток заказов*}
+    {*Блок міток замовлень*}
     <div class="col-lg-5 col-md-12 hidden-md-down">
         <div class="boxed fn_toggle_wrap">
             <div class="heading_box">
@@ -195,7 +195,7 @@
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
                     <div class="okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_order_stg_lbl_name">{$btr->general_name|escape}</div>
                             <div class="okay_list_heading okay_list_order_stg_sts_label">{$btr->order_settings_colour|escape}</div>
@@ -256,7 +256,7 @@
                             </div>
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer ">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check hidden">

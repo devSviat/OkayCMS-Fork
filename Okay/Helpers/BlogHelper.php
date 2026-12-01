@@ -32,7 +32,7 @@ class BlogHelper implements GetListInterface
     }
 
     /**
-     * Метод генерирует оглавление
+     * Метод генерує зміст
      * 
      * @param $text
      * @param null $postUrl
@@ -57,13 +57,13 @@ class BlogHelper implements GetListInterface
                 $id = preg_replace('~^[^a-zA-Z]*(.+?)[^a-zA-Z0-9]*$~', '$1', $id);
                 $anchorUrl = $postUrl . '#' . $id;
                 
-                // формируем массив где ключ оригинальный заголовок (H) значение заголовок со вставленным в него якорем
+                // формуємо масив, де ключ - оригінальний заголовок (H), значення - заголовок із вставленим у нього якорем
                 $parts[$sourceHeader] = str_replace($string, '<a id="'.$id.'" href="'.$anchorUrl.'" class="fn_auto_navigation_anchor"></a>'.$string, $sourceHeader);
 
                 // Если у заголовка есть свой клас, добавим наш клас к существующим
                 if (preg_match("~.*?class=['\"](.*?)?['\"].*~", $items[3][$key], $headerAttr)) {
                     $parts[$sourceHeader] = str_replace($headerAttr[1], "{$headerAttr[1]} fn_auto_navigation_header", $parts[$sourceHeader]);
-                // Иначе добавляем только наш клас
+                // Інакше додаємо лише наш клас
                 } else {
                     $parts[$sourceHeader] = str_replace("<{$items[1][$key]}", "<{$items[1][$key]} class=\"fn_auto_navigation_header\"", $parts[$sourceHeader]);
                 }
@@ -71,7 +71,7 @@ class BlogHelper implements GetListInterface
                 $tableOfContentItem['anchor_text']  = strip_tags($string);
                 $tableOfContentItem['anchor_id']    = $id;
                 $tableOfContentItem['url']          = $anchorUrl;
-                $tableOfContentItem['header_level'] = $items[2][$key]; // Уровень заголовка, который поймали
+                $tableOfContentItem['header_level'] = $items[2][$key]; // Рівень заголовка, який спіймали
 
                 $tableOfContent[] = $tableOfContentItem;
             }
@@ -92,7 +92,7 @@ class BlogHelper implements GetListInterface
         /** @var BlogEntity $blogEntity */
         $blogEntity = $this->entityFactory->get(BlogEntity::class);
 
-        // Исключаем колонки, которые нам не нужны
+        // Виключаємо колонки, які нам не потрібні
         if (is_array($excludedFields) && !empty($excludedFields)) {
             $blogEntity->cols(BlogEntity::getDifferentFields($excludedFields));
         }
@@ -183,7 +183,7 @@ class BlogHelper implements GetListInterface
             return ExtenderFacade::execute(__METHOD__, $posts, func_get_args());
         }
         
-        // Получаем часть запроса с примененными фильтрами и немного его модифицируем
+        // Отримуємо частину запиту із застосованими фільтрами та трохи його модифікуємо
         $query = $commentsEntity->getSelect(['type' => 'post', 'object_id' => $postsIds]);
         $query->groupBy(['object_id'])->resetCols()->cols(["COUNT( DISTINCT id) as count", "object_id"]);
 
@@ -207,7 +207,7 @@ class BlogHelper implements GetListInterface
         return ExtenderFacade::execute(__METHOD__, $excludedFields, func_get_args());
     }
     
-    // Данный метод остаётся для обратной совместимости, но объявлен как deprecated, и будет удалён в будущих версиях
+    // Цей метод залишається для зворотної сумісності, але оголошений як deprecated і буде видалений у майбутніх версіях
     public function getPostsList($filter = [], $sort = null)
     {
         trigger_error('Method ' . __METHOD__ . ' is deprecated. Please use getList', E_USER_DEPRECATED);
@@ -218,7 +218,7 @@ class BlogHelper implements GetListInterface
     public function getPostsFilter()
     {
 
-        // Выбираем только видимые посты
+        // Вибираємо лише видимі пости
         $filter['visible'] = 1;
         
         return ExtenderFacade::execute(__METHOD__, $filter, func_get_args());
@@ -230,17 +230,17 @@ class BlogHelper implements GetListInterface
         /** @var BlogEntity $blogEntity */
         $blogEntity = $this->entityFactory->get(BlogEntity::class);
 
-        // Вычисляем количество страниц
+        // Обчислюємо кількість сторінок
         $productsCount = $blogEntity->count($filter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         $allPages = false;
         if ($currentPage == 'all') {
             $allPages = true;
             $itemsPerPage = min($productsCount, PAGE_ALL_MAX_ITEMS);
         }
 
-        // Если не задана, то равна 1
+        // Якщо не задана, то дорівнює 1
         $currentPage = max(1, (int)$currentPage);
         $design->assign('current_page_num', $currentPage);
         $design->assign('is_all_pages', $allPages);
@@ -274,9 +274,9 @@ class BlogHelper implements GetListInterface
     }
 
     /**
-     * Метод проверяет доступность поста для показа в контроллере
-     * можно переопределить логику работы контроллера и отменить дальнейшие действия
-     * для этого после реализации другой логики необходимо вернуть true из экстендера
+     * Метод перевіряє доступність посту для показу в контролері
+     * можна перевизначити логіку роботи контролера та скасувати подальші дії
+     * для цього після реалізації іншої логіки необхідно повернути true з екстендера
      *
      * @param object $post
      * @return object
@@ -291,9 +291,9 @@ class BlogHelper implements GetListInterface
     }
 
     /**
-     * Метод проверяет доступность категории блога для показа в контроллере
-     * можно переопределить логику работы контроллера и отменить дальнейшие действия
-     * для этого после реализации другой логики необходимо вернуть true из экстендера
+     * Метод перевіряє доступність категорії блогу для показу в контролері
+     * можна перевизначити логіку роботи контролера та скасувати подальші дії
+     * для цього після реалізації іншої логіки необхідно повернути true з екстендера
      *
      * @param object $category
      * @return object

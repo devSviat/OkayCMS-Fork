@@ -48,7 +48,7 @@ class BackendImportHelper
         $this->featuresEntity = $entityFactory->get(FeaturesEntity::class);
     }
     
-    // Импорт одного товара $item[column_name] = value;
+    // Імпорт одного товару $item[column_name] = value;
     public function importItem($item)
     {
         /** @var ProductsEntity $productsEntity */
@@ -62,18 +62,18 @@ class BackendImportHelper
         
         $importedItem = new \stdClass();
 
-        // Проверим не пустое ли название и артинкул (должно быть хоть что-то из них)
+        // Перевіримо чи не порожні назва і артикул (має бути хоч щось із них)
         if (empty($item['sku']) && empty($item['name'])) {
             return ExtenderFacade::execute(__METHOD__, false, func_get_args());
         }
 
-        // Подготовим товар для добавления в базу
+        // Підготуємо товар для додавання в базу
         $product = $this->parseProductData($item);
         
-        // Если задан бренд
+        // Якщо заданий бренд
         if (!empty($item['brand'])) {
             $item['brand'] = trim($item['brand']);
-            // Найдем его по имени
+            // Знайдемо його за іменем
             $brandId = $this->searchBrand($item['brand']);
 
             if (!$product['brand_id'] = $brandId) {
@@ -81,7 +81,7 @@ class BackendImportHelper
                 /** @var BrandsEntity $brandsEntity */
                 $brandsEntity = $this->entityFactory->get(BrandsEntity::class);
                 
-                // Создадим, если не найден
+                // Створимо, якщо не знайдено
                 $brand = $this->prepareAddBrand([
                     'name'             => $item['brand'],
                     'meta_title'       => $item['brand'],
@@ -92,7 +92,7 @@ class BackendImportHelper
             }
         }
 
-        // Если задана категория
+        // Якщо задана категорія
         $categoryId = null;
         $categoriesIds = [];
         if (!empty($item['category'])) {
@@ -102,13 +102,13 @@ class BackendImportHelper
             $categoryId = reset($categoriesIds);
         }
 
-        // Подготовим вариант товара
+        // Підготуємо варіант товару
         $variant = $this->parseVariantData($item);
         
-        // Сразу позволим модулям определить товар по своей логике
+        // Одразу дозволимо модулям визначити товар за своєю логікою
         $importItemData = $this->preSearchImportProductData($product, $variant);
         
-        // Если же товар не был найден модулями, ищем по стандартной логике. Так же этот метод можно расширить экстендером
+        // Якщо ж товар не було знайдено модулями, шукаємо за стандартною логікою. Також цей метод можна розширити екстендером
         $importItemData = $this->searchImportProductData($product, $variant, $importItemData);
 
         if (!empty($importItemData['productId'])) {
@@ -131,7 +131,7 @@ class BackendImportHelper
                             ->limit(1)
                             ->bindValue('id', $productId)
                             ->result('url');
-                    } else {    //  если в БД есть url и пользователю хочет поменять его через csv
+                    } else {    //  якщо в БД є url і користувач хоче змінити його через csv
                         $current_url = isset($product['url']) ? Translit::translit($product['url']) : '';
                         $current_url = str_replace('.', '', $current_url);
                     }
@@ -186,11 +186,11 @@ class BackendImportHelper
         }
 
         if(!empty($variantId) && !empty($productId)) {
-            // Нужно вернуть обновленный товар
+            // Потрібно повернути оновлений товар
             $importedItem->variant = $variantsEntity->findOne(['id' => $variantId]);
             $importedItem->product = $productsEntity->findOne(['id' => $productId]);
 
-            // Добавляем категории к товару
+            // Додаємо категорії до товару
             $select = $this->queryFactory->newSelect();
             $pos = $select->cols(['MAX(position) as pos'])
                 ->from('__products_categories')
@@ -205,7 +205,7 @@ class BackendImportHelper
                 }
             }
 
-            // Изображения товаров
+            // Зображення товарів
             $imagesIds = [];
             if (isset($item['images'])) {
                 $imagesIds = $this->importImages($productId, $item['images']);
@@ -225,7 +225,7 @@ class BackendImportHelper
                 $productsEntity->update($productId, $mainInfo);
             }
 
-            // Характеристики товара
+            // Характеристики товару
             $features = [];
             foreach ($item as $featureName => $featureValue) {
                 if ($this->isFeature($featureName)) {
@@ -246,7 +246,7 @@ class BackendImportHelper
     }
 
     /**
-     * Метод нужен чтобы модули могли вносить свои изменения после импорта
+     * Метод потрібен, щоб модулі могли вносити свої зміни після імпорту
      * 
      * @param $product
      * @param $variant
@@ -429,12 +429,12 @@ class BackendImportHelper
                 $valueId = null;
                 $translit = Translit::translitAlpha($value);
 
-                // Ищем значение с таким транслитом
+                // Шукаємо значення з таким транслітом
                 if (isset($valuesIds[$featureId][$translit])) {
                     $valueId = $valuesIds[$featureId][$translit];
                 }
 
-                // Если нет, тогда добавим значение
+                // Якщо ні, тоді додамо значення
                 if (empty($valueId)) {
                     $featureValue = new \stdClass();
                     $featureValue->value = trim($value);
@@ -466,12 +466,12 @@ class BackendImportHelper
         $imagesEntity = $this->entityFactory->get(ImagesEntity::class);
         $imagesIds = [];
         if (!empty($itemImages)) {
-            // Изображений может быть несколько, через запятую
+            // Зображень може бути кілька, через кому
             $images = explode(',', $itemImages);
             foreach ($images as $image) {
                 $image = trim($image);
                 if (!empty($image)) {
-                    // Имя файла
+                    // Ім'я файлу
                     $imageFilename = pathinfo($image, PATHINFO_BASENAME);
 
                     if (preg_match("~^https?://~", $image)) {
@@ -479,7 +479,7 @@ class BackendImportHelper
                         $image = rawurlencode($image);
                     }
 
-                    // Добавляем изображение только если такого еще нет в этом товаре
+                    // Додаємо зображення лише якщо такого ще немає в цьому товарі
                     $select = $this->queryFactory->newSelect();
                     $result = $select->cols(['id', 'filename'])
                         ->from('__images')
@@ -514,14 +514,14 @@ class BackendImportHelper
         return false;
     }
 
-    // Отдельная функция для импорта категории
+    // Окрема функція для імпорту категорії
     private function importCategory($category)
     {
         /** @var CategoriesEntity $categoriesEntity */
         $categoriesEntity = $this->entityFactory->get(CategoriesEntity::class);
         
-        // Поле "категория" может состоять из нескольких имен, разделенных subcategory_delimiter-ом
-        // Только неэкранированный subcategory_delimiter может разделять категории
+        // Поле "категорія" може складатися з кількох імен, розділених subcategory_delimiter-ом
+        // Лише неекранований subcategory_delimiter може розділяти категорії
         $delimiter = $this->import->getSubcategoryDelimiter();
         $regex = "/\\DELIMITER((?:[^\\\\\DELIMITER]|\\\\.)*)/";
         $regex = str_replace('DELIMITER', $delimiter, $regex);
@@ -529,12 +529,12 @@ class BackendImportHelper
         $id = null;
         $parent = 0;
 
-        // Для каждой категории
+        // Для кожної категорії
         foreach ($names as $name) {
-            // Заменяем \/ на /
+            // Замінюємо \/ на /
             $name = trim(str_replace("\\$delimiter", $delimiter, $name));
             if(!empty($name)) {
-                // Найдем категорию по имени
+                // Знайдемо категорію за іменем
                 $select = $this->queryFactory->newSelect();
                 $id = $select->cols(['id'])
                     ->from(CategoriesEntity::getTable())
@@ -543,7 +543,7 @@ class BackendImportHelper
                     ->bindValue('name', $name)
                     ->bindValue('parent', $parent)->result('id');
 
-                // Если не найдена - добавим ее
+                // Якщо не знайдено - додамо її
                 if (empty($id)) {
                     $preparedCategory = $this->prepareAddCategory([
                         'name'             => $name,
@@ -566,14 +566,14 @@ class BackendImportHelper
     private function prepareAddVariant($variant)
     {
         $variant = (array)$variant;
-        // нужно хотяб одно поле из переводов
+        // потрібно хоча б одне поле з перекладів
         $fields = VariantsEntity::getFields();
         $tm = array_intersect(array_keys($variant), $fields);
         if (empty($tm) && !empty($fields)) {
             $variant[$fields[0]] = "";
         }
 
-        // Чтобы не ругалось что поле не может быть NULL
+        // Щоб не лаялось, що поле не може бути NULL
         $variant['price'] ??= 0;
         $variant['compare_price'] ??= 0;
         
@@ -592,7 +592,7 @@ class BackendImportHelper
     
     private function prepareAddProduct($product)
     {
-        // Если для нового товара не заданы метаданные, запишем туда название товара
+        // Якщо для нового товару не задано метадані, запишемо туди назву товару
         if (!isset($product['meta_title']) || empty($product['meta_title'])) {
             $product['meta_title'] = $product['name'];
         }
@@ -636,10 +636,10 @@ class BackendImportHelper
     }
 
     /**
-     * Данный метод может использоваться для определения товара ПЕРЕД стандартной логикой определения товара.
-     * Может быть полезно, если нужно изменить принцип определения товара при импорте.
-     * Чтобы определить товар, нужно вернуть результат в виде массива $itemData. См. описание параметров массива
-     * в методе self::searchImportProductData().
+     * Цей метод може використовуватися для визначення товару ПЕРЕД стандартною логікою визначення товару.
+     * Може бути корисно, якщо потрібно змінити принцип визначення товару при імпорті.
+     * Щоб визначити товар, потрібно повернути результат у вигляді масиву $itemData. Див. опис параметрів масиву
+     * у методі self::searchImportProductData().
      * 
      * @param $product
      * @param $variant
@@ -658,16 +658,16 @@ class BackendImportHelper
     }
 
     /**
-     * Метод определяет ищет товар по входящим данным. По умолчанию это sku, productName или variantName 
-     * (могут быть в сочетаниях). Если метод определил товар, он возвращает массив результата.
+     * Метод визначає, шукає товар за вхідними даними. За замовчуванням це sku, productName або variantName 
+     * (можуть бути в поєднаннях). Якщо метод визначив товар, він повертає масив результату.
      * 
-     * Параметры результата:
-     * productId - id товара, который будем обновлять
-     * variantId - id варианта, который будем обновлять. Если не указан, а есть только productId, вариант добавится этому товару
-     * status - статус поиска (added|updated)
-     * determinedBy - описание, по каким критериям найден товар. Данный параметр может использоваться модулями,
-     * которые расширяют импорт, и им важно знать по каким критериям был найден товар/вариант.
-     * Возможные значения по умолчанию: skuAndVariantName, sku, productName, productNameAndVariantName
+     * Параметри результату:
+     * productId - id товару, який будемо оновлювати
+     * variantId - id варіанта, який будемо оновлювати. Якщо не вказано, а є лише productId, варіант буде додано до цього товару
+     * status - статус пошуку (added|updated)
+     * determinedBy - опис, за якими критеріями знайдено товар. Цей параметр може використовуватися модулями,
+     * які розширюють імпорт, і їм важливо знати за якими критеріями було знайдено товар/варіант.
+     * Можливі значення за замовчуванням: skuAndVariantName, sku, productName, productNameAndVariantName
      * 
      * @param $product
      * @param $variant
@@ -684,7 +684,7 @@ class BackendImportHelper
         $status = 'added';
         $determinedBy = null;
         
-        // Если задан артикул варианта, найдем этот вариант и соответствующий товар
+        // Якщо задано артикул варіанта, знайдемо цей варіант і відповідний товар
         if (!empty($variant['sku'])) {
             $select = $this->queryFactory->newSelect();
             $select->cols(['v.id as variant_id', 'v.product_id'])
@@ -725,7 +725,7 @@ class BackendImportHelper
                 }
             }
         } else {
-            // если нет артикула попробуем по названию
+            // якщо немає артикула, спробуємо за назвою
             $select = $this->queryFactory->newSelect();
             $select->cols(['v.id as variant_id', 'p.id as product_id'])
                 ->from('__products p')

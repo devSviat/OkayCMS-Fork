@@ -83,7 +83,7 @@ class BackendFeaturesHelper
 
     public function updateProductFeatures($product, $featuresValues, $featuresValuesText, $newFeaturesNames, $newFeaturesValues, $productsCategories)
     {
-        // Удалим все значения свойств товара
+        // Видалимо всі значення властивостей товару
         $this->featuresValuesEntity->deleteProductValue($product->id);
         if (!empty($featuresValues)) {
             foreach ($featuresValues as $featureId => $feature_values) {
@@ -95,12 +95,12 @@ class BackendFeaturesHelper
                             $this->featuresValuesEntity->update($valueId, ['value' => $value]);
                         } else {
                             /**
-                             * Проверим может есть занчение с таким транслитом,
-                             * дабы исключить дублирование значений "ТВ приставка" и "TV приставка" и подобных
+                             * Перевіримо, може є значення з таким транслітом,
+                             * щоб виключити дублювання значень "ТВ приставка" і "TV приставка" та подібних
                              */
                             $valueTranslit = $this->translit->translitAlpha($value);
 
-                            // Ищем значение по транслиту в основной таблице, если мы создаем значение не на основном языке
+                            // Шукаємо значення за транслітом в основній таблиці, якщо ми створюємо значення не основною мовою
                             $select = $this->queryFactory->newSelect();
                             $select->from('__features_values')
                                 ->cols(['id'])
@@ -119,7 +119,7 @@ class BackendFeaturesHelper
                                 $valueId = $fv->id;
                             }
 
-                            // Если такого значения еще нет, но его запостили тогда добавим
+                            // Якщо такого значення ще немає, але його запостили, тоді додамо
                             if (!$valueId) {
                                 $toIndex = $this->featuresEntity->cols(['to_index_new_value'])->get((int)$featureId)->to_index_new_value;
                                 $featureValue = new \stdClass();
@@ -138,7 +138,7 @@ class BackendFeaturesHelper
             }
         }
 
-        // Новые характеристики
+        // Нові характеристики
         if (is_array($newFeaturesNames) && is_array($newFeaturesValues)) {
             foreach ($newFeaturesNames as $i => $name) {
                 $value = trim($newFeaturesValues[$i]);
@@ -156,13 +156,13 @@ class BackendFeaturesHelper
 
                     $this->featuresEntity->addFeatureCategory($featureId, reset($productsCategories)->id);
 
-                    // Добавляем вариант значения свойства
+                    // Додаємо варіант значення властивості
                     $featureValue = new \stdClass();
                     $featureValue->feature_id = $featureId;
                     $featureValue->value = $value;
                     $valueId = $this->featuresValuesEntity->add($featureValue);
 
-                    // Добавляем значения к товару
+                    // Додаємо значення до товару
                     $this->featuresValuesEntity->addProductValue($product->id, $valueId);
                 }
             }
@@ -222,7 +222,7 @@ class BackendFeaturesHelper
         $feature = $this->featuresEntity->findOne(['id' => $id]);
 
         if (empty($feature->id)) {
-            // Сразу активен
+            // Одразу активний
             $feature = new \stdClass();
             $feature->visible = 1;
         }
@@ -289,10 +289,10 @@ class BackendFeaturesHelper
         
         $currentCategoryId = $this->request->get('category_id', 'integer');
         foreach ($ids as $id) {
-            // текущие категории
+            // поточні категорії
             $featureCategories = $this->featuresEntity->getFeatureCategories($id);
 
-            // В каких категориях оставлять
+            // У яких категоріях залишати
             $diffCategoriesIds = array_diff($featureCategories, (array)$currentCategoryId); // todo протестить
             if (!empty($currentCategoryId) && !empty($diffCategoriesIds)) {
                 $this->featuresEntity->updateFeatureCategories($id, $diffCategoriesIds);
@@ -328,10 +328,10 @@ class BackendFeaturesHelper
 
     public function moveToPage($ids, $targetPage, $filter)
     {
-        // Сразу потом откроем эту страницу
+        // Одразу потім відкриємо цю сторінку
         $filter['page'] = $targetPage;
 
-        // До какого свойства перемещать
+        // До якої властивості переміщувати
         $limit = $filter['limit']*($targetPage-1);
         if ($targetPage > $this->request->get('page', 'integer')) {
             $limit += count($ids)-1;
@@ -346,7 +346,7 @@ class BackendFeaturesHelper
         $targetFeature = array_pop($tmp);
         $targetPosition = $targetFeature->position;
 
-        // Если вылезли за последнее свойство - берем позицию последнего свойства в качестве цели перемещения
+        // Якщо вийшли за останню властивість - беремо позицію останньої властивості як ціль переміщення
         if ($targetPage > $this->request->get('page', 'integer') && !$targetPosition) {
             $select = $this->queryFactory->newSelect();
             $select->from('__features')
@@ -412,7 +412,7 @@ class BackendFeaturesHelper
     public function countPages($filter = [])
     {
         $featuresCount = $this->featuresEntity->count($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if ($this->request->get('page') == 'all') {
             $filter['limit'] = $featuresCount;
         }

@@ -93,7 +93,7 @@ class NovaposhtaCostController extends AbstractController
 
             if ($npCurrency = $currenciesEntity->findOne(['code' => 'UAH'])) {
                 $result['price_response']['success'] = true;
-                // Переводим цену в валюту по умолчанию для сайта
+                // Переводимо ціну у валюту за замовчуванням для сайту
                 $result['price_response']['price'] = (float)$money->convert($deliveryPrice, $npCurrency->id, false, true);
                 if (!$orderId) {
                     $deliveryQuoteHelper->remember(
@@ -104,7 +104,7 @@ class NovaposhtaCostController extends AbstractController
                     );
                 }
 
-                // Изменим стоимость доставки, на ту, что просчитала Новая почта
+                // Змінимо вартість доставки на ту, що прорахувала Нова пошта
                 $result['price_response']['cart_total_price'] = $cart->get()->total_price;
                 if (!$delivery->separate_payment && $cart->get()->total_price < $delivery->free_from) {
                     $result['price_response']['cart_total_price'] += $deliveryPrice;

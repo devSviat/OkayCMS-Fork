@@ -9,7 +9,7 @@ use Okay\Core\Router;
 class MainController extends AbstractController
 {
 
-    /*Отображение контента главной страницы*/
+    /*Відображення контенту головної сторінки*/
     public function render()
     {
         $this->design->assign('canonical', Router::generateUrl('main', [], true));

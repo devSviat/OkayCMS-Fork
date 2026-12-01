@@ -63,7 +63,7 @@ class OrdersEntity extends Entity
         $this->select->join('LEFT', '__orders_labels AS ol', 'o.id=ol.order_id');
         $this->select->join('LEFT', '__orders_status AS os', 'o.status_id=os.id');
         
-        // Устанавливаем группировку по id только если эта колонка есть в запросе
+        // Встановлюємо групування за id лише якщо ця колонка є в запиті
         $selectFields = $this->getAllFieldsKeyLabel();
         if (in_array('id', $selectFields)) {
             $this->select->groupBy(['id']);
@@ -112,9 +112,9 @@ class OrdersEntity extends Entity
     }
 
     /**
-     * Метод вызывается при отметке или снятии отметки заказов как оплаченных перед обновлением в БД
-     * @param array $ids массив айди заказов только при изменении статуса оплаты
-     * @param bool $state содержит true в случае смены заказов в "оплачен", false при снятии отметки "оплачен"
+     * Метод викликається під час позначення або зняття позначки замовлень як оплачених перед оновленням у БД
+     * @param array $ids масив айді замовлень лише при зміні статусу оплати
+     * @param bool $state містить true у разі зміни замовлень на "оплачено", false при знятті позначки "оплачено"
      */
     private function markedPaid(array $ids, $state)
     {
@@ -122,9 +122,9 @@ class OrdersEntity extends Entity
     }
 
     /**
-     * Метод вызывается при отметке или снятии отметки заказов как оплаченных после обновления всей информации в БД
-     * @param array $ids массив айди заказов только при изменении статуса оплаты
-     * @param bool $state содержит true в случае смены заказов в "оплачен", false при снятии отметки "оплачен"
+     * Метод викликається під час позначення або зняття позначки замовлень як оплачених після оновлення всієї інформації в БД
+     * @param array $ids масив айді замовлень лише при зміні статусу оплати
+     * @param bool $state містить true у разі зміни замовлень на "оплачено", false при знятті позначки "оплачено"
      */
     private function afterMarkedPaidUpdate(array $ids, $state)
     {
@@ -136,7 +136,7 @@ class OrdersEntity extends Entity
         $ids = (array)$ids;
         if (!empty($ids)) {
 
-            // Возвращаем товары на склад
+            // Повертаємо товари на склад
             foreach ($ids as $id) {
                 $this->open($id);
             }
@@ -203,7 +203,7 @@ class OrdersEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $id, func_get_args());
     }
 
-    /*Закрытие заказа(списание количества)*/
+    /*Закриття замовлення (списання кількості)*/
     public function close($orderId)
     {
         /** @var VariantsEntity $variantsEntity */
@@ -247,7 +247,7 @@ class OrdersEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], $order->id, func_get_args());
     }
 
-    /*Открытие заказа (возвращение количества)*/
+    /*Відкриття замовлення (повернення кількості)*/
     public function open($orderId)
     {
         /** @var VariantsEntity $variantsEntity */
@@ -393,7 +393,7 @@ class OrdersEntity extends Entity
     }
 
     /**
-     * Метод ищет другие заказы клиента сравнивая по почте или телефону
+     * Метод шукає інші замовлення клієнта, порівнюючи за поштою або телефоном
      * 
      * @param $order
      * @param int $page

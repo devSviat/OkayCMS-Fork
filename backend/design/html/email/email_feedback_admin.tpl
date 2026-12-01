@@ -1,6 +1,6 @@
 {*
-Для отладки данного сообщение пройдите по ссылке http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailFeedbackAdmin&feedback_id=1
-если потребуется, измените параметр feedback_id
+Для налагодження цього повідомлення перейдіть за посиланням http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=emailFeedbackAdmin&feedback_id=1
+якщо буде потрібно, змініть параметр feedback_id
 *}
 
 {$subject="`$btr->email_request_from` `$feedback->name|escape`" scope=global}

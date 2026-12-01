@@ -63,7 +63,7 @@ class ProductAdmin extends IndexAdmin
                 $productCategories = $backendProductsHelper->prepareUpdateProductsCategories($product, $productCategories);
                 $backendProductsHelper->updateProductsCategories($product, $productCategories);
 
-                // Варианты
+                // Варіанти
                 $productVariants = $backendVariantsHelper->prepareUpdateVariants($productVariants);
                 $backendVariantsHelper->updateVariants($product, $productVariants);
 
@@ -72,7 +72,7 @@ class ProductAdmin extends IndexAdmin
                 $droppedImages = $productRequest->fileDroppedImages();
                 $backendProductsHelper->updateImages($product, $images, $droppedImages);
                 
-                // Промо-изображения
+                // Промо-зображення
                 $specImages        = $productRequest->postSpecialImages();
                 $specDroppedImages = $productRequest->fileDroppedSpecialImages();
                 $backendProductsHelper->updateSpecialImages($product, $specImages, $specDroppedImages);
@@ -91,11 +91,11 @@ class ProductAdmin extends IndexAdmin
                     $productCategories
                 );
 
-                // Связанные товары
+                // Пов'язані товари
                 $relatedProducts = $backendProductsHelper->prepareUpdateRelatedProducts($product, $relatedProducts);
                 $backendProductsHelper->updateRelatedProducts($product, $relatedProducts);
 
-                //  сохранить и выход в список
+                //  зберегти і вихід у список
                 $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                 if ($buttonRedirectToList == 1) {
                     $urlRedirectToList = $this->postRedirectGet->getUrlRedirectToList('ProductsAdmin');

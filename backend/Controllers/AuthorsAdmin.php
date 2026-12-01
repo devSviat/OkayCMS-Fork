@@ -17,13 +17,13 @@ class AuthorsAdmin extends IndexAdmin
         $filter = $backendAuthorsHelper->buildFilter();
         $this->design->assign('current_limit', $filter['limit']);
 
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             // Сортировка
             $positions = $authorsRequest->postPositions();
             $backendAuthorsHelper->sortPositions($positions);
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $authorsRequest->postCheck();
             switch ($authorsRequest->postAction()) {
                 case 'enable': {

@@ -10,7 +10,7 @@ use Okay\Core\TemplateConfig\FrontTemplateConfig;
 class TemplatesAdmin extends IndexAdmin
 {
 
-    /*Чтение файлов шаблона*/
+    /*Читання файлів шаблону*/
     public function fetch(FrontTemplateConfig $frontTemplateConfig)
     {
         $currentTheme = $frontTemplateConfig->getTheme();
@@ -24,7 +24,7 @@ class TemplatesAdmin extends IndexAdmin
         }
 
         $templates = [];
-        // Читаем все tpl-файлы
+        // Читаємо всі tpl-файли
         if($handle = opendir($templatesDir)) {
             while(false !== ($file = readdir($handle))) {
                 if(is_file($templatesDir.$file) && $file[0] != '.'  && pathinfo($file, PATHINFO_EXTENSION) == 'tpl') {
@@ -35,7 +35,7 @@ class TemplatesAdmin extends IndexAdmin
             asort($templates);
         }
 
-        // Текущий шаблон
+        // Поточний шаблон
         // Перевірялось лише розширення, тому "../../../../other/theme.tpl"
         // читало .tpl з будь-якого місця на диску. Порожнє значення лишаємо
         // null, щоб нижче спрацював вибір першого шаблона зі списку.
@@ -50,22 +50,22 @@ class TemplatesAdmin extends IndexAdmin
 
         $templateFile ??= reset($templates);
 
-        // Передаем имя шаблона в дизайн
+        // Передаємо ім'я шаблону в дизайн
         $this->design->assign('template_file', $templateFile);
         
-        // Если можем прочитать файл - передаем содержимое в дизайн
+        // Якщо можемо прочитати файл - передаємо вміст у дизайн
         if (is_readable($templatesDir.$templateFile)) {
             $template_content = file_get_contents($templatesDir.$templateFile);
             $this->design->assign('template_content', $template_content);
         }
         
-        // Если нет прав на запись - передаем в дизайн предупреждение
+        // Якщо немає прав на запис - передаємо в дизайн попередження
         if (!empty($templateFile) && !is_writable($templatesDir.$templateFile) && !is_file($templatesDir.'../locked')) {
             $this->design->assign('message_error', 'permissions');
         } elseif (is_file($templatesDir.'../locked')) {
             $this->design->assign('message_error', 'theme_locked');
         } else {
-            // Запоминаем в сессии имя редактируемого шаблона
+            // Запам'ятовуємо в сесії ім'я шаблону, що редагується
             $_SESSION['last_edited_template'] = $templateFile;
         }
 

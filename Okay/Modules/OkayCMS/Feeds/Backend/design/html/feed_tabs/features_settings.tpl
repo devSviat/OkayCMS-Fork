@@ -13,13 +13,13 @@
             </i>
         </div>
         <div class="okay_list products_list fn_sort_list">
-            {*Шапка таблицы*}
+            {*Шапка таблиці*}
             <div class="okay_list_head">
                 <div class="okay_list_heading okay_list_feed_num">№</div>
                 <div class="okay_list_heading okay_list_feed_features_settings_name">{$btr->general_name|escape}</div>
                 <div class="okay_list_heading okay_list_feed_features_settings_settings">{$btr->okay_cms__feeds__feed__categories_settings__table_settings}</div>
             </div>
-            {*Параметры элемента*}
+            {*Параметри елемента*}
             <div class="okay_list_body">
                 {foreach $features as $feature}
                     <div class="okay_list_body_item fn_feature_settings">

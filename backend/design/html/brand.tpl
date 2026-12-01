@@ -4,7 +4,7 @@
     {$meta_title = $btr->brand_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -27,7 +27,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -54,7 +54,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -79,7 +79,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="fn_fast_button">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -87,7 +87,7 @@
     <div class="row">
         <div class="col-xs-12">
             <div class="boxed">
-                {*Название элемента сайта*}
+                {*Назва елемента сайту*}
                 <div class="row d_flex">
                     <div class="col-lg-10 col-md-9 col-sm-12">
                         <div class="fn_step-1">
@@ -146,7 +146,7 @@
         </div>
     </div>
 
-    {*Дополнительные настройки*}
+    {*Додаткові налаштування*}
     {$switch_checkboxes = {get_design_block block="brand_switch_checkboxes"}}
     {if !empty($switch_checkboxes)}
     <div class="row">
@@ -168,7 +168,7 @@
     </div>
     {/if}
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-4 col-md-12 pr-0">
             <div class="fn_step-4 boxed fn_toggle_wrap min_height_230px">
@@ -292,7 +292,7 @@
         </div>
     {/if}
 
-    {*Описание элемента*}
+    {*Опис елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-6 boxed match fn_toggle_wrap tabs">

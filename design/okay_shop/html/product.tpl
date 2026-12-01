@@ -374,7 +374,7 @@
                                     <div class="features__value">
                                         {foreach $f->values as $value}
                                         {if $category && $f->url_in_product && $f->in_filter && $value->to_index}
-                                        <a href="{url_generator route="category" url=$category->url}{if !$settings->category_routes_template_slash_end}/{/if}{$f->url}-{$value->translit}">{$value->value|escape}</a>{if !$value@last},{/if}{*todo генерация урла*}
+                                        <a href="{url_generator route="category" url=$category->url}{if !$settings->category_routes_template_slash_end}/{/if}{$f->url}-{$value->translit}">{$value->value|escape}</a>{if !$value@last},{/if}{*todo генерація урла*}
                                         {else}
                                         {$value->value|escape}{if !$value@last},{/if}
                                         {/if}
@@ -615,11 +615,11 @@
     </div>
 {/if}
 
-{*микроразметка по схеме JSON-LD*}
+{*мікророзмітка за схемою JSON-LD*}
 {*
-Микроразметка Json-LD отключена в связи с тем, что Яндекс не воспринимает Json-LD,
-а Google расценивает двойную разметку (Microdata и Json-LD) как спам.
-Если нужно разметить для Яндекс, то включаем Json-LD, а Microdata отключаем.
+Мікророзмітку Json-LD вимкнено у зв'язку з тим, що Яндекс не сприймає Json-LD,
+а Google розцінює подвійну розмітку (Microdata і Json-LD) як спам.
+Якщо потрібно розмітити для Яндекс, то вмикаємо Json-LD, а Microdata вимикаємо.
 *}
 {*
 {literal}

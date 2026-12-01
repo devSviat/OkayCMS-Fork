@@ -4,20 +4,20 @@ use Okay\Core\Design;
 
 require_once 'configure.php';
 
-// Проверка сессии для защиты от xss
+// Перевірка сесії для захисту від xss
 if (!$request->checkSession()) {
     trigger_error('Session expired', E_USER_WARNING);
     exit();
 }
 
 $result = '';
-/*Принимаем данные от объекта, который нужно обновить*/
+/*Приймаємо дані від об'єкта, який потрібно оновити*/
 $id = intval($request->post('id'));
 $object = $request->post('object');
 $values = $request->post('values');
 $entity = null;
 
-/*В зависимости от сущности, обновляем её*/
+/*Залежно від сутності, оновлюємо її*/
 switch ($object) {
     case 'product':
         if ($managers->access('products', $manager)) {

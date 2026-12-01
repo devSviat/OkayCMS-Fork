@@ -17,7 +17,7 @@ class FeedbacksAdmin extends IndexAdmin
         BackendNotifyHelper     $backendNotifyHelper,
         BackendFeedbacksHelper  $backendFeedbacksHelper
     ){
-        // Обработка действий
+        // Обробка дій
         $ids    = $feedbacksRequest->postCheck();
         $action = $feedbacksRequest->postAction();
         if (!empty($ids)) {
@@ -29,7 +29,7 @@ class FeedbacksAdmin extends IndexAdmin
             }
         }
 
-        /*Ответ админисратора на заявку с формы обратной связи*/
+        /*Відповідь адміністратора на заявку з форми зворотного зв'язку*/
         if ($feedbacksRequest->postFeedbackAnswer()) {
             $answerFeedback = $feedbacksRequest->postFeedback();
             $answerFeedback = $backendFeedbacksHelper->prepareAddAnswer($answerFeedback);

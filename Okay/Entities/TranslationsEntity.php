@@ -205,7 +205,7 @@ class TranslationsEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
     }
     
-    /*Дублирование переводов*/
+    /*Дублювання перекладів*/
     public function copyTranslations($labelSrc, $labelDest) 
     {
         if (empty($labelSrc) || empty($labelDest) || $labelSrc == $labelDest) {
@@ -224,7 +224,7 @@ class TranslationsEntity extends Entity
             }
         }
 
-        // Копируем общие переводы
+        // Копіюємо загальні переклади
         $generalDir = dirname(__DIR__) . '/lang_general/';
         if (file_exists($generalDir.$labelSrc.'.php')) {
             $src = $generalDir.$labelSrc.'.php';
@@ -240,7 +240,7 @@ class TranslationsEntity extends Entity
 
     /**
      * @param $label
-     * Метод удаляет все переводы фронта по лейблу языка
+     * Метод видаляє всі переклади фронту за лейблом мови
      * @return null
      */
     public function deleteLang($label)
@@ -256,7 +256,7 @@ class TranslationsEntity extends Entity
             }
         }
 
-        // Удаляем общие переводы
+        // Видаляємо загальні переклади
         $generalDir = dirname(__DIR__) . '/lang_general/';
         if (file_exists($generalDir.$label.'.php')) {
             @unlink($generalDir.$label.'.php');

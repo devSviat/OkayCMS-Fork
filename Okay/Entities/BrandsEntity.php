@@ -201,13 +201,13 @@ class BrandsEntity extends Entity
     {
         $this->joinProducts();
         $subQuery = $this->queryFactory->newSelect();
-        // Алиас для таблицы без языков
+        // Аліас для таблиці без мов
         $optionsPx = 'fv';
         
         if (!empty($this->lang->getLangId())) {
             $subQuery->where('lfv.lang_id=' . (int)$this->lang->getLangId())
                 ->join('LEFT', '__lang_features_values AS lfv', 'pf.value_id=lfv.feature_value_id');
-            // Алиас для таблицы с языками
+            // Аліас для таблиці з мовами
             $optionsPx = 'lfv';
         }
 
@@ -295,7 +295,7 @@ class BrandsEntity extends Entity
     {
         $brand = $this->findOne(['id' => $brandId]);
 
-        //Запоминаем текущую позицию, на нее станет новая запись
+        //Запам'ятовуємо поточну позицію, на неї стане новий запис
         $position = $brand->position;
 
         $newBrand = new \stdClass();
@@ -311,10 +311,10 @@ class BrandsEntity extends Entity
         $newBrand->id = null;
         $newBrand->url = '';
 
-        //Добавляем новую запись в бд
+        //Додаємо новий запис у бд
         $newBrandId = $this->add($newBrand);
 
-        // Сдвигаем страницы вперед и вставляем копию на соседнюю позицию
+        // Зсуваємо сторінки вперед і вставляємо копію на сусідню позицію
         $update = $this->queryFactory->newUpdate();
         $update->table('__brands')
             ->set('position', 'position+1')

@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title = $btr->coupons_coupons scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -20,7 +20,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -45,7 +45,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -94,13 +94,13 @@
 {/if}
 
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 {if $coupons}
     <div class="boxed fn_toggle_wrap">
         <form class="fn_form_list" method="post">
             <input type="hidden" name="session_id" value="{$smarty.session.id}">
             <div class="okay_list products_list fn_sort_list">
-                {*Шапка таблицы*}
+                {*Шапка таблиці*}
                 <div class="okay_list_head">
                     <div class="okay_list_heading okay_list_check">
                         <input class="hidden_check fn_check_all" type="checkbox" id="check_all_1" name="" value=""/>
@@ -114,7 +114,7 @@
                     <div class="okay_list_heading okay_list_coupon_count">{$btr->coupons_qty_uses|escape}</div>
                     <div class="okay_list_heading okay_list_close"></div>
                 </div>
-                {*Блок добавления нового элемента*}
+                {*Блок додавання нового елемента*}
                 <div class="okay_list_body fn_new_coupon">
                     <div class="okay_list_body_item">
                         <div class="okay_list_row ">
@@ -153,7 +153,7 @@
                         </div>
                     </div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="okay_list_body fn_coupon_wrap">
                     {foreach $coupons as $coupon}
                         <div class="fn_row okay_list_body_item">
@@ -252,7 +252,7 @@
                     {/foreach}
                 </div>
 
-                {*Блок массовых действий*}
+                {*Блок масових дій*}
                 <div class="okay_list_footer fn_action_block">
                     <div class="okay_list_foot_left">
                         <div class="okay_list_heading okay_list_check">
@@ -274,13 +274,13 @@
         </form>
     </div>
 {else}
-    {*Главная форма страницы*}
+    {*Головна форма сторінки*}
     <div class="boxed fn_toggle_wrap">
         <form method="post" class="clearfix">
             <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
             <div class="okay_list products_list fn_sort_list">
-                {*Шапка таблицы*}
+                {*Шапка таблиці*}
                 <div class="okay_list_head">
                     <div class="okay_list_heading okay_list_check"></div>
                     <div class="okay_list_heading okay_list_coupon_name">{$btr->coupons_name|escape}</div>
@@ -291,7 +291,7 @@
                     <div class="okay_list_heading okay_list_coupon_count">{$btr->coupons_qty_uses|escape}</div>
                     <div class="okay_list_heading okay_list_close"></div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="okay_list_body">
                     <div class="okay_list_body_item">
                         <div class="okay_list_row ">

@@ -33,7 +33,7 @@ class Html extends AbstractResponse
         $resultContent = '';
         if (is_array($contents)) {
             foreach ($contents as $content) {
-                // Проверяем нам передали итоговую HTML или имя файла шаблона
+                // Перевіряємо, чи нам передали підсумковий HTML, чи ім'я файлу шаблону
                 if ($this->design->templateExists($content)) {
                     $resultContent .= $this->design->fetch($content);
                 } else {
@@ -41,7 +41,7 @@ class Html extends AbstractResponse
                 }
             }
         } else {
-            // Проверяем нам передали итоговую HTML или имя файла шаблона
+            // Перевіряємо, чи нам передали підсумковий HTML, чи ім'я файлу шаблону
             if ($this->design->templateExists($contents)) {
                 $resultContent .= $this->design->fetch($contents);
             } else {
@@ -51,7 +51,7 @@ class Html extends AbstractResponse
 
         $this->design->assign('content', $resultContent);
         
-        // Создаем текущую обертку сайта (обычно index.tpl)
+        // Створюємо поточну обгортку сайту (зазвичай index.tpl)
         $wrapper = $this->design->getVar('wrapper');
         $wrapper ??= 'index.tpl';
 

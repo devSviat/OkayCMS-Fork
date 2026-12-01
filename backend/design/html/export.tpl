@@ -1,13 +1,13 @@
 {$meta_title=$btr->export_products scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->export_products|escape}</div>
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -46,7 +46,7 @@
         </div>
     </div>
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="boxed fn_toggle_wrap">
         <div class="row">
             <div class="col-lg-12 col-md-12 ">
@@ -127,7 +127,7 @@
             }
             Piecon.setOptions({fallback: 'force'});
             Piecon.setProgress(0);
-            var progress_item = $("#progressbar"); //указываем селектор элемента с анимацией
+            var progress_item = $("#progressbar"); //вказуємо селектор елемента з анімацією
             progress_item.show();
 
             do_export('',progress_item);

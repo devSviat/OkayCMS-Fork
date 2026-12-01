@@ -27,8 +27,8 @@ trait CRUD
     }
 
     /**
-     * Данный метод лучше не использовать, он в будущем будет определен как DEPRECATED
-     * Вместо него используйте метод findOne()
+     * Цей метод краще не використовувати, у майбутньому він буде визначений як DEPRECATED
+     * Замість нього використовуйте метод findOne()
      * 
      * @param $id
      * @return mixed|void|null
@@ -93,10 +93,10 @@ trait CRUD
         
         $this->db->query($this->customChangeSelect($this->select), $this->debug);
         
-        // Получаем результирующие поля сущности
+        // Отримуємо результуючі поля сутності
         $resultFields = $this->getAllFieldsWithoutAlias();
         $field = null;
-        // Если запрашивали одну колонку, отдадим массив строк, а не объектов
+        // Якщо запитували одну колонку, віддамо масив рядків, а не об'єктів
         if (count($resultFields) == 1) {
             $field = reset($resultFields);
         }
@@ -121,7 +121,7 @@ trait CRUD
         $this->select->distinct(true);
         $this->select->cols(["COUNT( DISTINCT " . $this->getTableAlias() . ".id) as count"]);
         
-        // Уберем группировку и сортировку при подсчете по умолчанию
+        // Приберемо групування і сортування під час підрахунку за замовчуванням
         $this->select->resetGroupBy();
         $this->select->resetOrderBy();
 
@@ -138,8 +138,8 @@ trait CRUD
         
         $object = (object)$object;
 
-        // Проверяем есть ли мультиязычность и забираем описания для перевода
-        // При добавлении записи мультиязычные поля должны добавиться и в основную таблицу
+        // Перевіряємо, чи є мультимовність, і забираємо описи для перекладу
+        // Під час додавання запису мультимовні поля мають додатися і в основну таблицю
         $result = $this->getDescription($object, false);
 
         $insert = $this->queryFactory->newInsert();
@@ -151,9 +151,9 @@ trait CRUD
             }
         }
 
-        // todo добавлять только колонки, которые есть у entity
+        // todo додавати лише колонки, які є в entity
         $insert->into($this->getTable())
-            ->cols((array)$object); // todo здесь нужно сделать через bindValues
+            ->cols((array)$object); // todo тут потрібно зробити через bindValues
 
         // insertId() після невдалої вставки віддає id попередньої вставки з'єднання.
         if (!$this->db->query($insert) || !$id = $this->db->insertId()) {
@@ -170,7 +170,7 @@ trait CRUD
         }
         
         // todo last modify
-        // Добавляем мультиязычные данные
+        // Додаємо мультимовні дані
         if (!empty($result->description)) {
             $this->actionDescription($id, $result->description);
         }
@@ -189,7 +189,7 @@ trait CRUD
         $object = (object)$object;
         $update = $this->queryFactory->newUpdate();
 
-        // Проверяем есть ли мультиязычность и забираем описания для перевода
+        // Перевіряємо, чи є мультимовність, і забираємо описи для перекладу
         $result = $this->getDescription($object);
 
         $funcAsData = false;
@@ -211,10 +211,10 @@ trait CRUD
             return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());
         }
 
-        // Вдруг обновляют только мультиязычные поля
+        // Раптом оновлюють лише мультимовні поля
         if ((!empty((array)$object) || $funcAsData === true) && !empty($ids)) {
             $update->table($this->getTable() . ' AS ' . $this->getTableAlias())
-                ->cols((array)$object)// todo здесь нужно сделать через bindValues
+                ->cols((array)$object)// todo тут потрібно зробити через bindValues
                 ->where($this->getTableAlias() . '.id IN (:update_entity_id)');
             $update->bindValue('update_entity_id', $ids);
 
@@ -223,7 +223,7 @@ trait CRUD
             }
         }
 
-        // Если есть описание для перевода. Указываем язык для обновления
+        // Якщо є опис для перекладу. Вказуємо мову для оновлення
         if (!empty($result->description)) {
             $this->actionDescription($ids, $result->description, $this->lang->getLangId());
         }
@@ -254,7 +254,7 @@ trait CRUD
     }
 
     /**
-     * Метод регистрирует список колонок, которые нужно достать
+     * Метод реєструє список колонок, які потрібно дістати
      * 
      * @param array $cols
      * @return $this
@@ -266,7 +266,7 @@ trait CRUD
     }
 
     /**
-     * Метод регистрирует одну колонку, которую нужно достать
+     * Метод реєструє одну колонку, яку потрібно дістати
      * 
      * @param $colName
      * @return $this
@@ -297,7 +297,7 @@ trait CRUD
 
     protected function setUp()
     {
-        // Подключаем языковую таблицу
+        // Підключаємо мовну таблицю
         $langQuery = $this->lang->getQuery(
             $this->getTableAlias(),
             $this->getLangTable(),

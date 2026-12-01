@@ -25,7 +25,7 @@ class SpecialImagesEntity extends Entity
     protected static $langTable;
     protected static $langObject;
 
-    /*Удаление промо-изображений*/
+    /*Видалення промо-зображень*/
     public function delete($imageId) {
         if (empty($imageId)){
             return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());

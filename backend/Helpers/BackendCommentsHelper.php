@@ -78,7 +78,7 @@ class BackendCommentsHelper
             $filter['limit'] = 25;
         }
 
-        // Выбираем главные сообщения
+        // Вибираємо головні повідомлення
         $filter['has_parent'] = false;
 
         // Тип
@@ -87,7 +87,7 @@ class BackendCommentsHelper
             $filter['type'] = $type;
         }
 
-        // Сортировка по статусу
+        // Сортування за статусом
         $status = $this->request->get('status', 'string');
         if ($status == 'approved') {
             $filter['approved'] = 1;
@@ -114,7 +114,7 @@ class BackendCommentsHelper
 
         // Отображение
         $commentsCount = $this->commentsEntity->count($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if ($this->request->get('page') == 'all') {
             $filter['limit'] = $commentsCount;
         }

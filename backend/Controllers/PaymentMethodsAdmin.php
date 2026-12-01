@@ -13,7 +13,7 @@ class PaymentMethodsAdmin extends IndexAdmin
 
     public function fetch(BackendPaymentsHelper $backendPaymentsHelper, BackendPaymentsRequest $backendPaymentsRequest)
     {
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             $ids = $backendPaymentsRequest->postCheck();
 

@@ -17,7 +17,7 @@
 
         {if $wishlist->products|count}
             <div class="fn_wishlist_page products_list row">
-                {* Список избранных товаров *}
+                {* Список обраних товарів *}
                 {foreach $wishlist->products as $product}
                     <div class="product_item no_hover col-xs-6 col-sm-4 col-md-3 col-xl-25">
                         {include "product_list.tpl"}

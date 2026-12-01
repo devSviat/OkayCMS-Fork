@@ -18,14 +18,14 @@ class UserGroupAdmin extends IndexAdmin
         BackendValidateHelper    $backendValidateHelper
     ){
         
-        /*Прием данных о группе пользователей*/
+        /*Приймання даних про групу користувачів*/
         if ($this->request->method('post')) {
             $group = $backendUserGroupsRequest->postGroup();
 
             if ($error = $backendValidateHelper->getUserGroupsValidateError($group)) {
 
             } else {
-                /*Добавление/Обновление групы пользователей*/
+                /*Додавання/Оновлення групи користувачів*/
                 if (empty($group->id)) {
                     $preparedGroup = $backendUserGroupsHelper->prepareAdd($group);
                     $group->id     = $backendUserGroupsHelper->add($preparedGroup);

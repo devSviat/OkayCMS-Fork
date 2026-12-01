@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->left_setting_indexing_title scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->left_setting_indexing_title|escape}</div>
@@ -34,7 +34,7 @@
 <form class="fn_form_list" method="post">
     <input type="hidden" name="session_id" value="{$smarty.session.id}">
     <div class="row">
-        {*Блок статусов заказов*}
+        {*Блок статусів замовлень*}
         <div class="col-lg-6 col-md-12 pr-0">
             <div class="boxed fn_toggle_wrap">
                 <div class="heading_box">
@@ -135,7 +135,7 @@
                             </div>
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer">
                             <div class="okay_list_foot_left"></div>
                             <button type="submit" value="labels" class="btn btn_small btn_blue">
@@ -148,7 +148,7 @@
             </div>
         </div>
     
-        {*Блок меток заказов*}
+        {*Блок міток замовлень*}
         <div class="col-lg-6 col-md-12">
             <div class="boxed fn_toggle_wrap">
                 <div class="heading_box">
@@ -257,7 +257,7 @@
                             </div>
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer ">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check hidden">

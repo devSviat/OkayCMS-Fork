@@ -1,6 +1,6 @@
 {$meta_title = $btr->auto_deploy_title scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -20,11 +20,11 @@
     <div class="col-md-12 col-lg-12 col-sm-12 float-xs-right"></div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="row">
     <div class="col-xs-12 ">
         <div class="">
-            {*Название элемента сайта*}
+            {*Назва елемента сайту*}
             <div class="row d_flex">
                 <div class="col-lg-12 col-md-12 col-sm-12">
                     <div class="boxed" style="max-width: 800px;margin: 0 auto;">

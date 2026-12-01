@@ -1,6 +1,6 @@
 {$meta_title = $btr->reportstats_orders scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -14,11 +14,11 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
-            {* Форма для фильрации *}
+            {* Форма для фільтрації *}
             {* Без .row: єдина дитина форми — .fn_toggle_wrap, не колонка, тож
                рядок тут не потрібен, а його від'ємні поля (-15px) зсували всю
                картку фільтрів ліворуч від таблиці під нею. *}
@@ -36,7 +36,7 @@
                             <div class="col-xs-12 mb-1">
                                 <div class="row">
                                     <div class="col-md-11 col-lg-11 col-xl-7 col-sm-12 ">
-                                        {*Блок фильтров*}
+                                        {*Блок фільтрів*}
                                        <div class="date date_range">
                                            <input type="hidden" name="date_filter" value="">
 
@@ -116,7 +116,7 @@
         {assign 'total_summ' 0}
         {assign 'total_amount' 0}
         <div class="okay_list products_list fn_sort_list">
-            {*Шапка таблицы*}
+            {*Шапка таблиці*}
             <div class="okay_list_head">
                 <div class="okay_list_heading okay_list_reportstats_categories">{$btr->general_category|escape}</div>
                 <div class="okay_list_heading okay_list_reportstats_products">{$btr->general_name|escape}</div>
@@ -124,7 +124,7 @@
                 <div class="okay_list_heading okay_list_reportstats_setting">{$btr->general_amt|escape}</div>
             </div>
 
-            {*Параметры элемента*}
+            {*Параметри елемента*}
             <div class="okay_list_body">
                 {foreach $report_stat_purchases as $purchase}
                     {assign var='total_summ'  value=$total_summ+$purchase->sum_price}

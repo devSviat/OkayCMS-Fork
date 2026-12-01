@@ -1,6 +1,6 @@
 {if $features_values}
     <div class="row">
-        {*Блок алиасов значений свойств*}
+        {*Блок аліасів значень властивостей*}
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap min_height_210px">
                 <div class="heading_box">

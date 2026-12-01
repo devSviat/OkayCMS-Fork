@@ -39,7 +39,7 @@ class GetDesignBlock extends Func
         }
         $html .= $this->designBlocks->getBlockHtml($params['block']);
         
-        // Очистим все переменные, которые установили выше
+        // Очистимо всі змінні, які встановили вище
         if (isset($params['vars'])) {
             foreach ($params['vars'] as $var => $value) {
                 $this->design->assign($var, null);

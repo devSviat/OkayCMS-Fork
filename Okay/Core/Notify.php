@@ -77,7 +77,7 @@ class Notify
         $this->testInternalEmail = $testInternalEmail;
     }
 
-    /* SMTP отправка емейла*/
+    /* SMTP відправка емейла*/
     public function SMTP($to, $subject, $message, $from = '', $replyTo = '', $debug = 0)
     {
         // Якщо вказали пошту для тестування листів, підмінимо отримувача
@@ -113,11 +113,11 @@ class Notify
         $this->PHPMailer->Port       = $this->settings->get('smtp_port');
         if ($this->PHPMailer->Port == 465) {
             $this->PHPMailer->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-            // Добавляем протокол, если не указали
+            // Додаємо протокол, якщо не вказали
             $this->PHPMailer->Host = (!str_contains($this->PHPMailer->Host, "ssl://")) ? "ssl://".$this->PHPMailer->Host : $this->PHPMailer->Host;
         } elseif ($this->PHPMailer->Port == 587) {
             $this->PHPMailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-            // Добавляем протокол, если не указали
+            // Додаємо протокол, якщо не вказали
             $this->PHPMailer->Host = (!str_contains($this->PHPMailer->Host, "tls://")) ? "tls://".$this->PHPMailer->Host : $this->PHPMailer->Host;
         }
         // Без пароля в налаштуваннях тут null, а PHPMailer на PHP 8.5 віддає його
@@ -172,7 +172,7 @@ class Notify
         return false;
     }
 
-    /*Отправка емейла*/
+    /*Відправка емейла*/
     public function email($to, $subject, $message, $from = '', $replyTo = '')
     {
         // Якщо вказали пошту для тестування листів, підмінимо отримувача
@@ -196,7 +196,7 @@ class Notify
         }
     }
 
-    /*Отправка емейла клиенту о заказе*/
+    /*Відправка емейла клієнту про замовлення*/
     public function emailOrderUser($orderId, $debug = false)
     {
         /** @var OrdersEntity $ordersEntity */
@@ -218,7 +218,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailOrderUser($order)) {
             return $this->notifyHelper->notSendEmailOrderUser($order);
         }
@@ -227,11 +227,11 @@ class Notify
             $currentLangId = $this->languages->getLangId();
             $this->languages->setLangId($order->lang_id);
             
-            // Переинициализируем на новый язык
+            // Переініціалізуємо на нову мову
             $this->frontTranslations->init();
 
             $currencies = $currenciesEntity->find(['enabled'=>1]);
-            // Берем валюту из сессии
+            // Беремо валюту із сесії
             if (isset($_SESSION['currency_id'])) {
                 $currency = $currenciesEntity->get((int)$_SESSION['currency_id']);
             } else {
@@ -251,11 +251,11 @@ class Notify
         $discounts = $this->ordersHelper->getDiscounts($order->id);
         $this->design->assign('discounts', $discounts);
         
-        // Способ доставки
+        // Спосіб доставки
         $delivery = $deliveriesEntity->findOne(['id' => $order->delivery_id]);
         $this->design->assign('delivery', $delivery);
         
-        // Способ оплаты
+        // Спосіб оплати
         $paymentMethod = StorefrontPaymentMethods::withoutSettings($paymentsEntity->findOne(['id' => $order->payment_method_id]));
         $this->design->assign('payment_method', $paymentMethod);
         
@@ -265,13 +265,13 @@ class Notify
             $this->design->assign('order_status', $orderStatuses);
         }
         
-        // Отправляем письмо
-        // Если в шаблон не передавалась валюта, передадим
+        // Відправляємо лист
+        // Якщо в шаблон не передавалася валюта, передамо
         if ($this->design->smarty->getTemplateVars('currency') === null) {
             $this->design->assign('currency', current($currenciesEntity->find(['enabled'=>1])));
         }
 
-        ExtenderFacade::execute(__METHOD__, null, func_get_args()); // todo удалить этот экстендер в будущих версиях
+        ExtenderFacade::execute(__METHOD__, null, func_get_args()); // todo видалити цей екстендер у майбутніх версіях
         $this->notifyHelper->finalEmailOrderUser($order);
         
         $emailTemplate = $this->design->fetch($this->rootDir.'design/'.$this->frontTemplateConfig->getTheme().'/html/email/email_order.tpl');
@@ -285,11 +285,11 @@ class Notify
         if (!empty($currentLangId)) {
             $this->languages->setLangId($currentLangId);
 
-            // Вернем переводы на предыдущий язык
+            // Повернемо переклади на попередню мову
             $this->frontTranslations->init();
             
             $currencies = $currenciesEntity->find(['enabled'=>1]);
-            // Берем валюту из сессии
+            // Беремо валюту із сесії
             if (isset($_SESSION['currency_id'])) {
                 $currency = $currenciesEntity->get((int)$_SESSION['currency_id']);
             } else {
@@ -309,7 +309,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла о заказе администратору*/
+    /*Відправка емейла про замовлення адміністратору*/
     public function emailOrderAdmin($orderId, $debug = false)
     {
         /** @var OrdersEntity $ordersEntity */
@@ -334,7 +334,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailOrderAdmin($order)) {
             return $this->notifyHelper->notSendEmailOrderAdmin($order);
         }
@@ -346,11 +346,11 @@ class Notify
         $discounts = $this->ordersHelper->getDiscounts($order->id);
         $this->design->assign('discounts', $discounts);
         
-        // Способ доставки
+        // Спосіб доставки
         $delivery = $deliveriesEntity->findOne(['id' => $order->delivery_id]);
         $this->design->assign('delivery', $delivery);
 
-        // Способ оплаты
+        // Спосіб оплати
         $paymentMethod = StorefrontPaymentMethods::withoutSettings($paymentsEntity->findOne(['id' => $order->payment_method_id]));
         $this->design->assign('payment_method', $paymentMethod);
         
@@ -365,16 +365,16 @@ class Notify
             $this->design->assign('order_status', $orderStatuses);
         }
         
-        // В основной валюте
+        // В основній валюті
         $this->design->assign('main_currency', $currenciesEntity->getMainCurrency());
 
-        // Перевод админки
+        // Переклад адмінки
         $this->backendTranslations->initTranslations($this->settings->get('email_lang'));
         $this->design->assign('btr', $this->backendTranslations);
 
         $this->notifyHelper->finalEmailOrderAdmin($order);
 
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'backend/design/html/email/email_order_admin.tpl');
 
         $subject = $this->design->getVar('subject');
@@ -390,7 +390,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла о комментарии администратору*/
+    /*Відправка емейла про коментар адміністратору*/
     public function emailCommentAdmin($commentId, $debug = false)
     {
         /** @var CommentsEntity $commentsEntity */
@@ -406,7 +406,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailCommentAdmin($comment)) {
             return $this->notifyHelper->notSendEmailCommentAdmin($comment);
         }
@@ -421,13 +421,13 @@ class Notify
         
         $this->design->assign('comment', $comment);
         
-        // Перевод админки
+        // Переклад адмінки
         $this->backendTranslations->initTranslations($this->settings->get('email_lang'));
         $this->design->assign('btr', $this->backendTranslations);
 
         $this->notifyHelper->finalEmailCommentAdmin($comment);
         
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'backend/design/html/email/email_comment_admin.tpl');
         $subject = $this->design->getVar('subject');
         
@@ -442,7 +442,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла администратору о заказе обратного звонка*/
+    /*Відправка емейла адміністратору про замовлення зворотного дзвінка*/
     public function emailCallbackAdmin($callbackId, $debug = false)
     {
         /** @var CallbacksEntity $callbacksEntity */
@@ -452,20 +452,20 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailCallbackAdmin($callback)) {
             return $this->notifyHelper->notSendEmailCallbackAdmin($callback);
         }
         
         $this->design->assign('callback', $callback);
 
-        // Перевод админки
+        // Переклад адмінки
         $this->backendTranslations->initTranslations($this->settings->get('email_lang'));
         $this->design->assign('btr', $this->backendTranslations);
 
         $this->notifyHelper->finalEmailCallbackAdmin($callback);
         
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'backend/design/html/email/email_callback_admin.tpl');
         $subject = $this->design->getVar('subject');
 
@@ -479,7 +479,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла с ответом на комментарий клиенту*/
+    /*Відправка емейла з відповіддю на коментар клієнту*/
     public function emailCommentAnswerToUser($commentAnswerId, $debug = false)
     {
         /** @var CommentsEntity $commentsEntity */
@@ -505,7 +505,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailCommentAnswerToUser($commentAnswer)) {
             return $this->notifyHelper->notSendEmailCommentAnswerToUser($commentAnswer);
         }
@@ -519,7 +519,7 @@ class Notify
             $currentLangId = $this->languages->getLangId();
             $this->languages->setLangId($comment->lang_id);
 
-            // Переинициализируем на новый язык
+            // Переініціалізуємо на нову мову
             $this->frontTranslations->init();
 
             $this->settings->initSettings();
@@ -541,7 +541,7 @@ class Notify
 
         $this->notifyHelper->finalEmailCommentAnswerToUser($commentAnswer);
 
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'design/'.$this->frontTemplateConfig->getTheme().'/html/email/email_answer_to_user.tpl');
         $subject = $this->design->getVar('subject');
 
@@ -551,7 +551,7 @@ class Notify
         if (!empty($currentLangId)) {
             $this->languages->setLangId($currentLangId);
             
-            // Вернем переводы на предыдущий язык
+            // Повернемо переклади на попередню мову
             $this->frontTranslations->init();
             
             $this->settings->initSettings();
@@ -568,7 +568,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла о восстановлении пароля клиенту*/
+    /*Відправка емейла про відновлення пароля клієнту*/
     public function emailPasswordRemind($userId, $code, $debug = false)
     {
         /** @var UsersEntity $usersEntity */
@@ -578,7 +578,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailPasswordRemind($user)) {
             return $this->notifyHelper->notSendEmailPasswordRemind($user, $code);
         }
@@ -594,7 +594,7 @@ class Notify
 
         $this->notifyHelper->finalEmailPasswordRemind($user, $code);
         
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'design/'.$this->frontTemplateConfig->getTheme().'/html/email/email_password_remind.tpl');
         $subject = $this->design->getVar('subject');
 
@@ -612,7 +612,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла о заявке с формы обратной связи администратору*/
+    /*Відправка емейла про заявку з форми зворотного зв'язку адміністратору*/
     public function emailFeedbackAdmin($feedbackId, $debug = false)
     {
 
@@ -623,20 +623,20 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailFeedbackAdmin($feedback)) {
             return $this->notifyHelper->notSendEmailFeedbackAdmin($feedback);
         }
         
         $this->design->assign('feedback', $feedback);
 
-        // Перевод админки
+        // Переклад адмінки
         $this->backendTranslations->initTranslations($this->settings->get('email_lang'));
         $this->design->assign('btr', $this->backendTranslations);
 
         $this->notifyHelper->finalEmailFeedbackAdmin($feedback);
         
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'backend/design/html/email/email_feedback_admin.tpl');
         $subject = $this->design->getVar('subject');
         
@@ -652,7 +652,7 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла с ответом на заявку с формы обратной связи клиенту*/
+    /*Відправка емейла з відповіддю на заявку з форми зворотного зв'язку клієнту*/
     public function emailFeedbackAnswerFoUser($feedbackAnswerId, $debug = false)
     {
         /** @var FeedbacksEntity $feedbackEntity */
@@ -664,7 +664,7 @@ class Notify
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailFeedbackAnswerForUser($feedback)) {
             return $this->notifyHelper->notSendEmailFeedbackAnswerForUser($feedback, $feedbackAnswer->message);
         }
@@ -689,7 +689,7 @@ class Notify
 
         $this->notifyHelper->finalEmailFeedbackAnswerForUser($feedback, $feedbackAnswer->message);
 
-        // Отправляем письмо
+        // Відправляємо лист
         $emailTemplate = $this->design->fetch($this->rootDir.'design/'.$this->frontTemplateConfig->getTheme().'/html/email/email_answer_to_user.tpl');
         $subject = $this->design->getVar('subject');
 
@@ -711,19 +711,19 @@ class Notify
         return true;
     }
 
-    /*Отправка емейла на восстановление пароля администратора*/
+    /*Відправка емейла на відновлення пароля адміністратора*/
     public function emailPasswordRecoveryAdmin($email, $code, $debug = false)
     {
         if (empty($email) || empty($code)){
             return false;
         }
 
-        // если не нужно отправлять письмо, вызываем хелпер, может нужно сделать какую-то альтернативу
+        // якщо не потрібно відправляти лист, викликаємо хелпер, може, потрібно зробити якусь альтернативу
         if (!$this->notifyHelper->needSendEmailPasswordRecoveryAdmin($email)) {
             return $this->notifyHelper->notSendEmailPasswordRecoveryAdmin($email, $code);
         }
 
-        // Перевод админки
+        // Переклад адмінки
         $this->backendTranslations->initTranslations($this->settings->get('email_lang'));
         $this->design->assign('btr', $this->backendTranslations);
         

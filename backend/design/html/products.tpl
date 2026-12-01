@@ -5,7 +5,7 @@
 	{$meta_title=$btr->general_products scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -47,7 +47,7 @@
 </div>
 
 <div class="boxed fn_toggle_wrap">
-    {*Блок фильтров*}
+    {*Блок фільтрів*}
     <div class="row">
         <div class="col-lg-12 col-md-12 ">
             <div class="fn_toggle_wrap">
@@ -124,13 +124,13 @@
 
     {if $products}
         <div class="row">
-            {*Главная форма страницы*}
+            {*Головна форма сторінки*}
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <form method="post" class="fn_form_list fn_fast_button">
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
                     <div class="okay_list products_list fn_sort_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="fn_step_sorting okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_check">
@@ -194,7 +194,7 @@
                                 {/if*}
                             </div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body sort_extended">
                             {foreach $products as $product}
                                 <div class="fn_step-1 fn_row okay_list_body_item fn_sort_item">
@@ -271,7 +271,7 @@
                                             </label>
                                         </div>
                                         <div class=" okay_list_setting okay_list_products_setting">
-                                            {*Меню кнопок для планшета*}
+                                            {*Меню кнопок для планшету*}
                                             <div class="">
 
                                                 {*featured*}
@@ -305,7 +305,7 @@
                                     </div>
 
                                     {if $product->variants|count > 1}
-                                    {*Если есть варианты товара*}
+                                    {*Якщо є варіанти товару*}
                                         <div class="okay_list_variants products_variants_block">
                                         {foreach $product->variants as $variant}
                                             {if $variant@iteration > 1}
@@ -351,7 +351,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_boding okay_list_drag"></div>
@@ -467,14 +467,14 @@ $(function() {
         $(this).toggleClass('show');
     });
 
-    // Дублировать товар
+    // Дублювати товар
     $(document).on("click", ".fn_copy", function () {
         $('.fn_form_list input[type="checkbox"][name*="check"]').prop('checked', false);
         $(this).closest(".fn_form_list").find('select[name="action"] option[value=duplicate]').prop('selected', true);
         $(this).closest(".fn_row").find('input[type="checkbox"][name*="check"]').prop('checked', true);
         $(this).closest(".fn_form_list").trigger('submit');
     });
-    // Бесконечность на складе
+    // Нескінченність на складі
     $("input[name*=stock]").on('focus', function() {
         if($(this).val() == '∞')
             $(this).val('');

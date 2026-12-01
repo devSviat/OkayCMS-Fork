@@ -26,7 +26,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
     public static function parseStringDataProvider()
     {
         return [
-            [// Smarty комменты
+            [// Smarty коментарі
                 '{*Smarty comment*}<div class="test">...</div>', 
                 [
                     [
@@ -42,7 +42,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// html комменты
+            [// html коментарі
                 '<!--html comment--><div class="test">...</div>',
                 [
                     [],
@@ -58,7 +58,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// Html тег, который формируется с условиями
+            [// Html тег, який формується з умовами
                 '<{if $c->id == $category->id}b{else}a{/if} class="filter__catalog_link>...</{if $c->id == $category->id}b{else}a{/if}><div class="test">...</div>', 
                 [
                     [],
@@ -75,7 +75,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// Пустой html тег
+            [// Порожній html тег
                 '<div class="some_class"></div><div class="test">...</div>', 
                 [
                     [],
@@ -92,7 +92,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// html тег со Smarty внутри
+            [// html тег зі Smarty всередині
                 '<div class="some_class">{$foo}</div><div class="test">...</div>', 
                 [
                     [],
@@ -109,7 +109,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// Html тег, в котором присутствует сложный синтаксис Smarty
+            [// Html тег, у якому присутній складний синтаксис Smarty
                 '<a class="filter__link{if $smarty.get.{$f@key} && in_array($fv->translit,$smarty.get.{$f@key},true)} checked{/if}" href="{$furl}">...</a><div class="test">...</div>', 
                 [
                     [],
@@ -126,7 +126,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// стандартный HTML тег
+            [// стандартний HTML тег
                 '<span id="test">...</span><div class="test">...</div>', 
                 [
                     [],
@@ -143,7 +143,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     [],
                 ]
             ],
-            [// текст smarty синтаксис с вложенными тегами, но парсится как текст
+            [// текст smarty синтаксис із вкладеними тегами, але парситься як текст
                 '{$var = {func}}<div class="test">...</div>', 
                 [
                     [],
@@ -159,7 +159,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     ],
                 ]
             ],
-            [// текст smarty синтаксис с вложенными тегами, но парсится как текст
+            [// текст smarty синтаксис із вкладеними тегами, але парситься як текст
                 '{foreachelse}<div class="test2">...</div>{/foreach}', 
                 [
                     [],
@@ -175,7 +175,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     ],
                 ]
             ],
-            [// текст smarty с Smarty блочными элементами
+            [// текст smarty зі Smarty блоковими елементами
                 '{$f_count = 0}{foreach $f->features_values as $fv}{$f_count = $f_count+1}', 
                 [
                     [],
@@ -191,7 +191,7 @@ class TplModParserTest extends \PHPUnit\Framework\TestCase
                     ],
                 ]
             ],
-            [// текст закрывающими тегами
+            [// текст із закривальними тегами
                 '</div>{/foreach}', 
                 [
                     [],

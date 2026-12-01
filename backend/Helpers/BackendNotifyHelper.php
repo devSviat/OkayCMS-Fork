@@ -31,12 +31,12 @@ class BackendNotifyHelper
     }
 
     /**
-     * Метод предназначен для дебага шаблонов писем из модулей.
-     * Для дебага нужно набрать урл http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=<debugType>&foo=bar
-     * Этот метод нужно расширить ChainExtender-ом и сделать проверку если $debugEmail == <debugType> то вернуть
-     * html вашего шаблона
+     * Метод призначений для дебагу шаблонів листів з модулів.
+     * Для дебагу потрібно набрати урл http://domain/backend/index.php?controller=EmailTemplatesAdmin&debug=<debugType>&foo=bar
+     * Цей метод потрібно розширити ChainExtender-ом і зробити перевірку, якщо $debugEmail == <debugType>, то повернути
+     * html вашого шаблону
      * 
-     * @param string $debugEmail строка, переданная в параметре debug
+     * @param string $debugEmail рядок, переданий у параметрі debug
      * @return false|mixed|void|null
      */
     public function debugTemplate($debugEmail)

@@ -17,7 +17,7 @@ class BrowsedProducts
     private $mainHelper;
     private $entityFactory;
 
-    private $maxVisitedProducts = 100; // Максимальное число хранимых товаров в истории
+    private $maxVisitedProducts = 100; // Максимальна кількість товарів, що зберігаються в історії
     
     public function __construct(
         ProductsHelper $productsHelper,
@@ -59,12 +59,12 @@ class BrowsedProducts
     {
         if (!empty($_COOKIE['browsed_products'])) {
             $browsedProducts = explode(',', $_COOKIE['browsed_products']);
-            // Удалим текущий товар, если он был
+            // Видалимо поточний товар, якщо він був
             if (($exists = array_search($productId, $browsedProducts)) !== false) {
                 unset($browsedProducts[$exists]);
             }
         }
-        // Добавим текущий товар
+        // Додамо поточний товар
         $browsedProducts[] = $productId;
         $cookieVal = implode(',', array_slice($browsedProducts, -$this->maxVisitedProducts, $this->maxVisitedProducts));
         $_COOKIE['browsed_products'] = $cookieVal;

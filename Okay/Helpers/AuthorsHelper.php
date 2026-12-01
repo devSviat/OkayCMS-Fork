@@ -30,7 +30,7 @@ class AuthorsHelper implements GetListInterface
         /** @var AuthorsEntity $authorsEntity */
         $authorsEntity = $this->entityFactory->get(AuthorsEntity::class);
 
-        // Исключаем колонки, которые нам не нужны
+        // Виключаємо колонки, які нам не потрібні
         if (is_array($excludedFields) && !empty($excludedFields)) {
             $authorsEntity->cols(AuthorsEntity::getDifferentFields($excludedFields));
         }
@@ -74,7 +74,7 @@ class AuthorsHelper implements GetListInterface
     
     public function getAuthorsFilter()
     {
-        // Выбираем только активных авторов
+        // Вибираємо лише активних авторів
         $filter['visible'] = 1;
         
         return ExtenderFacade::execute(__METHOD__, $filter, func_get_args());
@@ -85,17 +85,17 @@ class AuthorsHelper implements GetListInterface
         /** @var AuthorsEntity $authorsEntity */
         $authorsEntity = $this->entityFactory->get(AuthorsEntity::class);
 
-        // Вычисляем количество страниц
+        // Обчислюємо кількість сторінок
         $authorsCount = $authorsEntity->count($filter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         $allPages = false;
         if ($currentPage == 'all') {
             $allPages = true;
             $itemsPerPage = min($authorsCount, PAGE_ALL_MAX_ITEMS);
         }
 
-        // Если не задана, то равна 1
+        // Якщо не задана, то дорівнює 1
         $currentPage = max(1, (int)$currentPage);
         $design->assign('current_page_num', $currentPage);
         $design->assign('is_all_pages', $allPages);

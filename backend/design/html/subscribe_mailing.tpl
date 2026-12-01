@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->subscribe_mailing_subscribes scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">
@@ -20,7 +20,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     {if $subscribes}
         <div class="row">
@@ -37,7 +37,7 @@
                             <div class="okay_list_heading okay_list_subscribe_name">{$btr->subscribe_mailing_email|escape}</div>
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body sortable">
                             {foreach $subscribes as $subscribe}
                                 <div class="fn_row okay_list_body_item">
@@ -108,7 +108,7 @@
         $(document).on('click','.fn_start_export',function(){
             Piecon.setOptions({fallback: 'force'});
             Piecon.setProgress(0);
-            var progress_item = $("#progressbar"); //указываем селектор элемента с анимацией
+            var progress_item = $("#progressbar"); //вказуємо селектор елемента з анімацією
             progress_item.show();
             do_export('',progress_item);
         });

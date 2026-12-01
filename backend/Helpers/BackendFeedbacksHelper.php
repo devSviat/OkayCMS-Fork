@@ -57,7 +57,7 @@ class BackendFeedbacksHelper
 
         $filter['has_parent'] = false;
 
-        // Сортировка по статусу
+        // Сортування за статусом
         $status = $this->request->get('status', 'string');
         if ($status == 'processed') {
             $filter['processed'] = 1;
@@ -72,7 +72,7 @@ class BackendFeedbacksHelper
         }
 
         $feedbacksCount = $this->feedbacksEntity->count($filter);
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if($this->request->get('page') == 'all') {
             $filter['limit'] = $feedbacksCount;
         }

@@ -30,7 +30,7 @@ class ProductsAdmin extends IndexAdmin
         $categories = $backendCategoriesHelper->getCategoriesTree();
         $categoryId = $categoriesRequest->getCategoryId();
 
-        // Бренды
+        // Бренди
         $brandsFilter = $backendBrandsHelper->prepareFilterForProductsAdmin($categoryId);
         $brands       = $backendBrandsHelper->findBrands($brandsFilter);
         $allBrands    = $backendBrandsHelper->findAllBrands();
@@ -39,10 +39,10 @@ class ProductsAdmin extends IndexAdmin
         // Фильтр
         $filter = $backendProductsHelper->buildFilter();
 
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
 
-            // Сохранение цен и наличия
+            // Збереження цін і наявності
             $prices = $productRequest->postPrices();
             $stocks = $productRequest->postStocks();
             $backendVariantsHelper->updateStocksAndPrices($stocks, $prices);
@@ -54,7 +54,7 @@ class ProductsAdmin extends IndexAdmin
                 $backendProductsHelper->updatePositions($ids, $positions);
             }
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $productRequest->postCheckedIds();
             if(!empty($ids)) {
                 switch($this->request->post('action')) {

@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->blog_blog scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -37,7 +37,7 @@
 
 <div class="boxed fn_toggle_wrap">
     <div class="row">
-        {*Блок фильтров*}
+        {*Блок фільтрів*}
         <div class="col-lg-12 col-md-12 ">
             <div class="fn_toggle_wrap ">
                 <div class="heading_box visible_md">
@@ -76,14 +76,14 @@
         </div>
     {/if}
 
-    {*Главная форма страницы*}
+    {*Головна форма сторінки*}
     {if $posts}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <form class="fn_form_list fn_fast_button" method="post">
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
                     <div class="post_wrap okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_check">
                                 <input class="hidden_check fn_check_all" type="checkbox" id="check_all_1" name="" value=""/>
@@ -96,7 +96,7 @@
                             <div class="okay_list_heading okay_list_setting okay_list_blog_setting">{$btr->general_activities|escape}</div>
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body">
                             {foreach $posts as $post}
                                 <div class="fn_step-1 fn_row okay_list_body_item">
@@ -162,7 +162,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check">

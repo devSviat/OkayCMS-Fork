@@ -27,14 +27,14 @@ class BlogController extends AbstractController
     ) {
         $post = $blogEntity->findOne(['url' => $url]);
 
-        //метод можно расширять и отменить либо переопределить дальнейшую логику работы контроллера
+        //метод можна розширювати і скасувати або перевизначити подальшу логіку роботи контролера
         if (($setPost = $blogHelper->setPost($post)) !== null) {
             return $setPost;
         }
         
         $this->response->setHeaderLastModify($post->last_modify);
 
-        // Комментарии к посту
+        // Коментарі до посту
         $commentsHelper->addCommentProcedure('post', $post->id);
         $commentsFilter = $commentsHelper->getCommentsFilter('post', $post->id);
         $commentsSort = $commentsHelper->getCurrentSort();
@@ -42,7 +42,7 @@ class BlogController extends AbstractController
         $comments = $commentsHelper->attachAnswers($comments);
         $this->design->assign('comments', $comments);
 
-        // Связанные товары
+        // Пов'язані товари
         $relatedProducts = $relatedProductsHelper->getRelatedProductsList($blogEntity, ['post_id' => $post->id]);
         $this->design->assign('related_products', $relatedProducts);
         
@@ -57,7 +57,7 @@ class BlogController extends AbstractController
             $result = $blogHelper->getTableOfContent($post->description);
             $post->description = $result[0];
             
-            // Выводим оглавление только если там более трех пунктов
+            // Виводимо зміст лише якщо там більше трьох пунктів
             if (count($result[1]) > 3) {
                 $this->design->assign('table_of_content', $result[1]);
             }
@@ -65,7 +65,7 @@ class BlogController extends AbstractController
         
         $this->design->assign('post', $post);
         
-        // Соседние записи
+        // Сусідні записи
         if (!empty($category)) {
             $neighborsProducts = $blogEntity->getNeighborsPosts($category->id, $post->date);
             $this->design->assign('next_post', $neighborsProducts['next']);
@@ -130,11 +130,11 @@ class BlogController extends AbstractController
             return false;
         }
 
-        // Посты
+        // Пости
         $currentSort = $blogHelper->getCurrentSort();
         $posts = $blogHelper->getList($filter, $currentSort);
         
-        // Передаем в шаблон
+        // Передаємо в шаблон
         $this->design->assign('posts', $posts);
 
         if (!empty($category)) {

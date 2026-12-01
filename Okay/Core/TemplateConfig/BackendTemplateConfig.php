@@ -60,7 +60,7 @@ class BackendTemplateConfig
 
     public function __destruct()
     {
-        // Инвалидация компилированных js и css файлов
+        // Інвалідація скомпільованих js і css файлів
         $css = glob($this->rootDir . $this->compileCssDir . "backend.*.css");
         $cssMaps = glob($this->rootDir . $this->compileCssDir . "backend.*.css.map");
         $js = glob($this->rootDir . $this->compileJsDir . "backend.*.js");
@@ -69,7 +69,7 @@ class BackendTemplateConfig
         if (is_array($cacheFiles)) {
             foreach ($cacheFiles as $f) {
                 $fileTime = filemtime($f);
-                // Если файл редактировался более недели назад, удалим его, вероятнее всего он уже не нужен
+                // Якщо файл редагувався понад тиждень тому, видалимо його, найімовірніше він уже не потрібен
                 if ($fileTime !== false && time() - $fileTime > 604800) {
                     @unlink($f);
                 }
@@ -78,7 +78,7 @@ class BackendTemplateConfig
     }
     
     /**
-     * Метод возвращает теги на подключение всех зарегистрированных js и css для блока head
+     * Метод повертає теги підключення всіх зареєстрованих js і css для блока head
      * @return string
      * @throws \Exception
      */
@@ -92,7 +92,7 @@ class BackendTemplateConfig
     }
     
     /**
-     * Метод возвращает теги на подключение всех зарегистрированных js и css для футера
+     * Метод повертає теги підключення всіх зареєстрованих js і css для футера
      * @return string
      * @throws \Exception
      */
@@ -102,7 +102,7 @@ class BackendTemplateConfig
     }
 
     /**
-     * метод компилирует индивидуальный CSS файл, который подключили через смарти плагин
+     * метод компілює індивідуальний CSS файл, який підключили через смарті плагін
      * @param $filename
      * @param string $dir
      * @return string
@@ -118,7 +118,7 @@ class BackendTemplateConfig
     }
 
     /**
-     * метод компилирует индивидуальный JS файл, который подключили через смарти плагин
+     * метод компілює індивідуальний JS файл, який підключили через смарті плагін
      * @param $filename
      * @param string $dir
      * @param bool $defer
@@ -138,7 +138,7 @@ class BackendTemplateConfig
     
     /**
      * @param string $position
-     * @return string html для подключения js и css шаблона
+     * @return string html для підключення js і css шаблону
      */
     private function getIncludeHtml($position = null)
     {
@@ -149,24 +149,24 @@ class BackendTemplateConfig
         $this->registerTemplateFiles();
         $includeHtml = '';
 
-        // Подключаем основной файл стилей
+        // Підключаємо основний файл стилів
         if (($css_filename = $this->cssConfig->compileRegistered($position, $this->compileCssDir, 'backend')) !== '') {
             $includeHtml .= "<link href=\"".Request::getRootUrl()."/{$css_filename}\" type=\"text/css\" rel=\"stylesheet\">" . PHP_EOL;
         }
 
-        // Подключаем дополнительные индивидуальные файлы стилей
+        // Підключаємо додаткові індивідуальні файли стилів
         if (($individualCss_filenames = $this->cssConfig->compileRegisteredIndividual($position, $this->compileCssDir, 'backend')) !== []) {
             foreach ($individualCss_filenames as $filename) {
                 $includeHtml .= "<link href=\"".Request::getRootUrl()."/{$filename}\" type=\"text/css\" rel=\"stylesheet\">" . PHP_EOL;
             }
         }
 
-        // Подключаем основной JS файл
+        // Підключаємо основний JS файл
         if (($js_filename = $this->jsConfig->compileRegistered($position, $this->compileJsDir, 'backend')) !== '') {
             $includeHtml .= "<script src=\"".Request::getRootUrl()."/{$js_filename}\"></script>" . PHP_EOL;
         }
 
-        // Подключаем дополнительные индивидуальные JS файлы
+        // Підключаємо додаткові індивідуальні JS файли
         if (($individualJs_filenames = $this->jsConfig->compileRegisteredIndividual($position, $this->compileJsDir, 'backend')) !== []) {
             foreach ($individualJs_filenames as $filename) {
                 $includeHtml .= "<script src=\"".Request::getRootUrl()."/{$filename}\"></script>" . PHP_EOL;
@@ -178,7 +178,7 @@ class BackendTemplateConfig
     
     private function checkFile($filename, $type, $dir = null)
     {
-        // файлы по http регистрировать нельзя
+        // файли по http реєструвати не можна
         if (preg_match('~^(https?:)?//~', $filename)) {
             return false;
         }
@@ -219,7 +219,7 @@ class BackendTemplateConfig
         if (file_exists('backend/design/css.php') && ($themeCss = include 'backend/design/css.php') && is_array($themeCss)) {
             /** @var Css $cssItem */
             foreach ($themeCss as $cssItem) {
-                // Файл настроек шаблона регистрировать не нужно
+                // Файл налаштувань шаблону реєструвати не потрібно
                 if ($cssItem->getFilename() != $this->themeSettingsFileName && $this->checkFile($cssItem->getFilename(), self::TYPE_CSS, $cssItem->getDir()) === true) {
                     $fullPath = $this->getFullPath($cssItem->getFilename(), self::TYPE_CSS, $cssItem->getDir());
                     $this->cssConfig->register($cssItem, $fullPath);

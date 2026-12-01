@@ -32,7 +32,7 @@ class CssConfig
 
     /**
      * @param Css $css
-     * @param string $fullPath полный путь к файлу
+     * @param string $fullPath повний шлях до файлу
      */
     public function register(TemplateCss $css, $fullPath)
     {
@@ -117,13 +117,13 @@ class CssConfig
     }
     
     /**
-     * @param string $position head|footer указание куда файл генерируется
-     * @param string $compileCssDir путь к директории, в которой нужно сохранить скомпилированные css файлы
-     * @param string $compiledFilenamePrefix префикс имени скомпилированного файла. Может понадобиться для компиляции 
-     * файлов для разных тем.
-     * Метод компилирует все зарегистрированные, через метод registerCss(), CSS файлы
-     * Собираются они в одном общем выходном файле, в кеше
-     * Также здесь подставляются значения переменных CSS.
+     * @param string $position head|footer вказівка, куди файл генерується
+     * @param string $compileCssDir шлях до директорії, в якій потрібно зберегти скомпільовані css файли
+     * @param string $compiledFilenamePrefix префікс імені скомпільованого файлу. Може знадобитися для компіляції 
+     * файлів для різних тем.
+     * Метод компілює всі зареєстровані через метод registerCss() CSS файли
+     * Збираються вони в одному спільному вихідному файлі, в кеші
+     * Також тут підставляються значення змінних CSS.
      * @return string|null
      */
     public function compileRegistered($position, $compileCssDir, $compiledFilenamePrefix = null)
@@ -133,7 +133,7 @@ class CssConfig
         $compiledFilename = '';
         if (!empty($this->templateCss[$position])) {
 
-            // Определяем название выходного файла, на основании хешей всех входящих файлов
+            // Визначаємо назву вихідного файлу на основі хешів усіх вхідних файлів
             foreach ($this->templateCss[$position] as $file) {
                 $compiledFilename .= md5_file($file) . (file_exists($this->settingsFile) ? md5_file($this->settingsFile) : '');
             }
@@ -142,9 +142,9 @@ class CssConfig
             $mapFile = (!empty($compiledFilenamePrefix) ? $compiledFilenamePrefix . '.' : '') . $position . '.' . $filenameHash . '.css.map';
 
             $compiledFilename = $compileCssDir . (!empty($compiledFilenamePrefix) ? $compiledFilenamePrefix . '.' : '') . $position . '.' . $filenameHash . '.css';
-            // Если файл уже скомпилирован, отдаем его.
+            // Якщо файл уже скомпільований, віддаємо його.
             if (file_exists($compiledFilename)) {
-                // Обновляем дату редактирования файла, чтобы он не инвалидировался
+                // Оновлюємо дату редагування файлу, щоб він не інвалідувався
                 touch($compiledFilename);
                 return $compiledFilename;
             }
@@ -169,12 +169,12 @@ class CssConfig
     }
 
     /**
-     * @param string $position head|footer указание куда файл генерируется
-     * @param string $compileCssDir путь к директории, в которой нужно сохранить скомпилированные css файлы
-     * @param string $compiledFilenamePrefix префикс имени скомпилированного файла. Может понадобиться для компиляции
-     * файлов для разных тем.
-     * Метод компилирует зарегистрированные, через метод registerCss(), CSS индивидуальные файлы
-     * Также здесь подставляются значения переменных CSS.
+     * @param string $position head|footer вказівка, куди файл генерується
+     * @param string $compileCssDir шлях до директорії, в якій потрібно зберегти скомпільовані css файли
+     * @param string $compiledFilenamePrefix префікс імені скомпільованого файлу. Може знадобитися для компіляції
+     * файлів для різних тем.
+     * Метод компілює зареєстровані через метод registerCss() CSS індивідуальні файли
+     * Також тут підставляються значення змінних CSS.
      * @return array
      */
     public function compileRegisteredIndividual($position, $compileCssDir, $compiledFilenamePrefix = null)
@@ -194,12 +194,12 @@ class CssConfig
                 $result[$fullFilePath] = $compiledFilename;
 
                 if (file_exists($compiledFilename)) {
-                    // Обновляем дату редактирования файла, чтобы он не инвалидировался
+                    // Оновлюємо дату редагування файлу, щоб він не інвалідувався
                     touch($compiledFilename);
                 } else {
                     $this->compileFile($fullFilePath, $compiledFilename);
                 }
-                // Удаляем скомпилированный файл из зарегистрированных, чтобы он повторно не компилировался
+                // Видаляємо скомпільований файл із зареєстрованих, щоб він повторно не компілювався
                 unset($this->individualCss[$position][$k]);
             }
         }
@@ -212,7 +212,7 @@ class CssConfig
         $compiledFilename = $compileCssDir . (!empty($compiledFilenamePrefix) ? $compiledFilenamePrefix . '.' : '') . '.' . pathinfo($fullFilePath, PATHINFO_BASENAME) . '.' . $hash . '.css';
 
         if (file_exists($compiledFilename)) {
-            // Обновляем дату редактирования файла, чтобы он не инвалидировался
+            // Оновлюємо дату редагування файлу, щоб він не інвалідувався
             touch($compiledFilename);
         } else {
             $this->compileFile($fullFilePath, $compiledFilename);
@@ -222,8 +222,8 @@ class CssConfig
     }
     
     /**
-     * @param string $fullFilePath абсолютный путь к файлу в ФС
-     * @param string $compiledFilename относительный путь к файлу
+     * @param string $fullFilePath абсолютний шлях до файлу у ФС
+     * @param string $compiledFilename відносний шлях до файлу
      */
     private function compileFile($fullFilePath, $compiledFilename)
     {
@@ -336,18 +336,18 @@ class CssConfig
             $this->initCssVariables();
         }
 
-        // Вычисляем директорию, для подключения ресурсов из css файла (background-image: url() etc.)
+        // Обчислюємо директорію для підключення ресурсів з css файлу (background-image: url() etc.)
         $subDir = trim(str_replace($this->rootDir, '', pathinfo($file, PATHINFO_DIRNAME)), "/\\");
         $subDir = dirname($subDir);
 
-        // Переназначаем переменные из файла настроек шаблона
+        // Перепризначаємо змінні з файлу налаштувань шаблону
         $var = trim(preg_replace('~^.+?\s*:\s*var\((.+)?\).*$~', '$1', $cssLine));
 
         if (isset($this->cssVariables[trim($var)])) {
             $cssLine = str_replace("var({$var})", $this->cssVariables[trim($var)], $cssLine);
         }
 
-        // Перебиваем в файле все относительные пути
+        // Перебиваємо у файлі всі відносні шляхи
         if (str_contains($cssLine, 'url') && str_contains($cssLine, '..')) {
             $cssLine = strtr($cssLine, ['../' => '../../' . $subDir . '/']);
         }
@@ -383,12 +383,12 @@ class CssConfig
     /**
      * @param $content
      * @param $file
-     * Метод сохраняет скомпилированный css в кеш
+     * Метод зберігає скомпільований css у кеш
      */
     private function saveCompileFile($content, $file)
     {
         if (!empty($content)) {
-            // Сохраняем скомпилированный CSS
+            // Зберігаємо скомпільований CSS
             file_put_contents($file, $content);
         }
     }

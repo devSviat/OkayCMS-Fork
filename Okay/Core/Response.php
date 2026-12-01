@@ -96,8 +96,8 @@ class Response
     }
     
     /**
-     * Метод перенаправления на другой ресурс. При помощи функции exit()
-     * прекращает исполнение кода расположенного ниже вызова метода.
+     * Метод перенаправлення на інший ресурс. За допомогою функції exit()
+     * припиняє виконання коду, розташованого нижче за виклик методу.
      *
      * @param string $resource
      * @param int $responseCode
@@ -168,10 +168,10 @@ class Response
     }
     
     /**
-     * В отличие от метода sendContent(), этот метод непосредственно сейчас отправляет данные.
-     * Нужно обязательно до первого его вызова установить тип данных setContent(), и вызвать sendHeaders()
+     * На відміну від методу sendContent(), цей метод безпосередньо зараз відправляє дані.
+     * Обов'язково до першого його виклику потрібно встановити тип даних setContent() і викликати sendHeaders()
      *
-     * Пример:
+     * Приклад:
      * $response->setContentType(RESPONSE_XML);
      * $response->sendHeaders();
      * $response->sendStream('<xml>');
@@ -280,7 +280,7 @@ class Response
     {
         $lastModifiedUnix = $lastModify ? strtotime($lastModify) : time();
         
-        // Проверка модификации страницы
+        // Перевірка модифікації сторінки
         $lastModified = gmdate("D, d M Y H:i:s \G\M\T", $lastModifiedUnix);
         $ifModifiedSince = false;
         

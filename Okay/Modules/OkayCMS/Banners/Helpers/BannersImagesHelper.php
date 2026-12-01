@@ -205,13 +205,13 @@ class BannersImagesHelper
         $filter['page'] = max(1, $this->request->get('page', 'integer'));
         $filter['limit'] = 20;
 
-        // Текущий баннер
+        // Поточний банер
         $bannerId = $this->request->get('banner_id', 'integer');
         if ($bannerId && ($banner = $this->bannersEntity->get($bannerId))) {
             $filter['banner_id'] = $banner->id;
         }
 
-        // Текущий фильтр
+        // Поточний фільтр
         if ($f = $this->request->get('filter', 'string'))
         {
             if ($f == 'visible') {

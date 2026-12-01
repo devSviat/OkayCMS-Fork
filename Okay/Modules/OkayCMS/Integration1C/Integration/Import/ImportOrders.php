@@ -33,7 +33,7 @@ class ImportOrders extends AbstractImport
             $ordersStatuses[$s->status_1c] = $s;
         }
         
-        // Если никакой статус не отметили для новых, возьмем первый в списке
+        // Якщо жодного статусу не відмітили для нових, візьмемо перший у списку
         $ordersStatuses['new'] ??= reset($ordersStatuses);
         
         foreach ($xml->Документ as $xmlOrder) {
@@ -61,7 +61,7 @@ class ImportOrders extends AbstractImport
                 }
             }
 
-            // Выставляем id нужного статуса
+            // Виставляємо id потрібного статусу
             if ($toDelete === true) {
                 $order->status_id = $ordersStatuses['to_delete']->id;
             } elseif ($accepted === true) {
@@ -77,10 +77,10 @@ class ImportOrders extends AbstractImport
             }
 
             $purchases_ids = [];
-            // Товары
+            // Товари
             foreach ($xmlOrder->Товары->Товар as $xmlProduct) {
                 $purchase = null;
-                //  Id товара и варианта (если есть) по 1С
+                //  Id товару та варіанта (якщо є) за 1С
                 $product1cId = $variant1cId = '';
                 @[$product1cId, $variant1cId] = explode('#', (string)$xmlProduct->Ид);
                 if (empty($product1cId)) {
@@ -90,7 +90,7 @@ class ImportOrders extends AbstractImport
                     $variant1cId = '';
                 }
 
-                // Ищем товар
+                // Шукаємо товар
                 $select = $this->integration1C->queryFactory->newSelect();
                 $select->cols(['id'])
                     ->from('__products')
@@ -100,7 +100,7 @@ class ImportOrders extends AbstractImport
                 $productId = $this->integration1C->db->result('id');
 
                 $variantId = null;
-                // Если прилетел ID варианта из 1С, ищем вариант по нему
+                // Якщо прилетів ID варіанта з 1С, шукаємо варіант за ним
                 if ($variant1cId) {
                     $select = $this->integration1C->queryFactory->newSelect();
                     $select->cols(['id'])
@@ -111,7 +111,7 @@ class ImportOrders extends AbstractImport
                         ->bindValue('product_id', $productId);
                     $this->integration1C->db->query($select);
                     $variantId = $this->integration1C->db->result('id');
-                // или попробуем поискать по артикулу
+                // або спробуємо пошукати за артикулом
                 } elseif ($sku = (string)$xmlProduct->Артикул) {
                     $select = $this->integration1C->queryFactory->newSelect();
                     $select->cols(['id'])
@@ -126,7 +126,7 @@ class ImportOrders extends AbstractImport
 
                     $this->integration1C->db->query($select);
                     $variantId = $this->integration1C->db->result('id');
-                // последняя попытка, это если у товара всего один вариант, вероятнее всего он нужен
+                // остання спроба - якщо у товару всього один варіант, імовірніше за все він потрібен
                 } else {
                     $select = $this->integration1C->queryFactory->newSelect();
                     $select->cols(['id'])
@@ -175,7 +175,7 @@ class ImportOrders extends AbstractImport
                 }
             }
             
-            // Удалим покупки, которых нет в файле
+            // Видалимо покупки, яких немає у файлі
             foreach ($purchasesEntity->find(['order_id'=>intval($order->id)]) as $purchase) {
                 if (!in_array($purchase->id, $purchases_ids)) {
                     $purchasesEntity->delete($purchase->id);

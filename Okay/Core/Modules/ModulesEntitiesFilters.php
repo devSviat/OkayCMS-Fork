@@ -36,7 +36,7 @@ class ModulesEntitiesFilters
     }
 
     /**
-     * возвращает имя класса, в котором описан метод фильтра
+     * повертає ім'я класу, у якому описаний метод фільтра
      * @param $entityClassName
      * @param $filterName
      * @return mixed
@@ -47,7 +47,7 @@ class ModulesEntitiesFilters
     }
 
     /**
-     * возвращает имя метода, в котором описан фильтр
+     * повертає ім'я методу, у якому описаний фільтр
      * @param $entityClassName
      * @param $filterName
      * @return mixed

@@ -41,7 +41,7 @@ class AuthAdmin extends IndexAdmin
             return;
         }
 
-        /*Восстановление пароля администратора*/
+        /*Відновлення пароля адміністратора*/
         $recoveryEmail = $this->request->get('recovery_email');
         $recoveryEmail = is_string($recoveryEmail) ? $recoveryEmail : '';
         if ($this->request->get("ajax_recovery")) {
@@ -160,7 +160,7 @@ class AuthAdmin extends IndexAdmin
             }
 
         } elseif ($this->request->method('post')) {
-            /*Авторизация в админ.панель*/
+            /*Авторизація в адмін.панель*/
             // Масив у POST (`login[]=`) інакше давав Warning у лог і «Array» у формі.
             $login = $this->request->post('login');
             $login = is_string($login) ? $login : '';
@@ -199,7 +199,7 @@ class AuthAdmin extends IndexAdmin
                         $response->redirectTo($this->request->getRootUrl() . '/backend/index.php?controller=AuthAdmin');
                     }
 
-                    /*Входим в админку*/
+                    /*Входимо в адмінку*/
                     if (!$managerSessions->signIn($manager)) {
                         $this->design->assign('login', $login);
                         $this->design->assign('error_message', 'session_failed');

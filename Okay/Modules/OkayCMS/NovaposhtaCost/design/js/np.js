@@ -132,7 +132,7 @@ $( ".fn_delivery_novaposhta input.city_novaposhta" ).devbridgeAutocomplete({
     }
 });
 
-// Автокомплит адреса в корзине из справочника Новой Почты
+// Автокомпліт адреси в кошику зі довідника Нової Пошти
 let streetAutocomplete = false;
 $( ".fn_delivery_novaposhta input.city_novaposhta_for_door" ).devbridgeAutocomplete({
     serviceUrl: okay.router['OkayCMS_NovaposhtaCost_find_city_for_door'],
@@ -147,7 +147,7 @@ $( ".fn_delivery_novaposhta input.city_novaposhta_for_door" ).devbridgeAutocompl
         delivery_block.find('input[name=novaposhta_region_name]').val(suggestion.region);
 
         npCityChosen(delivery_block.find("input.city_novaposhta_for_door"));
-       // if (suggestion.streets_availability) { Новая Почта перестала присылать корректный параметр у некоторых городов
+       // if (suggestion.streets_availability) { Нова Пошта перестала присилати коректний параметр у деяких міст
         if (true) {
             $(".fn_delivery_novaposhta input.fn_street").devbridgeAutocomplete({
                 serviceUrl: okay.router['OkayCMS_NovaposhtaCost_find_street'] + "?city_ref=" + suggestion.ref,

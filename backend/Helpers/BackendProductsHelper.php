@@ -87,7 +87,7 @@ class BackendProductsHelper
         $product = $this->productsEntity->get((int) $id);
 
         if (empty($product->id)) {
-            // Сразу активен
+            // Одразу активний
             $product = new \stdClass();
             $product->visible = 1;
         }
@@ -190,7 +190,7 @@ class BackendProductsHelper
 
     public function updateImages($product, $images, $droppedImages)
     {
-        // Удаление изображений
+        // Видалення зображень
         $currentImages = $this->imagesEntity->find(['product_id'=>$product->id]);
         foreach ($currentImages as $image) {
             if (!in_array($image->id, $images)) {
@@ -198,7 +198,7 @@ class BackendProductsHelper
             }
         }
 
-        // Порядок изображений
+        // Порядок зображень
         if ($images) {
             $i=0;
             foreach ($images as $id) {
@@ -207,7 +207,7 @@ class BackendProductsHelper
             }
         }
 
-        // Загрузка изображений drag-n-drop файлов
+        // Завантаження зображень drag-n-drop файлів
         if (!empty($droppedImages)) {
             foreach (array_keys($droppedImages['name']) as $key) {
                 if ($filename = $this->imageCore->uploadImage($droppedImages['tmp_name'][$key], $droppedImages['name'][$key])) {
@@ -229,7 +229,7 @@ class BackendProductsHelper
 
     public function updateSpecialImages($product, $specialImages, $specDroppedImages)
     {
-        // Удаление изображений
+        // Видалення зображень
         $currentSpecialImages = $this->specialImagesEntity->find();
         if (!empty($currentSpecialImages)) {
             foreach ($currentSpecialImages as $image) {
@@ -239,7 +239,7 @@ class BackendProductsHelper
             }
         }
         
-        // Загрузка изображений из интернета и drag-n-drop файлов
+        // Завантаження зображень з інтернету та drag-n-drop файлів
         if (!empty($specDroppedImages)) {
             foreach (array_keys($specDroppedImages['name']) as $key) {
                 $specialImagesFilename = $this->imageCore->uploadImage(
@@ -256,7 +256,7 @@ class BackendProductsHelper
             }
         }
 
-        // Порядок промо изображений
+        // Порядок промо зображень
         if (!empty($specialImages)) {
             $i=0;
             foreach ($specialImages as $id) {
@@ -361,7 +361,7 @@ class BackendProductsHelper
             $filter['without_category'] = 1;
         }
 
-        // Бренды
+        // Бренди
         $brandId = $this->request->get('brand_id', 'integer');
         if($brandId && $brand = $this->brandsEntity->get($brandId)) {
             $filter['brand_id'] = $brand->id;
@@ -373,7 +373,7 @@ class BackendProductsHelper
             $filter['features'] = $features;
         }
 
-        // Фильтр по товарам
+        // Фільтр за товарами
         if($f = $this->request->get('filter', 'string')) {
             if($f == 'featured') {
                 $filter['featured'] = 1;
@@ -440,13 +440,13 @@ class BackendProductsHelper
 
     public function moveToPage($ids, $filter)
     {
-        /*Переместить на страницу*/
+        /*Перемістити на сторінку*/
         $targetPage = $this->request->post('target_page', 'integer');
 
-        // Сразу потом откроем эту страницу
+        // Одразу потім відкриємо цю сторінку
         $filter['page'] = $targetPage;
 
-        // До какого товара перемещать
+        // До якого товару переміщувати
         $limit = $filter['limit']*($targetPage-1);
         if($targetPage > $this->request->get('page', 'integer')) {
             $limit += count($ids)-1;
@@ -461,7 +461,7 @@ class BackendProductsHelper
         $targetProduct = array_pop($tmp);
         $targetPosition = $targetProduct->position;
 
-        // Если вылезли за последний товар - берем позицию последнего товара в качестве цели перемещения
+        // Якщо вийшли за останній товар - беремо позицію останнього товару як ціль переміщення
         if ($targetPage > $this->request->get('page', 'integer') && !$targetPosition) {
 
             $select = $this->queryFactory->newSelect();
@@ -508,10 +508,10 @@ class BackendProductsHelper
 
     public function actionAddSecondCategories($ids)
     {
-        /* Добавить категорию */
+        /* Додати категорію */
         $categoryId = $this->request->post('target_second_category');
         
-        // Подсчитываем кол-во категорий каждого товара, чтобы знать какой position ставить новым категориям
+        // Підраховуємо кількість категорій кожного товару, щоб знати який position ставити новим категоріям
         $productsCategoriesNum = [];
         foreach ($this->categoriesEntity->getProductCategories($ids) as $pc) {
             $productsCategoriesNum[$pc->product_id] ??= 0;
@@ -527,7 +527,7 @@ class BackendProductsHelper
 
     public function actionMoveToCategory($ids)
     {
-        /*Переместить в категорию*/
+        /*Перемістити в категорію*/
         $categoryId = $this->request->post('target_category', 'integer');
         $filter['page'] = 1;
         $category = $this->categoriesEntity->get($categoryId);
@@ -625,7 +625,7 @@ class BackendProductsHelper
         }
 
         if (!empty($products)) {
-            // Товары
+            // Товари
             $productsIds = array_keys($products);
             foreach($products as $product) {
                 $product->variants   = [];

@@ -179,7 +179,7 @@ class BackendFeaturesValuesHelper
         $featuresValuesFilter['page'] = max(1, $this->request->get('page', 'integer'));
         $featureValuesCount = $this->featuresValuesEntity->count($featuresValuesFilter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if($this->request->get('page') == 'all') {
             $featuresValuesFilter['limit'] = $featureValuesCount;
         }
@@ -207,7 +207,7 @@ class BackendFeaturesValuesHelper
     {
         $feature_values_count = $this->featuresValuesEntity->count($featuresValuesFilter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         if($this->request->get('page') == 'all') {
             $featuresValuesFilter['limit'] = $feature_values_count;
         }
@@ -238,7 +238,7 @@ class BackendFeaturesValuesHelper
         $unionSecondValue = $this->featuresValuesEntity->get((int) $unionSecondValueId);
 
         if ($unionMainValue && $unionSecondValue && $unionMainValue->id != $unionSecondValue->id) {
-            // Получим id товаров для которых уже есть занчение, которое мы объединяем
+            // Отримаємо id товарів, для яких вже є значення, яке ми об'єднуємо
             $select = $this->queryFactory->newSelect();
             $productsIds = $select->from('__products_features_values')
                 ->cols(['product_id'])

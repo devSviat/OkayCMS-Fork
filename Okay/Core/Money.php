@@ -72,7 +72,7 @@ class Money
             if ($currencyId !== null) {
                 $currency = $currenciesEntity->get((int) $currencyId);
                 self::$currencies[$currency->id] = $currency;
-            } elseif (isset($_SESSION['currency_id'])) { // todo работа со storage
+            } elseif (isset($_SESSION['currency_id'])) { // todo робота зі storage
                 $currency = self::$currentCurrency = $currenciesEntity->get((int)$_SESSION['currency_id']);
             } else {
                 $currency = self::$currentCurrency = current($currenciesEntity->find(['enabled' => 1]));
@@ -97,7 +97,7 @@ class Money
     {
         $result = $price;
         if (!empty($currency)) {
-            // Умножим на курс валюты
+            // Помножимо на курс валюти
             if ($revers === true) {
                 $result = $result*$currency->rate_to/$currency->rate_from;
             } else {
@@ -109,7 +109,7 @@ class Money
     
     private function formatPrice($price, $currency, $format = true, ?int $precision = null) : string
     {
-        // Точность отображения, знаков после запятой
+        // Точність відображення, знаків після коми
         if (is_null($precision)) {
             if (!empty($currency)) {
                 $precision = $currency->cents ?? 2;
@@ -118,7 +118,7 @@ class Money
             }
         }
         
-        // Форматирование цены
+        // Форматування ціни
         if ($format) {
             $result = number_format($price, $precision, $this->decimalsPoint, $this->thousandsSeparator);
         } else {

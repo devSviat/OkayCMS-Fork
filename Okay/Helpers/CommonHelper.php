@@ -140,7 +140,7 @@ class CommonHelper
         /** @var SubscribesEntity $subscribesEntity */
         $subscribesEntity = $this->entityFactory->get(SubscribesEntity::class);
 
-        /*Валидация данных клиента*/
+        /*Валідація даних клієнта*/
         if ($error = $this->validateHelper->getSubscribeValidateError($subscribe)) {
             $this->design->assign('subscribe_error', $error, true);
             return false;

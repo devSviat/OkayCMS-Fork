@@ -726,7 +726,7 @@ class EpitsentrAdapter extends AbstractPresetAdapter
             ],
         ];
 
-        // Штрих код (SKU)
+        // Штрих-код (SKU)
         if (!empty($product->sku)) {
             $result[] = [
                 'tag' => 'param',

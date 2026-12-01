@@ -42,7 +42,7 @@ class FeaturesAliasesEntity extends Entity
             $alias['variable'] = strtolower(preg_replace("/[^0-9a-z]+/ui", '', $alias['variable']));
         }
 
-        // Если есть склонение с такой переменной, добавляем к ней число
+        // Якщо є відмінювання з такою змінною, додаємо до неї число
         while ($this->get((string)$alias['variable'])) {
             if (preg_match('/(.+)_([0-9]+)$/', $alias['variable'], $parts)) {
                 $alias['variable'] = $parts[1].'_'.($parts[2]+1);

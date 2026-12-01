@@ -14,7 +14,7 @@ class CurrencyAdmin extends IndexAdmin
         BackendCurrenciesHelper  $backendCurrenciesHelper,
         BackendCurrenciesRequest $currenciesRequest
     ){
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             $currencies = $currenciesRequest->postCurrencies();
             $currencies = $backendCurrenciesHelper->prepareUpdateCurrencies($currencies);
@@ -29,7 +29,7 @@ class CurrencyAdmin extends IndexAdmin
             $backendCurrenciesHelper->recalculateCurrencies($currencies);
             $backendCurrenciesHelper->sortCurrencies($currencies);
             
-            // Действия с выбранными
+            // Дії з вибраними
             $action = $currenciesRequest->postAction();
             $id     = $currenciesRequest->postactionId();
             if (!empty($action) && !empty($id)) {

@@ -29,11 +29,11 @@ class NPCalcHelper
     }
 
     /**
-     * Калькулятор стоимости доставки Новой Почты
-     * @param string $cityRef id города Новой Почты
-     * @param bool $redelivery наложенный платеж
-     * @param NPCalcVO $calcVO - данные о заказе
-     * @param string $serviceType - тип доставки (до двери, до склада...)
+     * Калькулятор вартості доставки Нової Пошти
+     * @param string $cityRef id міста Нової Пошти
+     * @param bool $redelivery накладений платіж
+     * @param NPCalcVO $calcVO - дані про замовлення
+     * @param string $serviceType - тип доставки (до дверей, до складу...)
      * @return int|null
      * @throws \Exception
      */
@@ -68,7 +68,7 @@ class NPCalcHelper
             ]);
         }
 
-        /* Если в настройках выбрано "оценочная стоимость" */
+        /* Якщо в налаштуваннях обрано "оценочная стоимость" */
         if ($this->settings->get('newpost_use_assessed_value')) {
             $cost = $this->money->convert($calcVO->getTotalPrice(), $npCurrency->id, false);
             $methodProperties = array_merge($methodProperties, [
@@ -76,7 +76,7 @@ class NPCalcHelper
             ]);
         }
 
-        /* Если выбрали наложенный платеж */
+        /* Якщо обрали накладений платіж */
         if ($redelivery) {
             $redeliveryAmount = $this->money->convert($calcVO->getTotalPrice(), $npCurrency->id, false);
 
@@ -104,9 +104,9 @@ class NPCalcHelper
     }
 
     /**
-     * Калькулятор срока доставки
-     * @param string $cityRef id города Новой Почты
-     * @param string $serviceType - тип доставки (до двери, до склада...)
+     * Калькулятор терміну доставки
+     * @param string $cityRef id міста Нової Пошти
+     * @param string $serviceType - тип доставки (до дверей, до складу...)
      * @return int|null
      */
     public function calcTerm(string $cityRef, string $serviceType): ?int
@@ -129,7 +129,7 @@ class NPCalcHelper
         if (!empty($response->success)) {
             $term = strtotime($response->data[0]->DeliveryDate->date);
 
-            //От НП приходит дата доставки, рассчитываем сколько это дней от сегодня
+            //Від НП приходить дата доставки, розраховуємо, скільки це днів від сьогодні
             return (int)ceil(($term - time()) / 86400);
         }
 
