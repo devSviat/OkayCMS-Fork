@@ -103,51 +103,40 @@
 {/if}
 
 {* Visited info *}
+{* Колір статусу несе крапка, а не текст: світлі кольори як текст на білому не читаються *}
 <div class="boxed wrap_view_info">
     <div class="view_info_dates">
-        <div class="view_info_dates__title">{$btr->orders_date_filter_list_orders|escape}:</div>
-        <div class="view_info_dates__text">
-            {$btr->orders_date_filter_list_orders_from|escape}
-            {if $from_date}
-                {$from_date|date}
-            {else}
-                {$orders_from_date|date}
-            {/if}
-            {$btr->orders_date_filter_list_orders_to|escape}
-            {if $to_date}
-                {$to_date|date}
-            {else}
-                {$orders_to_date|date}
-            {/if}
-        </div>
+        {$btr->orders_date_filter_list_orders|escape}
+        {$btr->orders_date_filter_list_orders_from|escape}
+        <b>{if $from_date}{$from_date|date}{else}{$orders_from_date|date}{/if}</b>
+        {$btr->orders_date_filter_list_orders_to|escape}
+        <b>{if $to_date}{$to_date|date}{else}{$orders_to_date|date}{/if}</b>
         {if $from_date || $to_date}
-            <button class="fn_reset_date_filter btn btn-secondary" type="button">{$btr->orders_date_filter_list_orders_reset|escape}</button>
+            <button class="fn_reset_date_filter btn_reset_dates" type="button">{$btr->orders_date_filter_list_orders_reset|escape}</button>
         {/if}
     </div>
-    <div class="view_info_visited">
-        
-
-        {foreach $all_status as $s}
-            {if isset($count_orders_by_statuses[$s->id])}
-                {$ordersCount = $count_orders_by_statuses[$s->id]}
-                <div class="view_info_visited__item">
-                    <div class="view_info_visited__inner">
-                        <div class="view_info_visited__left">
-                            <a href="{url status=$s->id}" class="view_info_visited__status" style="color: #{$s->color|escape};">{$s->name|escape}</a>
-                            <div class="view_info_visited__percent">{round($ordersCount->count / $count_orders_for_statuses * 100, 1)}%</div>
-                        </div>
-                        <div class="view_info_visited__right">
-                            {if $ordersCount->count >= 1000}
-                                <div class="view_info_visited__count hint-bottom-middle-t-info-s-small-mobile hint-anim" data-hint="{$ordersCount->count|compact_number:true|escape}">{$ordersCount->count|compact_number|escape}</div>
-                            {else}
-                                <div class="view_info_visited__count">{$ordersCount->count|escape}</div>
-                            {/if}
-                        </div>
-                    </div>
-                </div>
-            {/if}
-        {/foreach}
-    </div>
+    {if $count_orders_for_statuses > 0}
+        {* Клас view_info_visited__status — точка входу для модулів (OrdersExport дописує до посилань бренд) *}
+        <nav class="status_chips" aria-label="{$btr->general_all_status|escape}">
+            <a href="{url status=null page=null}" class="status_chip view_info_visited__status{if $count_orders_for_statuses >= 1000} hint-bottom-middle-t-info-s-small-mobile hint-anim{/if}{if !$status_id} status_chip--active{/if}"{if !$status_id} aria-current="true"{/if}
+               {if $count_orders_for_statuses >= 1000}data-hint="{$count_orders_for_statuses|compact_number:true|escape}"{/if}>
+                <span class="status_chip__name">{$btr->general_all_status|escape}</span>
+                <span class="status_chip__count">{$count_orders_for_statuses|compact_number|escape}</span>
+            </a>
+            {foreach $all_status as $s}
+                {if isset($count_orders_by_statuses[$s->id])}
+                    {$statusCount = $count_orders_by_statuses[$s->id]->count}
+                    {$statusShare = $statusCount / $count_orders_for_statuses * 100}
+                    <a href="{url status=$s->id page=null}" class="status_chip view_info_visited__status hint-bottom-middle-t-info-s-small-mobile hint-anim{if $status_id == $s->id} status_chip--active{/if}"{if $status_id == $s->id} aria-current="true"{/if}
+                       data-hint="{$statusCount|compact_number:true|escape} · {if $statusShare < 0.05}&lt;0{$settings->decimals_point|escape}1{else}{round($statusShare, 1)|replace:'.':$settings->decimals_point|escape}{/if}%">
+                        <span class="status_chip__dot"{if $s->color} style="background-color: #{$s->color|escape};"{/if}></span>
+                        <span class="status_chip__name">{$s->name|escape}</span>
+                        <span class="status_chip__count">{$statusCount|compact_number|escape}</span>
+                    </a>
+                {/if}
+            {/foreach}
+        </nav>
+    {/if}
 </div>
 
 <div class="boxed fn_toggle_wrap">
