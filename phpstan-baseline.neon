@@ -3205,12 +3205,6 @@ parameters:
 			path: backend/ajax/export_orders.php
 
 		-
-			message: '#^Variable \$request might not be defined\.$#'
-			identifier: variable.undefined
-			count: 5
-			path: backend/ajax/export_orders.php
-
-		-
 			message: '#^If condition is always true\.$#'
 			identifier: if.alwaysTrue
 			count: 1

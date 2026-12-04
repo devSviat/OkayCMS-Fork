@@ -139,7 +139,8 @@ class BrandController extends AbstractController
                 $currentPage,
                 $productsFilter['other_filter'] ?? [],
                 $metaArray['features_values'] ?? [],
-                [])
+                [],
+                (int)$this->design->getVar('total_products_num'))
             ) {
                 case ROBOTS_NOINDEX_FOLLOW:
                     $this->design->assign('noindex_follow', true);

@@ -105,6 +105,12 @@ $plugins = [
     Plugins\Plural::class => [
         'class' => Plugins\Plural::class,
     ],
+    Plugins\CompactNumber::class => [
+        'class' => Plugins\CompactNumber::class,
+        'arguments' => [
+            new SR(Settings::class),
+        ],
+    ],
     Plugins\Url::class => [
         'class' => Plugins\Url::class,
         'arguments' => [
