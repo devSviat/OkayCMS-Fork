@@ -46,7 +46,8 @@ class CategoryBrandMinProductsTest extends TestCase
 
         return [
             'поріг вимкнено, 1 товар' => [0, 1, ROBOTS_INDEX_FOLLOW],
-            'поріг вимкнено, 0 товарів' => [0, 0, ROBOTS_INDEX_FOLLOW],
+            // Порожній лістинг закритий незалежно від порогу (EmptyCatalogListingTest).
+            'поріг вимкнено, 0 товарів' => [0, 0, ROBOTS_NOINDEX_FOLLOW],
             'поріг 2, 1 товар' => [2, 1, ROBOTS_NOINDEX_FOLLOW],
             'поріг 2, 0 товарів' => [2, 0, ROBOTS_NOINDEX_FOLLOW],
             'поріг 2, 2 товари' => [2, 2, ROBOTS_INDEX_FOLLOW],

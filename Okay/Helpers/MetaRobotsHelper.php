@@ -157,9 +157,9 @@ class MetaRobotsHelper
      * @param array $otherFilter одновимірний масив, що містить значення ['discounted', 'featured'...]
      * @param array $featuresFilter
      * @param array $brandsFilter
-     * @param int|null $productsCount товарів у лістингу сторінки; з ним фільтр за одним брендом без інших
-     *                                фільтрів, де товарів менше за getCategoryBrandMinProducts(), отримує
-     *                                щонайменше noindex,follow. null — без цієї перевірки
+     * @param int|null $productsCount товарів у лістингу сторінки; з ним порожній лістинг і фільтр за одним
+     *                                брендом без інших фільтрів, де товарів менше за getCategoryBrandMinProducts(),
+     *                                отримують щонайменше noindex,follow. null — без цієї перевірки
      * @return int
      * @throws Exception
      *
@@ -168,6 +168,11 @@ class MetaRobotsHelper
     public function getCatalogRobots($page, array $otherFilter, array $featuresFilter, array $brandsFilter, ?int $productsCount = null) : int
     {
         $robots = $this->catalogRobots($page, $otherFilter, $featuresFilter, $brandsFilter, $this->catalogBrand);
+
+        // Порожній лістинг — тонка сторінка; follow лишає роботу шлях до підкатегорій і меню.
+        if ($productsCount === 0) {
+            $robots = max($robots, ROBOTS_NOINDEX_FOLLOW);
+        }
 
         if ($productsCount !== null
             && count($brandsFilter) === 1
