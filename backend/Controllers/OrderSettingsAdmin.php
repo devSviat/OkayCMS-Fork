@@ -20,7 +20,7 @@ class OrderSettingsAdmin extends IndexAdmin
         BackendPostRedirectGet      $backendPostRedirectGet,
         BackendTranslations         $backendTranslations
     ){
-        /*Статусы заказов*/
+        /*Статуси замовлень*/
         if ($this->request->post('statuses')) {
             if ($positions = $orderSettingsRequest->postPositions()) {
                 $backendOrderSettingsHelper->sortStatusPositions($positions);
@@ -56,7 +56,7 @@ class OrderSettingsAdmin extends IndexAdmin
         }
         
 
-        /*Метки заказов*/
+        /*Мітки замовлень*/
         if ($this->request->post('labels')) {
             if ($positions = $orderSettingsRequest->postPositions()) {
                 $backendOrderSettingsHelper->sortLabelPositions($positions);

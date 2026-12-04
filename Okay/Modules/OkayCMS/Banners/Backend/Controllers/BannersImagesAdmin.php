@@ -27,19 +27,19 @@ class BannersImagesAdmin extends IndexAdmin
         $banners = $bannersEntity->find(); // todo
         $this->design->assign('banners', $banners);
 
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             // Сортировка
             $positions = $bannersImagesRequest->postPositions();
             $bannersImagesHelper->sortPositions($positions);
             
-            // Смена группы
+            // Зміна групи
             $imageBanners = $this->request->post('image_banners');
             foreach($imageBanners as $i=>$imageBanner) {
                 $bannersImagesEntity->update($i, ['banner_id'=>$imageBanner]);
             }
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $bannersImagesRequest->postCheck();
             switch ($bannersImagesRequest->postAction()) {
                 case 'enable': {

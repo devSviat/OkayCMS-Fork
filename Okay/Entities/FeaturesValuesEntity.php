@@ -125,7 +125,7 @@ class FeaturesValuesEntity extends Entity
         if ($joinFeatures) {
             $this->select->join('LEFT', '__features AS f', 'f.id=fv.feature_id');
         }
-        //$this->select->groupBy(['l.value']); // TODO: разобраться, вроде не нужная группировка
+        //$this->select->groupBy(['l.value']); // TODO: розібратися, схоже, непотрібне групування
         //$this->select->groupBy(['l.translit']);
 
         if ($joinProducts) {

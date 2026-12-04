@@ -9,7 +9,7 @@ trait order
 
     /**
      * @param string $order
-     * @param array $additionalData просто кастомный массив данных, который может понадобиться
+     * @param array $additionalData просто кастомний масив даних, який може знадобитися
      * @return $this
      */
     final public function order($order = null, array $additionalData = [])
@@ -18,7 +18,7 @@ trait order
 
         $orderFields = $this->autoOrder($order);
 
-        // Если не определили сортировку, тогда применим по умолчанию
+        // Якщо не визначили сортування, тоді застосуємо за замовчуванням
         if (empty($orderFields)) {
             $orderFields = $this->getDefaultOrderFields();
         }
@@ -32,18 +32,18 @@ trait order
             foreach ($orderFields as $k => $orderField) {
                 $orderFieldName = preg_replace('~^([\w\.\-]+)?.*$~', '$1', $orderField);
 
-                // Если алиас не задали ранее, добавим его сейчас
+                // Якщо аліас не задали раніше, додамо його зараз
                 if (!str_contains($orderFieldName, '.')) {
                     $tableAlias = $this->getTableAlias();
 
-                    // Если сортируют по полю, которое объявлено как мультиленговое, установим соответствующий алиас
+                    // Якщо сортують за полем, яке оголошене як мультимовне, встановимо відповідний аліас
                     if (in_array($orderFieldName, $langFields)) {
                         $tableAlias = $this->lang->getLangAlias(
                             $this->getTableAlias()
                         );
                     }
                     
-                    // добавляем алиас только если поле находится в списке $fields или $langFields сущности
+                    // додаємо аліас, лише якщо поле є у списку $fields або $langFields сутності
                     if (in_array($orderFieldName, $langFields) || in_array($orderFieldName, $fields)) {
                         $orderField = $tableAlias . '.' . $orderField;
                     }
@@ -61,7 +61,7 @@ trait order
     /**
      * @param string $order
      * @return array
-     * "Магическая" сортировка, если $order = 'field' или 'field_asc' или 'field_desc' то применяется сортировка по указанному полю в указанном направлении
+     * "Магічне" сортування: якщо $order = 'field' або 'field_asc' або 'field_desc', то застосовується сортування за вказаним полем у вказаному напрямку
      */
     private function autoOrder($order = null)
     {

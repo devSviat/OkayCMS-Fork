@@ -4,7 +4,7 @@
 namespace Okay\Core\Adapters\Resize;
 
 
-class Imagick extends AbstractResize // todo протестить адапрер Imagick
+class Imagick extends AbstractResize // todo протестувати адаптер Imagick
 {
 
     public function resize($srcFile, $dstFile, $maxW, $maxH, $setWatermark = false, $crop_params = [])
@@ -13,25 +13,25 @@ class Imagick extends AbstractResize // todo протестить адапрер
 
         $sharpen = 0.2;
 
-        // Читаем изображение
+        // Читаємо зображення
         if(!$thumb->readImage($srcFile)) {
             return false;
         }
 
-        // Размеры исходного изображения
+        // Розміри вихідного зображення
         $srcW = $thumb->getImageWidth();
         $srcH = $thumb->getImageHeight();
 
-        // Нужно ли обрезать?
+        // Чи потрібно обрізати?
         if ($setWatermark === false && ($srcH <= $maxH)) {
-            // Нет - просто скопируем файл
+            // Ні - просто скопіюємо файл
             if (!copy($srcFile, $dstFile)) {
                 return false;
             }
             return true;
         }
 
-        // Размеры превью при пропорциональном уменьшении
+        // Розміри прев'ю при пропорційному зменшенні
         [$dstW, $dstH] = $this->calcContainSize($srcW, $srcH, $maxW, $maxH);
 
         // Уменьшаем
@@ -40,7 +40,7 @@ class Imagick extends AbstractResize // todo протестить адапрер
         $watermarkX = 0;
         $watermarkY = 0;
         
-        // Устанавливаем водяной знак
+        // Встановлюємо водяний знак
         if ($setWatermark === true && !empty($this->watermark) && is_readable($this->watermark)) {
             $overlay = new \Imagick($this->watermark);
 
@@ -52,7 +52,7 @@ class Imagick extends AbstractResize // todo протестить адапрер
             $watermarkY = min(($dstH-$oheight)*$this->watermarkOffsetY/100, $dstH);
         }
 
-        // Анимированные gif требуют прохода по фреймам
+        // Анімовані gif потребують проходу по фреймах
         foreach ($thumb as $frame) {
             // Уменьшаем
             $frame->thumbnailImage($dstW, $dstH);
@@ -60,7 +60,7 @@ class Imagick extends AbstractResize // todo протестить адапрер
             /* Set the virtual canvas to correct size */
             $frame->setImagePage($dstW, $dstH, 0, 0);
 
-            // Наводим резкость
+            // Підвищуємо різкість
             $thumb->adaptiveSharpenImage($sharpen, $sharpen);
 
             if(isset($overlay) && is_object($overlay)) {
@@ -71,12 +71,12 @@ class Imagick extends AbstractResize // todo протестить адапрер
             }
         }
 
-        // Убираем комменты и т.п. из картинки
+        // Прибираємо коментарі тощо із зображення
         $thumb->stripImage();
         $thumb->setImageCompressionQuality($this->imageQuality);
         $thumb->setImageCompression($this->imageQuality);
 
-        // Записываем картинку
+        // Записуємо зображення
         if (!$thumb->writeImages($dstFile, true)) {
             return false;
         }

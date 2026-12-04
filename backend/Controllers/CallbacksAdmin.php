@@ -14,9 +14,9 @@ class CallbacksAdmin extends IndexAdmin
         BackendCallbacksRequest $callbacksRequest,
         BackendCallbacksHelper  $backendCallbacksHelper
     ){
-        // Обработка действий
+        // Обробка дій
         if($this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $callbacksRequest->postCheck();
             switch($callbacksRequest->postAction()) {
                 case 'delete': {

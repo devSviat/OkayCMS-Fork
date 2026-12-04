@@ -188,7 +188,7 @@ class IndexAdmin
         $this->design->assign("currency", $currenciesEntity->getMainCurrency());
         $backendMainHelper->evensCounters();
         
-        // Язык
+        // Мова
         $languagesList = $languagesEntity->mappedBy('id')->find();
         $design->assign('languages', $languagesList);
         
@@ -231,7 +231,7 @@ class IndexAdmin
             $this->design->assign('message_error', $messageError);
         }
 
-        // Запоминаем логин менеджера для работы темы под админом
+        // Запам'ятовуємо логін менеджера для роботи теми під адміном
         if (!empty($this->manager->login)) {
             setcookie('admin_login', $this->manager->login, [
                 'expires'  => time() + 60 * 60 * 24 * 3,

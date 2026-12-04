@@ -1,6 +1,6 @@
 {$meta_title = $btr->license_text scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-7 col-md-7">
         <div class="wrap_heading">
@@ -11,7 +11,7 @@
     </div>
 </div>
 
-{*Текст лицензии*}
+{*Текст ліцензії*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="boxed fn_toggle_wrap min_height_335px">

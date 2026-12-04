@@ -75,9 +75,9 @@ class CommentsHelper implements GetListInterface
     }
 
     /**
-     * Метод возвращает комментарии для товаров или записей блога
+     * Метод повертає коментарі для товарів або записів блогу
      *
-     * Данный метод остаётся для обратной совместимости, но объявлен как deprecated, и будет удалён в будущих версиях
+     * Цей метод залишається для зворотної сумісності, але оголошений як deprecated і буде видалений у майбутніх версіях
      * 
      * @param string $objectType
      * @param int $objectId
@@ -134,7 +134,7 @@ class CommentsHelper implements GetListInterface
         /** @var CommentsEntity $commentsEntity */
         $commentsEntity = $this->entityFactory->get(CommentsEntity::class);
 
-        // Исключаем колонки, которые нам не нужны
+        // Виключаємо колонки, які нам не потрібні
         if (is_array($excludedFields) && !empty($excludedFields)) {
             $commentsEntity->cols(CommentsEntity::getDifferentFields($excludedFields));
         }
@@ -217,7 +217,7 @@ class CommentsHelper implements GetListInterface
                 /** @var CommentsEntity $commentsEntity */
                 $commentsEntity = $this->entityFactory->get(CommentsEntity::class);
 
-                // Создаем комментарий
+                // Створюємо коментар
                 $comment->object_id = $objectId;
                 $comment->type      = $objectType;
                 $comment->ip        = $_SERVER['REMOTE_ADDR'];
@@ -234,7 +234,7 @@ class CommentsHelper implements GetListInterface
                     $comment->approved = 1;
                 }
 
-                // Добавляем комментарий в базу
+                // Додаємо коментар у базу
                 $commentId = $commentsEntity->add($comment);
 
                 // Порожній id - запис не пройшов, а редирект нижче вів би на

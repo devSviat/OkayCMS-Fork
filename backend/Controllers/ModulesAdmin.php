@@ -20,7 +20,7 @@ class ModulesAdmin extends IndexAdmin
         ManagersEntity $managersEntity,
         Managers       $managersCore
     ) {
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             if (!empty($this->request->post('install_module'))) {
                 // Installer::install() кидає виняток, зокрема на вже встановленому
@@ -39,7 +39,7 @@ class ModulesAdmin extends IndexAdmin
                 }
             }
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $this->request->post('check');
             if (is_array($ids)) {
                 switch ($this->request->post('action')) {

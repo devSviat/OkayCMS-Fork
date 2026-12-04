@@ -40,12 +40,12 @@ class ImagesEntity extends Entity
                 
                 parent::delete($id);
                 
-                // Если это изображение не используется у других товаров, удалим и файлы
+                // Якщо це зображення не використовується в інших товарів, видалимо і файли
                 if ($this->count(['filename' => $filename]) == 0) {
                     $file = pathinfo($filename, PATHINFO_FILENAME);
                     $ext = pathinfo($filename, PATHINFO_EXTENSION);
 
-                    // Удалить все ресайзы
+                    // Видалити всі ресайзи
                     $resizedImages = glob($this->config->root_dir . $this->config->resized_images_dir . $file . '.*x*.' . $ext);
                     if(is_array($resizedImages)) {
                         foreach ($resizedImages as $f) {

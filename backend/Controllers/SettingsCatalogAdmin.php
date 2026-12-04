@@ -11,7 +11,7 @@ use Okay\Admin\Requests\BackendSettingsRequest;
 
 class SettingsCatalogAdmin extends IndexAdmin
 {
-    /*Настройки каталога*/
+    /*Налаштування каталогу*/
     public function fetch(
         BackendSettingsHelper $backendSettingsCatalogHelper,
         BackendManagersHelper $backendManagersHelper,

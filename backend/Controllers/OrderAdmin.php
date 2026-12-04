@@ -36,7 +36,7 @@ class OrderAdmin extends IndexAdmin
         DiscountsEntity           $discountsEntity
     ) {
         
-        /*Прием информации о заказе*/
+        /*Приймання інформації про замовлення*/
         if ($this->request->method('post')) {
             
             $order = $ordersRequest->postOrder();
@@ -55,7 +55,7 @@ class OrderAdmin extends IndexAdmin
                 $orderLabels = [];
             }
 
-            // Установим отметку "доставка оплачивается отдельно"
+            // Встановимо позначку "доставка оплачується окремо"
             if ($order->delivery_id) {
                 $deliverySeparatePayment = (array)$deliveriesEntity->cols(['separate_payment'])->get((int)$order->delivery_id);
                 $order->separate_delivery = $deliverySeparatePayment['separate_payment'];
@@ -64,7 +64,7 @@ class OrderAdmin extends IndexAdmin
             if (empty($purchases)) {
                 $this->design->assign('message_error', 'empty_purchase');
             } else {
-                /*Добавление/Обновление заказа*/
+                /*Додавання/Оновлення замовлення*/
                 if (empty($order->id)) {
                     $preparedOrder = $backendOrdersHelper->prepareAdd($order);
                     $order->id  = $backendOrdersHelper->add($preparedOrder);
@@ -83,7 +83,7 @@ class OrderAdmin extends IndexAdmin
                     $orderDiscounts = $ordersRequest->postOrderDiscounts();
                     $purchasesDiscounts = $ordersRequest->postPurchasesDiscounts();
 
-                    /*Работа с покупками заказа*/
+                    /*Робота з покупками замовлення*/
                     foreach ($purchases as $i => $purchase) {
                         $purchaseDiscounts = $purchasesDiscounts[$i] ?? [];
                         if (!empty($purchase->id)) {
@@ -97,7 +97,7 @@ class OrderAdmin extends IndexAdmin
                         }
                         $postedPurchasesIds[] = $purchase->id;
 
-                        // Обновляем скидки товаров
+                        // Оновлюємо знижки товарів
                         if ($purchase->id && !empty($purchaseDiscounts)) {
                             foreach ($purchaseDiscounts as $discount) {
                                 if (!empty($discount->id)) {
@@ -112,10 +112,10 @@ class OrderAdmin extends IndexAdmin
                         }
                     }
 
-                    // Удалить непереданные товары
+                    // Видалити не передані товари
                     $backendOrdersHelper->deletePurchases($order, $postedPurchasesIds ?? []);
 
-                    // Обновляем скидки заказа
+                    // Оновлюємо знижки замовлення
                     foreach ($orderDiscounts as $discount) {
                         if (!empty($discount->id)) {
                             $preparedDiscount = $backendOrdersHelper->prepareUpdateOrderDiscount($discount, $order);
@@ -127,25 +127,25 @@ class OrderAdmin extends IndexAdmin
                         $postedDiscountIds[] = $discount->id;
                     }
 
-                    // Удаляем непереданные скидки
+                    // Видаляємо не передані знижки
                     $backendOrdersHelper->deleteDiscounts($postedDiscountIds ?? [], $order->id);
 
-                    // Обновим позиции скидок
+                    // Оновимо позиції знижок
                     $positions = $ordersRequest->postDiscountPositions();
                     [$ids, $positions] = $backendOrdersHelper->sortDiscountPositions($positions);
                     $backendOrdersHelper->updateDiscountPositions($ids, $positions);
 
-                    // Обновим статус заказа
+                    // Оновимо статус замовлення
                     $newStatusId = $this->request->post('status_id', 'integer');
                     if (!$backendOrdersHelper->updateOrderStatus($order, $newStatusId)) {
                         $this->design->assign('message_error', 'error_closing');
                     }
 
-                    // Обновим итоговую стоимость заказа
+                    // Оновимо підсумкову вартість замовлення
                     $ordersEntity->updateTotalPrice($order->id);
                     $order = $backendOrdersHelper->findOrder($order->id);
 
-                    // Отправляем письмо пользователю
+                    // Надсилаємо листа користувачу
                     if ($this->request->post('notify_user')) {
                         $notify->emailOrderUser($order->id);
                     }
@@ -153,7 +153,7 @@ class OrderAdmin extends IndexAdmin
 
                 $backendOrderHistoryHelper->updateHistory($orderBeforeUpdate, $order, $purchasesBeforeUpdate, $discountsBeforeUpdate);
 
-                // По умолчанию метод ничего не делает, но через него можно зацепиться модулем
+                // За замовчуванням метод нічого не робить, але через нього можна зачепитися модулем
                 $backendOrdersHelper->executeCustomPost($order);
             }
 
@@ -170,7 +170,7 @@ class OrderAdmin extends IndexAdmin
             
         $order = $backendOrdersHelper->findOrder($this->request->get('id', 'integer'));
 
-        // Метки заказа
+        // Мітки замовлення
         $orderLabels = [];
         if (isset($order->id)) {
             $orderLabels = $orderLabelsEntity->mappedBy('id')->find(['order_id' => $order->id]);
@@ -185,14 +185,14 @@ class OrderAdmin extends IndexAdmin
                 }
                 $subtotal += $purchase->price * $purchase->amount;
             }
-            // Способ доставки
+            // Спосіб доставки
             $delivery = $backendOrdersHelper->findOrderDelivery($order);
             $this->design->assign('delivery', $delivery);
 
-            // Способ оплаты
+            // Спосіб оплати
             $paymentMethod = $backendOrdersHelper->findOrderPayment($order);
             if (!empty($paymentMethod)) {
-                // Валюта оплаты
+                // Валюта оплати
                 $paymentCurrency = $currenciesEntity->get(intval($paymentMethod->currency_id));
                 $this->design->assign('payment_currency', $paymentCurrency);
             }
@@ -216,19 +216,19 @@ class OrderAdmin extends IndexAdmin
             $this->design->assign('discounts', $discounts);
         }
 
-        // все статусы
+        // всі статуси
         $allStatuses = $orderStatusEntity->mappedBy('id')->find();
         $this->design->assign('all_status', $allStatuses);
 
-        // Все способы доставки
+        // Усі способи доставки
         $deliveries = $deliveriesEntity->find();
         $this->design->assign('deliveries', $deliveries);
         
-        // Все способы оплаты
+        // Усі способи оплати
         $paymentMethods = $paymentsEntity->find();
         $this->design->assign('payment_methods', $paymentMethods);
         
-        // Метки заказов
+        // Мітки замовлень
         $labels = $orderLabelsEntity->find();
         $this->design->assign('labels', $labels);
         

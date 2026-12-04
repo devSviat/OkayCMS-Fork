@@ -4,7 +4,7 @@
     {$meta_title = $btr->translation_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         {if !$translation->id}
@@ -27,7 +27,7 @@
     </div>
 {/if}
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -52,7 +52,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -82,7 +82,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input name=id type="hidden" value="{$translation->id}"/>
@@ -91,7 +91,7 @@
         <div class="col-lg-12 ">
             <div class="boxed">
                 <div class="row">
-                    {*Название элемента сайта*}
+                    {*Назва елемента сайту*}
                     <div class="col-lg-12 col-md-12">
                         <div class="heading_label">
 

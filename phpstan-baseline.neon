@@ -1657,7 +1657,7 @@ parameters:
 			path: Okay/Entities/FeaturesEntity.php
 
 		-
-			message: '#^PHPDoc tag @return has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 184 on line 6$#'
+			message: '#^PHPDoc tag @return has invalid value \(\)\: Unexpected token "\\n     ", expected type at offset 191 on line 6$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: Okay/Entities/FeaturesEntity.php
@@ -1671,14 +1671,14 @@ parameters:
 		-
 			message: '''
 				#^PHPDoc tag @var has invalid value \(\$categoryId
-				Добавление связки категории и свойства\)\: Unexpected token "\$categoryId", expected type at offset 39 on line 3$#
+				Додавання зв'язки категорії та властивості\)\: Unexpected token "\$categoryId", expected type at offset 39 on line 3$#
 			'''
 			identifier: phpDoc.parseError
 			count: 1
 			path: Okay/Entities/FeaturesEntity.php
 
 		-
-			message: '#^PHPDoc tag @var has invalid value \(\$featureId \- id свойства\)\: Unexpected token "\$featureId", expected type at offset 16 on line 2$#'
+			message: '#^PHPDoc tag @var has invalid value \(\$featureId \- id властивості\)\: Unexpected token "\$featureId", expected type at offset 16 on line 2$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: Okay/Entities/FeaturesEntity.php
@@ -2074,7 +2074,7 @@ parameters:
 			path: Okay/Helpers/MainHelper.php
 
 		-
-			message: '#^PHPDoc tag @param has invalid value \(string \[\$subItemsName \= subcategories\]\)\: Unexpected token "\[", expected variable at offset 184 on line 6$#'
+			message: '#^PHPDoc tag @param has invalid value \(string \[\$subItemsName \= subcategories\]\)\: Unexpected token "\[", expected variable at offset 188 on line 6$#'
 			identifier: phpDoc.parseError
 			count: 1
 			path: Okay/Helpers/MainHelper.php
@@ -3042,7 +3042,7 @@ parameters:
 		-
 			message: '''
 				#^PHPDoc tag @var has invalid value \(\$order
-				Метод заглушка, чтобы модули могли зацепиться\)\: Unexpected token "\$order", expected type at offset 16 on line 2$#
+				Метод\-заглушка, щоб модулі могли зачепитися\)\: Unexpected token "\$order", expected type at offset 16 on line 2$#
 			'''
 			identifier: phpDoc.parseError
 			count: 1

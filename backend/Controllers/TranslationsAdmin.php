@@ -22,14 +22,14 @@ class TranslationsAdmin extends IndexAdmin
         $lockedTheme = is_file('design/' . $frontTemplateConfig->getTheme() . '/locked');
         $this->design->assign('locked_theme', $lockedTheme);
 
-        // Обработка действий
+        // Обробка дій
         if (!$lockedTheme && $this->request->method('post')) {
-            // Действия с выбранными
+            // Дії з вибраними
             $ids = $this->request->post('check');
             if (is_array($ids)) {
                 switch($this->request->post('action')) {
                     case 'delete': {
-                        /*Удалить перевод*/
+                        /*Видалити переклад*/
                         $translationsEntity->delete($ids);
                         break;
                     }

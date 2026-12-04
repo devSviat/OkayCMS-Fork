@@ -103,7 +103,7 @@
                                                     </div>
                                                     <div class="purchase_detail__column_value">
                                                         <div class="purchase_detail__price purchase_detail__price--total">
-                                                            {*Итоговую стоимость выводим с активной доставки*}
+                                                            {*Підсумкову вартість виводимо з активної доставки*}
                                                             <span><span id="fn_cart_total_price">{$active_delivery->total_price_with_delivery|convert}</span> <span class="currency">{$currency->sign|escape}</span></span>
                                                         </div>
                                                     </div>

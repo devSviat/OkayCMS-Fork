@@ -1,6 +1,6 @@
 {$meta_title=$btr->stats_stats scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->stats_stats|escape}

@@ -21,7 +21,7 @@
                         {$btr->order_new|escape}
                     {/if}
                 </div>
-                {*Статус заказа*}
+                {*Статус замовлення*}
                 <div class="order_toolbar__status">
                     <select class="selectpicker form-control" name="status_id">
                         {foreach $all_status as $status_item}
@@ -37,7 +37,7 @@
                 <a data-hint="{$btr->order_print|escape}" href="{url view=print id=$order->id return=null}" target="_blank" title="{$btr->order_print|escape}" class="hint-bottom-middle-t-info-s-small-mobile  hint-anim ml-h print_block_icon order_toolbar__print">
                     {include file='svg_icon.tpl' svgId='print'}
                 </a>
-                {*Метки заказа*}
+                {*Мітки замовлення*}
                 <div class="box_btn_heading ml-h hidden-xs-down order_toolbar__markers">
                     <div class="add_order_marker form-control">
                         <span class="fn_ajax_label_wrapper">
@@ -98,7 +98,7 @@
         </div>
     {/if}
 
-    {*Вывод ошибок*}
+    {*Виведення помилок*}
     {if $message_error}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
@@ -117,7 +117,7 @@
                 </div>
             </div>
         </div>
-    {*Вывод успешных сообщений*}
+    {*Виведення успішних повідомлень*}
     {elseif $message_success}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
@@ -172,7 +172,7 @@
                     <div class="tab_container">
                         <div id="tab1" class="tab">
                             <div id="fn_purchase" class="okay_list">
-                                {*Шапка таблицы*}
+                                {*Шапка таблиці*}
                                 <div class="okay_list_head">
                                     <div class="okay_list_heading okay_list_photo">{$btr->general_photo|escape}</div>
                                     <div class="okay_list_heading okay_list_order_name">{$btr->order_name_option|escape} </div>
@@ -381,7 +381,7 @@
                 </div>
             </div>
 
-            {*Скидки к заказу*}
+            {*Знижки до замовлення*}
             <div class="boxed fn_toggle_wrap boxed-discound_flex">
                 <div class="heading_box heading_box--discound_flex">
                     <div class="pr-q">{$btr->order_discount_title|escape}</div>
@@ -406,7 +406,7 @@
                 </div>
             </div>
 
-            {*Информация по заказу*}
+            {*Інформація щодо замовлення*}
             <div class="boxed fn_toggle_wrap min_height_230px fn_step-3">
                 <div class="heading_box">
                     {$btr->order_parameters|escape}
@@ -507,7 +507,7 @@
             {/if}
         </div>
         {*right_column*}
-        {*Информация о заказчике/детали заказа*}
+        {*Інформація про замовника/деталі замовлення*}
         <div class="col-xl-4 break_1300_12">
             <div class="boxed fn_toggle_wrap min_height_230px fn_step-4">
                 <div class="heading_box">
@@ -662,13 +662,13 @@
 
 <script>
 $(function() {
-    // Удаление товара
+    // Видалення товару
     $(document).on( "click", "#fn_purchase .fn_remove_item", function() {
          $(this).closest(".fn_row").fadeOut(200, function() { $(this).remove(); });
          return false;
     });
 
-    // Отобразить список скидок
+    // Відобразити список знижок
     $(document).on('click','.fn_discounted_toggle',function(){
         $(this).find('.fn_icon_arrow').toggleClass('rotate_180');
         $(this).parents('.fn_row').find('.order_discounted_block').slideToggle(300);
@@ -716,7 +716,7 @@ $(function() {
         });
     });
 
-    // Добавление товара
+    // Додавання товару
     var new_purchase = $('#fn_purchase .fn_new_purchase').clone(true);
     $('#fn_purchase .fn_new_purchase').remove().removeAttr('class');
 
@@ -735,7 +735,7 @@ $(function() {
             new_item.find('.fn_new_product').html(suggestion.data.name);
             new_item.find('.fn_new_product').attr('href', 'index.php?controller=ProductAdmin&id='+suggestion.data.id);
 
-            // Добавляем варианты нового товара
+            // Додаємо варіанти нового товару
             var variants_select = new_item.find("select.fn_new_variant");
 
             for(var i in suggestion.data.variants) {
@@ -783,7 +783,7 @@ $(function() {
 
   });
 
-  // Изменение цены и макс количества при изменении варианта
+  // Зміна ціни та макс кількості при зміні варіанта
     function change_variant(element) {
         var price = element.find('option:selected').data('price');
         var amount = element.find('option:selected').data('amount');

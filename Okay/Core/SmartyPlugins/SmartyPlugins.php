@@ -229,7 +229,7 @@ $plugins = [
 
 $DI->bindServices($plugins);
 
-// Регистрируем все плагины
+// Реєструємо всі плагіни
 foreach ($plugins as $plugin) {
     $p = $DI->get($plugin['class']);
     $p->register($DI->get(Design::class), $DI->get(Module::class));

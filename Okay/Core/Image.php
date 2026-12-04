@@ -86,8 +86,8 @@ class Image
     }
 
     /**
-     * @param string $originalImgDirDirective название директивы конфига, которая содержит путь к директории оригиналов изображений
-     * @param string $resizedImgDirDirective название директивы конфига, которая содержит путь к директории нарезок изображений
+     * @param string $originalImgDirDirective назва директиви конфігу, яка містить шлях до директорії оригіналів зображень
+     * @param string $resizedImgDirDirective назва директиви конфігу, яка містить шлях до директорії нарізок зображень
      * @throws \Exception
      */
     public function addResizeObject($originalImgDirDirective, $resizedImgDirDirective)
@@ -102,8 +102,8 @@ class Image
     }
 
     /**
-     * Метод возвращает массив объектов ресайза. В виде ключа выступает название конечной директории ресайза,
-     * значение это массив с ключами original_dir и resized_dir, 
+     * Метод повертає масив об'єктів ресайзу. Як ключ виступає назва кінцевої директорії ресайзу,
+     * значення - це масив із ключами original_dir і resized_dir, 
      * 
      * @return array
      */
@@ -113,13 +113,13 @@ class Image
     }
     
     /**
-     * Создание превью изображения
+     * Створення прев'ю зображення
      *
-     * @param  string $filename файл с изображением (без пути к файлу)
-     * @param  string $imageSizes Возможные варианты ресайза, разделённые прямой чертой |
-     * @param  string $originalImagesDir путь к диретории оригиналов изображений
-     * @param  string $resizedImagesDir путь к диретории нарезок изображений
-     * @return string имя файла превью
+     * @param  string $filename файл із зображенням (без шляху до файлу)
+     * @param  string $imageSizes Можливі варіанти ресайзу, розділені прямою рискою |
+     * @param  string $originalImagesDir шлях до директорії оригіналів зображень
+     * @param  string $resizedImagesDir шлях до директорії нарізок зображень
+     * @return string ім'я файлу прев'ю
      * @throws \Exception
      */
     public function resize($filename, $imageSizes, $originalImagesDir = null, $resizedImagesDir = null)
@@ -153,9 +153,9 @@ class Image
         $previewDir   = $this->rootDir . $resizedImagesDir;
         $this->originalsDir = $originalImagesDir;
         
-        // Если файл удаленный (https?://), зальем его себе
+        // Якщо файл віддалений (https?://), завантажимо його собі
         if ($this->isRemoteSource($sourceFile)) {
-            // Имя оригинального файла
+            // Ім'я оригінального файлу
             if (!$originalFile = $this->downloadImage($sourceFile)) {
                 return ExtenderFacade::execute(__METHOD__, false, func_get_args());
             }
@@ -204,7 +204,7 @@ class Image
             return ExtenderFacade::execute(__METHOD__, $previewDir . $resizedFile, func_get_args());
         }
         
-        // Если в настройках выключена поддержка webp, но просят такое изображение - кадием 404
+        // Якщо в налаштуваннях вимкнено підтримку webp, але просять таке зображення - віддаємо 404
         if (!$this->settings->get('support_webp') && $pseudoWebp) {
             return ExtenderFacade::execute(__METHOD__, false, func_get_args());
         }
@@ -223,7 +223,7 @@ class Image
 
         $destination = $previewDir . $resizedFile;
         
-        // Если запросили псевдо webp, создаем еще дубль такого изображения в формате webp
+        // Якщо запитали псевдо webp, створюємо ще дубль такого зображення у форматі webp
         if ($pseudoWebp) {
             $source = $destination;
             $destination = $source . '.webp';
@@ -234,7 +234,7 @@ class Image
     }
 
     /**
-     * Метод формирует строку, по которой можно будет нарезать изображение
+     * Метод формує рядок, за яким можна буде нарізати зображення
      * 
      * @param $filename
      * @param int $width
@@ -313,7 +313,7 @@ class Image
     }
 
     /**
-     * Добавление параетров нарезки картинок по форматам ширины и высоты
+     * Додавання параметрів нарізки зображень за форматами ширини та висоти
      *
      * @param string  $filename
      * @param int     $width
@@ -348,7 +348,7 @@ class Image
     }
 
     /**
-     * Метод для скачивания изображенйи из удаленных ресурсов по ссылке
+     * Метод для завантаження зображень із віддалених ресурсів за посиланням
      *
      * @param string $filename
      * @return string|boolean
@@ -424,10 +424,10 @@ class Image
         return ExtenderFacade::execute(__METHOD__, false, func_get_args());
     }
 
-    /*Загрузка изображения*/
+    /*Завантаження зображення*/
     public function uploadImage($filename, $name, $originalDir = null)
     {
-        // Имя оригинального файла
+        // Ім'я оригінального файлу
         $name = preg_replace('~(.+)\.([0-9]*)x([0-9]*)(w)?\.([^.?]+)$~', '${1}.${5}', $name);
         $name = $this->correctFilename($name);
         $uploadedFile = $newName = pathinfo($name, PATHINFO_BASENAME);
@@ -471,20 +471,20 @@ class Image
         $this->productionDomain = $domain;
     }
 
-    /*Выборка параметров изображения для ресайза*/
+    /*Вибірка параметрів зображення для ресайзу*/
     private function getResizeParams($filename)
     {
-        // Определаяем параметры ресайза
+        // Визначаємо параметри ресайзу
         if (!preg_match('/(.+)\.([0-9]*)x([0-9]*)(w)?(\.(left|center|right)\.(top|center|bottom))?\.([^.]+)(\.webp)?$/', $filename, $matches)) {
             return false;
         }
 
-        $file = $matches[1];                 // имя запрашиваемого файла
-        $width = $matches[2];                // ширина будущего изображения
-        $height = $matches[3];               // высота будущего изображения
-        $set_watermark = $matches[4] == 'w'; // ставить ли водяной знак
-        $ext = $matches[8];                  // расширение файла
-        $pseudoWebp = !empty($matches[9]);   // признак что запрашивается webp, но оригинал в jpeg или png
+        $file = $matches[1];                 // ім'я запитуваного файлу
+        $width = $matches[2];                // ширина майбутнього зображення
+        $height = $matches[3];               // висота майбутнього зображення
+        $set_watermark = $matches[4] == 'w'; // чи ставити водяний знак
+        $ext = $matches[8];                  // розширення файлу
+        $pseudoWebp = !empty($matches[9]);   // ознака, що запитується webp, але оригінал у jpeg або png
         // crop params
         $crop_params = [];
         if (!empty($matches[5])) {
@@ -495,7 +495,7 @@ class Image
         return [$file.'.'.$ext, $width, $height, $set_watermark, $crop_params, $pseudoWebp];
     }
     
-    /*Транслит названия изображения*/
+    /*Транслітерація назви зображення*/
     public function correctFilename($filename) {
         $ru = explode('-', "А-а-Б-б-В-в-Ґ-ґ-Г-г-Д-д-Е-е-Ё-ё-Є-є-Ж-ж-З-з-И-и-І-і-Ї-ї-Й-й-К-к-Л-л-М-м-Н-н-О-о-П-п-Р-р-С-с-Т-т-У-у-Ф-ф-Х-х-Ц-ц-Ч-ч-Ш-ш-Щ-щ-Ъ-ъ-Ы-ы-Ь-ь-Э-э-Ю-ю-Я-я");
         $en = explode('-', "A-a-B-b-V-v-G-g-G-g-D-d-E-e-E-e-E-e-ZH-zh-Z-z-I-i-I-i-I-i-J-j-K-k-L-l-M-m-N-n-O-o-P-p-R-r-S-s-T-t-U-u-F-f-H-h-TS-ts-CH-ch-SH-sh-SCH-sch---Y-y---E-e-YU-yu-YA-ya");
@@ -508,14 +508,14 @@ class Image
     }
 
     /**
-     * Удаления изображения и его ресайзов
-     * @param $entityId - id сущьности, чьё изображение будем удалять
-     * @param $field - поле в таблице
-     * @param $entityName - название сущности
+     * Видалення зображення та його ресайзів
+     * @param $entityId - id сутності, чиє зображення будемо видаляти
+     * @param $field - поле в таблиці
+     * @param $entityName - назва сутності
      * @param $originalDir
      * @param null $resizedDir
      * @param int $langId
-     * @param string $langField поле в таблице ok_lang по которому происходит join
+     * @param string $langField поле в таблиці ok_lang, за яким відбувається join
      * @return bool
      * @throws \Exception
      */
@@ -558,7 +558,7 @@ class Image
                     $file = pathinfo($filename, PATHINFO_FILENAME);
                     $ext = pathinfo($filename, PATHINFO_EXTENSION);
 
-                    // Удалить все ресайзы
+                    // Видалити всі ресайзи
                     if (!empty($resizedDir)) {
                         $resizedImages = glob($this->rootDir . $resizedDir . $file . '.*x*.' . $ext);
                         if (is_array($resizedImages)) {
@@ -616,7 +616,7 @@ class Image
                     $file = pathinfo($filename, PATHINFO_FILENAME);
                     $ext = pathinfo($filename, PATHINFO_EXTENSION);
 
-                    // Удалить все ресайзы
+                    // Видалити всі ресайзи
                     if (!empty($resizedDir)) {
                         $resizedImages = glob($this->rootDir . $resizedDir . $file . '.*x*.' . $ext);
                         if (is_array($resizedImages)) {

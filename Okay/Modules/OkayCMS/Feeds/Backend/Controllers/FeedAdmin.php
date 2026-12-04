@@ -108,7 +108,7 @@ class FeedAdmin extends IndexAdmin
         $backendFeedsHelper->registerSettingsBlocks($feed->preset);
 
         $result = [];
-        /*Выборка категории и её деток*/
+        /*Вибірка категорії та її дітей*/
         if ($this->request->get("category_id")) {
             $categoryId = $this->request->get("category_id", 'integer');
             $categories = $categoriesHelper->getCategory($categoryId);

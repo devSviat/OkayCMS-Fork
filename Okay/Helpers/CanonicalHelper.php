@@ -84,13 +84,13 @@ class CanonicalHelper
     }
 
     /**
-     * @param string|int $page текущая страница, может быть all
-     * @param array $otherFilter одномерный массив, содержащий значения ['discounted', 'featured'...]
+     * @param string|int $page поточна сторінка, може бути all
+     * @param array $otherFilter одновимірний масив, що містить значення ['discounted', 'featured'...]
      * @param array $featuresFilter
      * @param array $brandsFilter
      * @return array|false
      * 
-     * Определение canonical для категории
+     * Визначення canonical для категорії
      */
     public function getCatalogCanonicalData($page, array $otherFilter, array $featuresFilter, array $brandsFilter)
     {
@@ -206,7 +206,7 @@ class CanonicalHelper
     {
         $result = [];
 
-        // Подсчитываем общую глубину фильтра
+        // Підраховуємо загальну глибину фільтра
         $filterDepth = 0;
         if (!empty($otherFilter)) {
             $result['filter'] = null;
@@ -231,8 +231,8 @@ class CanonicalHelper
             return $result; // no ExtenderFacade
         }
 
-        // Т.к. getCatalogCanonicalDataExecutor не может вернуть связку для доп. фильтров и свойств или бренда,
-        // определяем эту связку здесь
+        // Оскільки getCatalogCanonicalDataExecutor не може повернути зв'язку для дод. фільтрів і властивостей або бренду,
+        // визначаємо цю зв'язку тут
         if (!empty($otherFilter)) {
             if (count($otherFilter) > $this->maxOtherFilterDepth) {
                 if (!empty($page)) {
@@ -259,7 +259,7 @@ class CanonicalHelper
     {
         $result = [];
 
-        // Определяем не превысили ли максимальное кол-во свойств или значений одного свойства
+        // Визначаємо, чи не перевищили максимальну кількість властивостей або значень однієї властивості
         if (!empty($featuresFilter)) {
             if (count($featuresFilter) > $this->maxFeaturesFilterDepth) {
                 $result = array_merge($result,
@@ -283,7 +283,7 @@ class CanonicalHelper
             }
         }
 
-        // Не превысили ли максимальное кол-во брендов
+        // Чи не перевищили максимальну кількість брендів
         if (!empty($brandsFilter)) {
             if (count($brandsFilter) > $this->maxBrandFilterDepth) {
                 $result['brand'] = null;
@@ -305,7 +305,7 @@ class CanonicalHelper
             switch ($this->catalogFeatures) {
                 case CANONICAL_WITHOUT_FILTER:
 
-                    // Заполняем массив, где ключи - транслиты свойств, значение null, чтобы удалить эти значения
+                    // Заповнюємо масив, де ключі - транслітерації властивостей, значення null, щоб видалити ці значення
                     $result = array_merge($result,
                         array_fill_keys(array_keys($featuresFilter), null)
                     );

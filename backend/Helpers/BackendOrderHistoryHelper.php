@@ -63,7 +63,7 @@ class BackendOrderHistoryHelper
     }
 
     /**
-     * Метод обновляет историю заказа, вычисляя разницу между данными заказа до и после обновления
+     * Метод оновлює історію замовлення, обчислюючи різницю між даними замовлення до і після оновлення
      * 
      * @param $orderBeforeUpdate
      * @param $orderAfterUpdate
@@ -78,7 +78,7 @@ class BackendOrderHistoryHelper
         $purchasesBeforeUpdate,
         $discountsBeforeUpdate
     ) {
-        // Разворачиваем массив, чтобы ключем был id покупки
+        // Розгортаємо масив, щоб ключем був id покупки
         $tmp = [];
         foreach ($purchasesBeforeUpdate as $key => $purchase) {
             $tmp[$purchase->id] = $purchase;
@@ -239,7 +239,7 @@ class BackendOrderHistoryHelper
             $changeOrderMessage[] = $historyComment;
         }
         
-        // Все изменения только в созданном заказе
+        // Усі зміни лише в створеному замовленні
         if (!empty($orderBeforeUpdate->id) && !empty($orderAfterUpdate->id)) {
             
             if (property_exists($orderBeforeUpdate, 'delivery_id') 
@@ -254,19 +254,19 @@ class BackendOrderHistoryHelper
                 $oldDeliveryName = isset($deliveries[$orderBeforeUpdate->delivery_id]) ? $deliveries[$orderBeforeUpdate->delivery_id]->name : '';
                 $newDeliveryName = isset($deliveries[$orderAfterUpdate->delivery_id]) ? $deliveries[$orderAfterUpdate->delivery_id]->name : '';
                 
-                // Добавили доставку
+                // Додали доставку
                 if (empty($orderBeforeUpdate->delivery_id)) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_add') 
                         . " "
                         . $this->BT->getTranslation('order_history_delivery')
                         . " \"{$newDeliveryName}\"";
-                // Удалили доставку
+                // Видалили доставку
                 } elseif (empty($orderAfterUpdate->delivery_id)) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_delete')
                         . " "
                         . $this->BT->getTranslation('order_history_delivery')
                         . " \"{$oldDeliveryName}\"";
-                // Изменили доставку
+                // Змінили доставку
                 } else {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_change')
                         . " "
@@ -279,7 +279,7 @@ class BackendOrderHistoryHelper
                 }
             }
 
-            // Изменили стоимость доставки
+            // Змінили вартість доставки
             if (property_exists($orderBeforeUpdate, 'delivery_price')
                 && property_exists($orderAfterUpdate, 'delivery_price') 
                 && $orderBeforeUpdate->delivery_price != $orderAfterUpdate->delivery_price) {
@@ -304,19 +304,19 @@ class BackendOrderHistoryHelper
                 $oldPaymentName = isset($payments[$orderBeforeUpdate->payment_method_id]) ? $payments[$orderBeforeUpdate->payment_method_id]->name : '';
                 $newPaymentName = isset($payments[$orderAfterUpdate->payment_method_id]) ? $payments[$orderAfterUpdate->payment_method_id]->name : '';
 
-                // Добавили оплату
+                // Додали оплату
                 if (empty($orderBeforeUpdate->payment_method_id)) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_add')
                         . " "
                         . $this->BT->getTranslation('order_history_payment')
                         . " \"{$newPaymentName}\"";
-                // Удалили оплату
+                // Видалили оплату
                 } elseif (empty($orderAfterUpdate->payment_method_id)) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_delete')
                         . " "
                         . $this->BT->getTranslation('order_history_payment')
                         . " \"{$oldPaymentName}\"";
-                // Изменили оплату
+                // Змінили оплату
                 } else {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_change')
                         . " "
@@ -333,16 +333,16 @@ class BackendOrderHistoryHelper
                 && property_exists($orderAfterUpdate, 'paid')
                 && $orderBeforeUpdate->paid != $orderAfterUpdate->paid) {
                 
-                // Снял отметку оплачен
+                // Зняв позначку оплачено
                 if ($orderBeforeUpdate->paid) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_unset_paid');
-                // Отметил заказ оплаченным
+                // Позначив замовлення оплаченим
                 } elseif ($orderAfterUpdate->paid) {
                     $changeOrderMessage[] = $this->BT->getTranslation('order_history_set_paid');
                 }
             }
 
-            // Изменил имя
+            // Змінив ім'я
             if (property_exists($orderBeforeUpdate, 'name')
                 && property_exists($orderAfterUpdate, 'name')
                 && $orderBeforeUpdate->name != $orderAfterUpdate->name) {
@@ -356,7 +356,7 @@ class BackendOrderHistoryHelper
                     . " \"{$orderAfterUpdate->name}\"";
             }
 
-            // Изменил фамилию
+            // Змінив прізвище
             if (property_exists($orderBeforeUpdate, 'last_name')
                 && property_exists($orderAfterUpdate, 'last_name')
                 && $orderBeforeUpdate->last_name != $orderAfterUpdate->last_name) {
@@ -370,7 +370,7 @@ class BackendOrderHistoryHelper
                     . " \"{$orderAfterUpdate->last_name}\"";
             }
 
-            // Изменил телефон (Изменения сравниваются и выводятся с учетом форматирования)
+            // Змінив телефон (Зміни порівнюються і виводяться з урахуванням форматування)
             if (property_exists($orderBeforeUpdate, 'phone')
                 && property_exists($orderAfterUpdate, 'phone')
                 && ($bPhone = Phone::format($orderBeforeUpdate->phone)) != ($aPhone = Phone::format($orderAfterUpdate->phone))) {
@@ -384,7 +384,7 @@ class BackendOrderHistoryHelper
                     . " \"{$aPhone}\"";
             }
 
-            // Изменил почту
+            // Змінив пошту
             if (property_exists($orderBeforeUpdate, 'email')
                 && property_exists($orderAfterUpdate, 'email')
                 && $orderBeforeUpdate->email != $orderAfterUpdate->email) {
@@ -402,7 +402,7 @@ class BackendOrderHistoryHelper
     }
 
     /**
-     * Метод сравнивает все покупки на предмет добавления, удаления или изменения
+     * Метод порівнює всі покупки на предмет додавання, видалення або зміни
      * 
      * @param $purchasesBeforeUpdate
      * @param $purchasesAfterUpdate
@@ -413,7 +413,7 @@ class BackendOrderHistoryHelper
         $changePurchasesMessage = [];
         
         foreach ($purchasesBeforeUpdate as $purchaseId => $purchase) {
-            // Удалили покупку
+            // Видалили покупку
             if (!isset($purchasesAfterUpdate[$purchaseId])) {
                 $purchaseName = $this->getPurchaseName($purchase);
                 $changePurchasesMessage[] = $this->BT->getTranslation('order_history_delete')
@@ -421,7 +421,7 @@ class BackendOrderHistoryHelper
                     . $this->BT->getTranslation('order_history_product')
                     . " \"{$purchaseName}\" "
                     . $this->BT->getTranslation('order_history_from_order');
-            // Изменили покупку?
+            // Змінили покупку?
             } elseif ($purchaseChanges = $this->getChangePurchaseMessage($purchase, $purchasesAfterUpdate[$purchaseId])) {
                 $changePurchasesMessage[] = implode('<br/>', $purchaseChanges);
             }
@@ -431,7 +431,7 @@ class BackendOrderHistoryHelper
             if (!isset($purchasesBeforeUpdate[$purchaseId])) {
                 $purchaseName = $this->getPurchaseName($purchase);
 
-                // Добавили покупку
+                // Додали покупку
                 $changePurchasesMessage[] = $this->BT->getTranslation('order_history_add')
                     . " "
                     . $this->BT->getTranslation('order_history_product')
@@ -453,7 +453,7 @@ class BackendOrderHistoryHelper
     private function getChangePurchaseMessage($purchaseBeforeUpdate, $purchaseAfterUpdate)
     {
         $purchaseChanges = [];
-        // Изменили вариант
+        // Змінили варіант
         if (property_exists($purchaseBeforeUpdate, 'variant_id')
             && property_exists($purchaseAfterUpdate, 'variant_id')
             && $purchaseBeforeUpdate->variant_id != $purchaseAfterUpdate->variant_id
@@ -468,7 +468,7 @@ class BackendOrderHistoryHelper
                 . " \"{$purchaseAfterUpdate->variant_name}\"";
         }
 
-        // Изменили цену
+        // Змінили ціну
         if (property_exists($purchaseBeforeUpdate, 'undiscounted_price')
             && property_exists($purchaseAfterUpdate, 'undiscounted_price')
             && $purchaseBeforeUpdate->undiscounted_price != $purchaseAfterUpdate->undiscounted_price) {
@@ -483,7 +483,7 @@ class BackendOrderHistoryHelper
                 . " \"{$purchaseAfterUpdate->price}\"";
         }
 
-        // Изменили количество
+        // Змінили кількість
         if (property_exists($purchaseBeforeUpdate, 'amount')
             && property_exists($purchaseAfterUpdate, 'amount')
             && $purchaseBeforeUpdate->amount != $purchaseAfterUpdate->amount) {
@@ -501,7 +501,7 @@ class BackendOrderHistoryHelper
     }
 
     /**
-     * Метод сравнивает все скидки на предмет добавления, удаления или изменения
+     * Метод порівнює всі знижки на предмет додавання, видалення або зміни
      *
      * @param $discountsBeforeUpdate
      * @param $discountsAfterUpdate
@@ -518,7 +518,7 @@ class BackendOrderHistoryHelper
         $changeDiscountsMessage = [];
 
         foreach ($discountsBeforeUpdate as $discountId => $discount) {
-            // Удалили скидку
+            // Видалили знижку
             if (!isset($discountsAfterUpdate[$discountId])) {
                 $message = $this->BT->getTranslation('order_history_delete')
                     . " "
@@ -531,7 +531,7 @@ class BackendOrderHistoryHelper
                     $message .= $this->BT->getTranslation('order_history_from_order');
                 }
                 $changeDiscountsMessage[] = $message;
-                // Изменили скидку
+                // Змінили знижку
             } elseif ($discountChanges = $this->getChangeDiscountMessage($discount, $discountsAfterUpdate[$discountId])) {
                 $changeDiscountsMessage[] = implode('<br/>', $discountChanges);
             }
@@ -539,7 +539,7 @@ class BackendOrderHistoryHelper
 
         foreach ($discountsAfterUpdate as $discountId => $discount) {
             if (!isset($discountsBeforeUpdate[$discountId])) {
-                // Добавили скидку
+                // Додали знижку
                 $message = $this->BT->getTranslation('order_history_add')
                     . " "
                     . $this->BT->getTranslation('order_history_discount')
@@ -579,7 +579,7 @@ class BackendOrderHistoryHelper
         $mainCurrency = $currenciesEntity->getMainCurrency();
         
         $discountChanges = [];
-        // Изменили значение или тип
+        // Змінили значення або тип
         if (property_exists($discountBeforeUpdate, 'value')
             && property_exists($discountAfterUpdate, 'value')
             && property_exists($discountBeforeUpdate, 'type')
@@ -607,7 +607,7 @@ class BackendOrderHistoryHelper
             $discountChanges[] = $message;
         }
 
-        // Изменили название
+        // Змінили назву
         if (property_exists($discountBeforeUpdate, 'name')
             && property_exists($discountAfterUpdate, 'name')
             && $discountBeforeUpdate->name != $discountAfterUpdate->name) {
@@ -630,7 +630,7 @@ class BackendOrderHistoryHelper
             $discountChanges[] = $message;
         }
 
-        // Изменили описание
+        // Змінили опис
         if (property_exists($discountBeforeUpdate, 'description')
             && property_exists($discountAfterUpdate, 'description')
             && $discountBeforeUpdate->description != $discountAfterUpdate->description) {
@@ -653,7 +653,7 @@ class BackendOrderHistoryHelper
             $discountChanges[] = $message;
         }
 
-        // Изменили "от последней скидки"
+        // Змінили "від останньої знижки"
         if (property_exists($discountBeforeUpdate, 'from_last_discount')
             && property_exists($discountAfterUpdate, 'from_last_discount')
             && $discountBeforeUpdate->from_last_discount != $discountAfterUpdate->from_last_discount) {

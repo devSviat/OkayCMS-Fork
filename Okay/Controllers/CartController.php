@@ -105,7 +105,7 @@ class CartController extends AbstractController
         $this->design->assign('error', 'cart_empty');
     }
 
-    /*Отображение заказа*/
+    /*Відображення замовлення*/
     public function render(
         DeliveriesEntity   $deliveriesEntity,
         OrdersEntity       $ordersEntity,
@@ -149,7 +149,7 @@ class CartController extends AbstractController
             $this->response->redirectTo(Router::generateUrl('cart', [], true), 303);
         }
 
-        // Если нам запостили amounts, обновляем их
+        // Якщо нам запостили amounts, оновлюємо їх
         if ($amounts = $request->post('amounts')) {
             foreach ($amounts as $variantId => $amount) {
                 $cart->updateItem($variantId, $amount);
@@ -159,7 +159,7 @@ class CartController extends AbstractController
         $this->setMetadataHelper($cartMetadataHelper);
         
         $cart = $cart->get();
-        /*Оформление заказа*/
+        /*Оформлення замовлення*/
         if (isset($_POST['checkout'])) {
             $order = $cartRequest->postOrder();
             $order = $ordersHelper->attachUserIfLogin($order, $this->user);
@@ -192,7 +192,7 @@ class CartController extends AbstractController
                 // вкладка має показати те саме, що й перша.
                 $this->answerDuplicateCheckout();
             } else {
-                // Добавляем заказ в базу
+                // Додаємо замовлення в базу
                 $order->lang_id = $languages->getLangId();
                 $preparedOrder  = $ordersHelper->prepareAdd($order);
                 $orderId        = $ordersHelper->add($preparedOrder);
@@ -228,15 +228,15 @@ class CartController extends AbstractController
                 );
 
 
-                // Отправляем письмо пользователю
+                // Надсилаємо листа користувачу
                 $notify->emailOrderUser($order->id);
 
-                // Отправляем письмо администратору
+                // Надсилаємо листа адміністратору
                 $notify->emailOrderAdmin($order->id);
 
                 $cart->clear();
 
-                // Перенаправляем на страницу заказа или отправляем форму для автосабмита или урл заказа
+                // Перенаправляємо на сторінку замовлення або надсилаємо форму для автосабміту чи урл замовлення
                 if ($this->request->post('ajax')) {
                     $content = $cartHelper->getAjaxOrderContent($order);
                     return $this->response->setContent(json_encode($content, JSON_UNESCAPED_SLASHES), RESPONSE_JSON);
@@ -267,11 +267,11 @@ class CartController extends AbstractController
                 }
             }
 
-            // Данные пользователя по умолчанию
+            // Дані користувача за замовчуванням
             $this->design->assign('request_data', $cartHelper->getDefaultCartData($this->user));
         }
 
-        // Способы доставки и оплаты
+        // Способи доставки та оплати
         $paymentMethods = $paymentsHelper->getCartPaymentsList($cart);
         $deliveries     = $deliveriesHelper->getCartDeliveriesList($cart, $paymentMethods);
         $activeDelivery = $deliveriesHelper->getActiveDeliveryMethod($deliveries, $this->user);
@@ -326,7 +326,7 @@ class CartController extends AbstractController
 
         $this->design->assign('all_currencies', $currenciesEntity->mappedBy('id')->find());
 
-        /*Рабтаем с товарами в корзине*/
+        /*Працюємо з товарами в кошику*/
         if ($cart->isEmpty === false) {
             // okay.js posts the coupon (ajax_coupon(): type "post"), and so does
             // every other action this method handles - $action above is read from

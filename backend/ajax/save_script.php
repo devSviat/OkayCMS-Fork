@@ -6,7 +6,7 @@ if (!$managers->access('scripts', $manager)) {
     exit();
 }
 
-// Проверка сессии для защиты от xss
+// Перевірка сесії для захисту від xss
 if (!$request->checkSession()) {
     trigger_error('Session expired', E_USER_WARNING);
     exit();
@@ -15,7 +15,7 @@ $content = $request->post('content');
 $script = $request->post('script');
 $theme = $request->post('theme', 'string');
 
-/*Сохранение скриптов из админки*/
+/*Збереження скриптів з адмінки*/
 $file = $config->root_dir.'design/'.$theme.'/js/'.$script;
 
 if (pathinfo($script, PATHINFO_EXTENSION) != 'js' || $file != realpath($file)) {

@@ -1,13 +1,13 @@
 {$meta_title = $btr->settings_catalog_catalog scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->settings_catalog_catalog|escape}</div>
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success && empty($message_error)}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -30,7 +30,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -47,7 +47,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
 
@@ -60,7 +60,7 @@
                         <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                     </div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="toggle_body_wrap on fn_card">
                     <div class="row">
                         <div class="fn_step-1 col-lg-4 col-md-6">
@@ -339,7 +339,7 @@
                         <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                     </div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="toggle_body_wrap on fn_card">
                     <div class="row">
                         <div class="col-lg-4 col-md-6">
@@ -444,7 +444,7 @@
             </div>
         </div>
     </div>
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="fn_step-13 boxed fn_toggle_wrap ">

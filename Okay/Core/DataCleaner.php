@@ -148,9 +148,9 @@ class DataCleaner
         $this->truncateTable(FeaturesValuesEntity::getTable());
         $this->truncateTable(FeaturesValuesEntity::getLangTable());
         $this->truncateTable(FeaturesValuesAliasesValuesEntity::getTable());
-        //  т.к. свойства удаляются то удаляем и связи с товарами
+        //  оскільки властивості видаляються, то видаляємо і зв'язки з товарами
         $this->truncateTable('__products_features_values');
-        //  т.к. свойства удаляются то удаляем и связи с категориями
+        //  оскільки властивості видаляються, то видаляємо і зв'язки з категоріями
         $this->truncateTable('__categories_features');
 
         return ExtenderFacade::execute(__METHOD__, null, func_get_args());
@@ -183,7 +183,7 @@ class DataCleaner
     }
 
     /**
-     * Очищаем картинки категорий
+     * Очищаємо зображення категорій
      */
     public function clearCategoryImages()
     {
@@ -194,7 +194,7 @@ class DataCleaner
     }
 
     /**
-     * Удаляем картинки товаров
+     * Видаляємо зображення товарів
      */
     public function clearProductImages()
     {
@@ -205,7 +205,7 @@ class DataCleaner
     }
 
     /**
-     * Удаляем картинки брендов
+     * Видаляємо зображення брендів
      */
     public function clearBrandImages()
     {
@@ -216,19 +216,19 @@ class DataCleaner
     }
 
     /**
-     * Удаляем картинки связанные с блогом
+     * Видаляємо зображення, пов'язані з блогом
      */
     public function clearBlogImages()
     {
-        //  удаление картинок статей
+        //  видалення зображень статей
         $this->clearFilesDirs($this->config->get('original_blog_dir'));
         $this->clearFilesDirs($this->config->get('resized_blog_dir'));
 
-        //  удаление картинок карегорий блога
+        //  видалення зображень категорій блогу
         $this->clearFilesDirs($this->config->get('original_blog_categories_dir'));
         $this->clearFilesDirs($this->config->get('resized_blog_categories_dir'));
 
-        //  удаление картинок автонов
+        //  видалення зображень авторів
         $this->clearFilesDirs($this->config->get('original_authors_dir'));
         $this->clearFilesDirs($this->config->get('resized_authors_dir'));
 
@@ -236,7 +236,7 @@ class DataCleaner
     }
 
     /**
-     * Удаляем картинки товаров, категорий
+     * Видаляємо зображення товарів, категорій
      */
     public function clearAllCatalogImages()
     {

@@ -3,7 +3,7 @@
 {else}
     {$meta_title = $btr->banners_image_add_banner  scope=global}
 {/if}
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -18,7 +18,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -45,7 +45,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="fn_fast_button">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -53,7 +53,7 @@
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="boxed">
                 <div class="row d_flex">
-                    {*Название элемента сайта*}
+                    {*Назва елемента сайту*}
                     <div class="col-lg-9 col-md-8 col-sm-12">
                         <div class="heading_label heading_label--required">
                             <span>{$btr->general_name|escape}</span>
@@ -326,7 +326,7 @@
     </div>
 
     <div class="row">
-        {*Параметры элемента*}
+        {*Параметри елемента*}
         <div class="col-md-12">
             <div class="boxed fn_toggle_wrap min_height_230px">
                 <div class="heading_box">

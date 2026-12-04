@@ -208,7 +208,7 @@ class Comparison
         ExtenderFacade::execute(__METHOD__, null, func_get_args());
     }
 
-    /*Удаление товара из корзины*/
+    /*Видалення товару з кошика*/
     public function deleteItem($productId, $onlyLocal = false, $delayedDispatch = false)
     {
         $items = !empty($_COOKIE['comparison']) ? json_decode($_COOKIE['comparison']) : [];
@@ -249,7 +249,7 @@ class Comparison
         }
     }
     
-    /*Очистка списка сравнения*/
+    /*Очищення списку порівняння*/
     public function emptyComparison($onlyLocal = false)
     {
 

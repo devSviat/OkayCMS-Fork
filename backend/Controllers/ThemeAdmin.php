@@ -13,7 +13,7 @@ class ThemeAdmin extends IndexAdmin
     private $themes_dir = 'design/';
     private $compiled_dir = 'compiled/';
 
-    /*Работа с шаблонами сайта*/
+    /*Робота з шаблонами сайту*/
     public function fetch(ManagersEntity $managersEntity)
     {
         if ($this->request->method('post')) {
@@ -62,7 +62,7 @@ class ThemeAdmin extends IndexAdmin
 
             switch ($action) {
                 case 'set_main_theme': {
-                    /*Установить тему*/
+                    /*Встановити тему*/
                     if ($action_theme == $this->settings->get('admin_theme')) {
                         $this->settings->set('admin_theme', '');
                     }
@@ -70,7 +70,7 @@ class ThemeAdmin extends IndexAdmin
                     break;
                 }
                 case 'clone_theme': {
-                    /*Сдлать копию темы*/
+                    /*Зробити копію теми*/
                     $new_name = $this->settings->get('theme');
                     while (is_dir($this->themes_dir.$new_name) || is_file($this->themes_dir.$new_name)) {
                         $parts = [];
@@ -92,7 +92,7 @@ class ThemeAdmin extends IndexAdmin
                     break;
                 }
                 case 'delete_theme': {
-                    /*Удалить тему*/
+                    /*Видалити тему*/
                     $this->dirDelete($this->themes_dir.$action_theme);
                     if ($action_theme == $this->settings->get('admin_theme')) {
                         $this->settings->set('admin_theme', '');
@@ -108,7 +108,7 @@ class ThemeAdmin extends IndexAdmin
 
         $themes = $this->getThemes();
 
-        // Если нет прав на запись - передаем в дизайн предупреждение
+        // Якщо немає прав на запис - передаємо в дизайн попередження
         if (!is_writable($this->themes_dir)) {
             $this->design->assign('message_error', 'permissions');
         }

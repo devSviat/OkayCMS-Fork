@@ -30,13 +30,13 @@ require_once('vendor/autoload.php');
 $DI = include 'Okay/Core/config/container.php';
 
 /**
- * Конфигурируем в конструкторе сервиса параметры системы
+ * Конфігуруємо в конструкторі сервісу параметри системи
  *
  * @var Config $config
  */
 $config = $DI->get(Config::class);
 
-// Засекаем время
+// Засікаємо час
 $time_start = microtime(true);
 // Межу прибирання (session.gc_maxlifetime) і cookie_lifetime задає SessionNames.
 \Okay\Core\Security\SessionNames::startBackend();
@@ -119,7 +119,7 @@ $design = $DI->get(Design::class);
 /** @var Module $module */
 $module = $DI->get(Module::class);
 
-// Запускаем все модули
+// Запускаємо всі модулі
 $modules->startAllModules();
 
 $modules->registerSmartyPlugins();
@@ -127,7 +127,7 @@ $modules->indexingNotInstalledModules();
 
 $smartyPlugins = include_once 'Okay/Core/SmartyPlugins/SmartyPlugins.php';
 
-// SL будем использовать только для получения сервисов, которые запросили для контроллера
+// SL використовуватимемо лише для отримання сервісів, які запросили для контролера
 $serviceLocator = ServiceLocator::getInstance();
 
 /** @var ManagersEntity $managersEntity */
@@ -137,7 +137,7 @@ $response->addHeader('Cache-Control: no-cache, must-revalidate');
 $response->addHeader('Expires: -1');
 $response->addHeader('Pragma: no-cache');
 
-// Берем название модуля из get-запроса
+// Беремо назву модуля з get-запиту
 $backendControllerName = $request->get('controller');
 $backendControllerName = preg_replace("/[^A-Za-z0-9.@]+/", "", (string)$backendControllerName);
 $routeParams = explode('@', $backendControllerName, 2);
@@ -204,7 +204,7 @@ if (($controllerParams = $module->getBackendControllerParams($backendControllerN
     
     $backendControllerName = preg_replace("/[^A-Za-z0-9]+/", "", $backendControllerName);
 
-    // Всегда открываем контроллер, который стоит в меню первым
+    // Завжди відкриваємо контролер, який стоїть у меню першим
     if (!class_exists('\\Okay\\Admin\\Controllers\\' . $backendControllerName)) {
         if ($menu = $managerMenu->getMenu($manager)) {
             $subMenu = reset($menu);
@@ -222,7 +222,7 @@ if (($controllerParams = $module->getBackendControllerParams($backendControllerN
         $design->setModuleTemplatesDir($module->getModuleDirectory($vendor, $moduleName) . 'Backend/design/html');
         $controllerName = $module->getBackendControllersNamespace($vendor, $moduleName) . '\\' . $controllerName;
     } else {
-        // если у менеджера вообще никуда нет прав, выведем на этом контроллере ему сообщение
+        // якщо в менеджера взагалі ніде немає прав, виведемо на цьому контролері йому повідомлення
         if (empty($backendControllerName)) {
             $backendControllerName = 'ProductsAdmin';
         }
@@ -256,14 +256,14 @@ function getMethodParams($controllerName, $methodName)
     global $serviceLocator, $entityFactory;
     $methodParams = [];
 
-    // Проходимся рефлексией по параметрам метода, подеделяем их тип, и пытаемся через DI передать нужный объект
+    // Проходимось рефлексією за параметрами методу, визначаємо їх тип і намагаємось через DI передати потрібний об'єкт
     $reflectionMethod = new \ReflectionMethod($controllerName, $methodName);
     foreach ($reflectionMethod->getParameters() as $parameter) {
 
         if (($parameterType = $parameter->getType()) !== null) {
             
             $parameterName = $parameterType->getName();
-            // Определяем это Entity или сервис из DI
+            // Визначаємо, це Entity чи сервіс з DI
             if (is_subclass_of($parameterName, Entity::class)) {
                 $methodParams[] = $entityFactory->get($parameterName);
             } else {

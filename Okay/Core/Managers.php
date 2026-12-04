@@ -15,7 +15,7 @@ class Managers
     /** @var PasswordHasher|null */
     private $passwordHasher;
     
-    /*Список параметров доступа для менеджера сайта*/
+    /*Список параметрів доступу для менеджера сайту*/
     private $permissionsList = [
         'products',
         'categories',
@@ -70,7 +70,7 @@ class Managers
         'manager_sessions',
     ];
 
-    // Соответствие модулей и названий соответствующих прав
+    // Відповідність модулів та назв відповідних прав
     private $controllersPermissions = [
         'ProductsAdmin'       => 'products',
         'ProductAdmin'        => 'products',
@@ -151,7 +151,7 @@ class Managers
     ];
     
     /**
-     * Добавление разрешения для модуля.
+     * Додавання дозволу для модуля.
      * @param $permission
      * @param $vendorModuleName
      * @throws \Exception
@@ -179,15 +179,15 @@ class Managers
         return in_array($controllersPermissions[$controller], $manager->permissions);
     }
 
-    // Метод возвращает все разрешения, которые были добавлены модулями
+    // Метод повертає всі дозволи, які були додані модулями
     public function getModulesPermissions()
     {
         return $this->modulesPermissionsList;
     }
     
     /**
-     * Добавление связки разрешения и контроллера админки.
-     * Используется модулями, которые регистрируют контроллеры для админки
+     * Додавання зв'язки дозволу та контролера адмінки.
+     * Використовується модулями, які реєструють контролери для адмінки
      * @param $vendorModuleController
      * @param $permission
      * @throws \Exception
@@ -284,7 +284,7 @@ class Managers
         return $permissions;
     }
 
-    /*Проверка пароля*/
+    /*Перевірка пароля*/
     public function checkPassword($password, $crypt_pass)
     {
         return $this->passwordHasher()->verify($password, $crypt_pass);

@@ -125,7 +125,7 @@ class BrandsHelper implements GetListInterface
         /** @var BrandsEntity $brandsEntity */
         $brandsEntity = $this->entityFactory->get(BrandsEntity::class);
 
-        // Исключаем колонки, которые нам не нужны
+        // Виключаємо колонки, які нам не потрібні
         if (is_array($excludedFields) && !empty($excludedFields)) {
             $brandsEntity->cols(BrandsEntity::getDifferentFields($excludedFields));
         }
@@ -148,7 +148,7 @@ class BrandsHelper implements GetListInterface
         return ExtenderFacade::execute(__METHOD__, $excludedFields, func_get_args());
     }
     
-    // Данный метод остаётся для обратной совместимости, но объявлен как deprecated, и будет удалён в будущих версиях
+    // Цей метод залишається для зворотної сумісності, але оголошений як deprecated і буде видалений у майбутніх версіях
     public function getBrandsList($filter = [], $sort = null)
     {
         trigger_error('Method ' . __METHOD__ . ' is deprecated. Please use getList', E_USER_DEPRECATED);
@@ -163,9 +163,9 @@ class BrandsHelper implements GetListInterface
     }
 
     /**
-     * Метод проверяет доступность бренда для показа в контроллере
-     * можно переопределить логику работы контроллера и отменить дальнейшие действия
-     * для этого после реализации другой логики необходимо вернуть true из экстендера
+     * Метод перевіряє доступність бренду для показу в контролері
+     * можна перевизначити логіку роботи контролера та скасувати подальші дії
+     * для цього після реалізації іншої логіки необхідно повернути true з екстендера
      *
      * @param object $brand
      * @return object
@@ -232,10 +232,10 @@ class BrandsHelper implements GetListInterface
 
     public function paginateBrands($itemsPerPage, $currentPage, array &$filter, Design $design)
     {
-        // Вычисляем количество страниц
+        // Обчислюємо кількість сторінок
         $brandsCount = $this->brandsEntity->count($filter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         $maxAllPages = okay_page_all_max_items($this->settings->get('catalog_page_all_max_items'));
 
         // Шаблон бере готове рішення, а не повторює цю логіку: порівняння
@@ -249,7 +249,7 @@ class BrandsHelper implements GetListInterface
             $itemsPerPage = min($brandsCount, $maxAllPages);
         }
 
-        // Если не задана, то равна 1
+        // Якщо не задана, то дорівнює 1
         $currentPage = max(1, (int)$currentPage);
         $design->assign('current_page_num', $currentPage);
         $design->assign('is_all_pages', $allPages);

@@ -1,6 +1,6 @@
 {$meta_title = $btr->robots_file scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->robots_file|escape}</div>
@@ -18,7 +18,7 @@
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -35,7 +35,7 @@
     </div>
 {/if}
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -58,7 +58,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="boxed fn_toggle_wrap min_height_230px">

@@ -20,7 +20,7 @@ class SeoPatternsAdmin extends IndexAdmin
         $this->design->setCompiledDir('backend/design/compiled');
 
         if ($this->request->post("ajax")){
-            /*Получение категории*/
+            /*Отримання категорії*/
             if ($this->request->post("action") == "get") {
                 $result = new \stdClass();
 
@@ -45,7 +45,7 @@ class SeoPatternsAdmin extends IndexAdmin
                 return;
             }
 
-            /*Обновление шаблона данных категории*/
+            /*Оновлення шаблону даних категорії*/
             if ($this->request->post("action") == "set") {
                 $result = new \stdClass();
                 if ($this->request->post('template_type') == 'default') {

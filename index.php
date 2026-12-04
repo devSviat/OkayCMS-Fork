@@ -81,7 +81,7 @@ if (file_exists($maintenanceFlag)) {
 /** @var OkayContainer $DI */
 $DI = include 'Okay/Core/config/container.php';
 
-/** @var Config $config Конфигурируем в конструкторе сервиса параметры системы */
+/** @var Config $config Конфігуруємо в конструкторі сервісу параметри системи */
 $config = $DI->get(Config::class);
 
 // Панель відладки вмикається з конфіга (debug_bar у config.local.php), а не
@@ -96,7 +96,7 @@ try {
     /** @var Router $router */
     $router = $DI->get(Router::class);
     
-    // Редирект с повторяющихся слешей
+    // Редирект з повторюваних слешів
     $uri = str_replace(Request::getDomainWithProtocol(), '', Request::getCurrentUrl());
     if (($destination = preg_replace('~//+~', '/', $uri, -1, $countReplace)) && $countReplace > 0) {
         Response::redirectTo($destination, 301);
@@ -113,7 +113,7 @@ try {
     
     /** @var Request $request */
     $request = $DI->get(Request::class);
-    // Установим время начала выполнения скрипта
+    // Встановимо час початку виконання скрипта
     $request->setStartTime($startTime);
 
     if (isset($_GET['logout'])) {
@@ -138,7 +138,7 @@ try {
     $router->run();
 
     if ($response->getContentType() == RESPONSE_HTML) {
-        // Отладочная информация
+        // Налагоджувальна інформація
         print "<!--\r\n";
         $timeEnd = microtime(true);
         $execTime = $timeEnd - $startTime;

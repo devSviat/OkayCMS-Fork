@@ -23,7 +23,7 @@ class SettingsGeneralAdmin extends IndexAdmin
             $this->design->assign('message_success', 'saved');
         }
         
-        // Передаем название стран
+        // Передаємо назви країн
         switch ($backendTranslations->getLangLabel()) {
             case 'ua':
                 $countries = Locale::getAllCountriesForLocale('uk');
@@ -37,7 +37,7 @@ class SettingsGeneralAdmin extends IndexAdmin
 
         $phoneUtil = PhoneNumberUtil::getInstance();
 
-        // Передаем пример номера телефона для указанной страны
+        // Передаємо приклад номера телефону для вказаної країни
         $phoneExample = $phone->getPhoneExample();
         $this->design->assign('phone_example', $phoneExample);
 

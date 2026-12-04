@@ -4,7 +4,7 @@
     {$meta_title = $btr->feature_new scope=global}
 {/if}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -19,7 +19,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -46,7 +46,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -74,7 +74,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="fn_fast_button fn_is_translit_alpha">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -82,7 +82,7 @@
     <div class="row">
         <div class="col-xs-12">
             <div class="boxed">
-                {*Название элемента сайта*}
+                {*Назва елемента сайту*}
                 <div class="row d_flex">
                     <div class="col-lg-8 col-md-9 col-sm-12">
                         <div class="fn_step-1">
@@ -200,7 +200,7 @@
         </div>
     </div>
 
-    {*Дополнительные настройки*}
+    {*Додаткові налаштування*}
     {$switch_checkboxes = {get_design_block block="feature_switch_checkboxes"}}
     {if !empty($switch_checkboxes)}
     <div class="row">
@@ -222,7 +222,7 @@
     </div>
     {/if}
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-6 col-md-12 pr-0">
             <div class="fn_step-5 boxed fn_toggle_wrap min_height_335px">
@@ -317,7 +317,7 @@
     {/if}
 
     <div class="row">
-        {*Значения свойства*}
+        {*Значення властивості*}
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap min_height_210px">
                 <div class="heading_box__flex--feature">
@@ -504,7 +504,7 @@
                     </div>
 
                     <div class="hidden">
-                        {*Здесь сделано на селектах, для общей савместимости скрипта Drag-and-drop*}
+                        {*Тут зроблено на селектах, для загальної сумісності скрипта Drag-and-drop*}
                         <select name="action" class="selectpicker form-control values_action">
                             <option value="" selected></option>
                             {if $pages_count>1}

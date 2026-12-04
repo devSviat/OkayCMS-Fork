@@ -64,11 +64,11 @@ class UserHelper
     }
     
     /**
-     * Метод вызывается во время входа в личный кабинет.
+     * Метод викликається під час входу в особистий кабінет.
      * 
      * @param string $email
      * @param string $password
-     * @return int|false id пользователя или false при возникновении ошибки
+     * @return int|false id користувача або false у разі виникнення помилки
      * @throws \Exception
      */
     public function login($email, $password)
@@ -116,9 +116,9 @@ class UserHelper
     }
 
     /**
-     * Метод объединяет корзины (которая в базе и которая в сессии)
+     * Метод об'єднує кошики (той, що в базі, і той, що в сесії)
      * 
-     * @var bool $onlyToLocal Объединять только с базы в локальное хранилище
+     * @var bool $onlyToLocal Об'єднувати тільки з бази в локальне сховище
      * @return array
      * @throws \Exception
      */
@@ -134,7 +134,7 @@ class UserHelper
         $itemsInDb = $userCartItemsEntity->mappedBy('variant_id')->find(['user_id' => $_SESSION['user_id']]);
 
         if ($onlyToLocal === false) {
-            // сохраняем текущие товары с сессии в базу
+            // зберігаємо поточні товари з сесії в базу
             if (!empty($_SESSION['shopping_cart'])) {
                 foreach ($_SESSION['shopping_cart'] as $variantId => $amount) {
                     if (isset($itemsInDb[$variantId])) {
@@ -150,10 +150,10 @@ class UserHelper
             unset($_SESSION['shopping_cart']);
         }
 
-        // экстендер ставим здесь, чтобы до мержа модули могли корректировать содержимое корзины
+        // екстендер ставимо тут, щоб до мерджу модулі могли коригувати вміст кошика
         $itemsInDb = ExtenderFacade::execute(__METHOD__, $itemsInDb, func_get_args());
 
-        // Объединяем товары с базы в сессию
+        // Об'єднуємо товари з бази в сесію
         $purchaseVariants = [];
         if (!empty($itemsInDb)) {
             foreach ($itemsInDb as $item) {
@@ -167,9 +167,9 @@ class UserHelper
     }
 
     /**
-     * Метод объединяет списки избранного (который в базе и который в куках)
+     * Метод об'єднує списки обраного (той, що в базі, і той, що в куках)
      * 
-     * @var bool $onlyToLocal Объединять только с базы в локальное хранилище
+     * @var bool $onlyToLocal Об'єднувати тільки з бази в локальне сховище
      * @return array
      * @throws \Exception
      */
@@ -186,7 +186,7 @@ class UserHelper
         $itemsInDb = $userWishlistItemsEntity->mappedBy('product_id')->find(['user_id' => $_SESSION['user_id']]);
 
         if ($onlyToLocal === false) {
-            // сохраняем текущие товары с куков в базу
+            // зберігаємо поточні товари з куків у базу
             foreach ($this->wishList->get()->products as $product) {
                 if (!isset($itemsInDb[$product->id])) {
                     $userWishlistItemsEntity->add([
@@ -201,10 +201,10 @@ class UserHelper
             $this->wishList->emptyWishList(true);
         }
 
-        // экстендер ставим здесь, чтобы до мержа модули могли корректировать содержимое избранного
+        // екстендер ставимо тут, щоб до мерджу модулі могли коригувати вміст обраного
         $itemsInDb = ExtenderFacade::execute(__METHOD__, $itemsInDb, func_get_args());
 
-        // Объединяем товары с базы в куки
+        // Об'єднуємо товари з бази в куки
         foreach ($itemsInDb as $item) {
             $this->wishList->addItem($item->product_id, true, true);
         }
@@ -214,9 +214,9 @@ class UserHelper
     }
 
     /**
-     * Метод объединяет списки сравнения (который в базе и который в куках)
+     * Метод об'єднує списки порівняння (той, що в базі, і той, що в куках)
      * 
-     * @var bool $onlyToLocal Объединять только с базы в локальное хранилище
+     * @var bool $onlyToLocal Об'єднувати тільки з бази в локальне сховище
      * @return array
      * @throws \Exception
      */
@@ -233,7 +233,7 @@ class UserHelper
         $itemsInDb = $userComparisonItemsEntity->mappedBy('product_id')->find(['user_id' => $_SESSION['user_id']]);
 
         if ($onlyToLocal === false) {
-            // сохраняем текущие товары с куков в базу
+            // зберігаємо поточні товари з куків у базу
             foreach ($this->comparison->get()->products as $product) {
                 if (!isset($itemsInDb[$product->id])) {
                     $userComparisonItemsEntity->add([
@@ -248,10 +248,10 @@ class UserHelper
             $this->comparison->emptyComparison(true);
         }
 
-        // экстендер ставим здесь, чтобы до мержа модули могли корректировать содержимое сравнения
+        // екстендер ставимо тут, щоб до мерджу модулі могли коригувати вміст порівняння
         $itemsInDb = ExtenderFacade::execute(__METHOD__, $itemsInDb, func_get_args());
 
-        // Объединяем товары с базы в куки
+        // Об'єднуємо товари з бази в куки
         foreach ($itemsInDb as $item) {
             $this->comparison->addItem($item->product_id, true, true);
         }
@@ -261,9 +261,9 @@ class UserHelper
     }
 
     /**
-     * Метод объединяет списки просмотренных товаров (который в базе и который в куках)
+     * Метод об'єднує списки переглянутих товарів (той, що в базі, і той, що в куках)
      * 
-     * @var bool $onlyToLocal Объединять только с базы в локальное хранилище
+     * @var bool $onlyToLocal Об'єднувати тільки з бази в локальне сховище
      * @return array
      * @throws \Exception
      */
@@ -280,7 +280,7 @@ class UserHelper
         $itemsInDb = $userBrowsedProductsEntity->mappedBy('product_id')->order('id_desc')->find(['user_id' => $_SESSION['user_id']]);
 
         if ($onlyToLocal === false) {
-            // сохраняем текущие товары с куков в базу
+            // зберігаємо поточні товари з куків у базу
             foreach ($this->comparison->get()->products as $product) {
                 if (!isset($itemsInDb[$product->id])) {
                     $userBrowsedProductsEntity->add([
@@ -302,10 +302,10 @@ class UserHelper
             $_COOKIE['browsed_products'] = '';
         }
 
-        // экстендер ставим здесь, чтобы до мержа модули могли корректировать содержимое сравнения
+        // екстендер ставимо тут, щоб до мерджу модулі могли коригувати вміст порівняння
         $itemsInDb = ExtenderFacade::execute(__METHOD__, $itemsInDb, func_get_args());
 
-        // Объединяем товары с базы в куки
+        // Об'єднуємо товари з бази в куки
         foreach ($itemsInDb as $item) {
             $this->browsedProducts->addItem($item->product_id, true, true);
         }
@@ -315,8 +315,8 @@ class UserHelper
     }
 
     /**
-     * Метод необходим для внедрения в личный кабинет пользователя.
-     * Позволяет указать при добавлении новой кастомной вкладки, что эта вкладка активна при перезагрузке страницы.
+     * Метод потрібен для впровадження в особистий кабінет користувача.
+     * Дозволяє вказати під час додавання нової кастомної вкладки, що ця вкладка активна після перезавантаження сторінки.
      *
      * @param $currentRouteName
      * @return mixed|void|null

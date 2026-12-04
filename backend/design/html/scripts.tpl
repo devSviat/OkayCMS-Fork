@@ -2,7 +2,7 @@
     {$meta_title = "`$btr->scripts_scripts` $script_file" scope=global}
 {/if}
 
-{* Подключаем редактор кода *}
+{* Підключаємо редактор коду *}
 <link rel="stylesheet" href="design/js/codemirror/lib/codemirror.css">
 <link rel="stylesheet" href="design/js/codemirror/theme/monokai.css">
 
@@ -46,7 +46,7 @@
 
 <script>
     $(function() {
-        // Сохранение кода аяксом
+        // Збереження коду аяксом
         function save() {
             $('.CodeMirror').css('background-color','#e0ffe0');
             content = editor.getValue();
@@ -91,7 +91,7 @@
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -149,7 +149,7 @@
         </div>
     </div>
 
-    {* Подключение редактора *}
+    {* Підключення редактора *}
     {literal}
     <script>
         var editor = CodeMirror.fromTextArea(document.getElementById("script_content"), {

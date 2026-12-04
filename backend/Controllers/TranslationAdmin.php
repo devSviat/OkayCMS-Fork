@@ -11,7 +11,7 @@ use Okay\Entities\TranslationsEntity;
 class TranslationAdmin extends IndexAdmin
 {
 
-    /*Работа с переводом*/
+    /*Робота з перекладом*/
     public function fetch(TranslationsEntity $translationsEntity, FrontTemplateConfig $frontTemplateConfig, LanguagesEntity $languagesEntity)
     {
         
@@ -22,7 +22,7 @@ class TranslationAdmin extends IndexAdmin
 
         $translation = new \stdClass();
         if(!$locked_theme && $this->request->method('post')) {
-            // id - предыдущий label
+            // id - попередній label
             $translation->id    = $this->request->post('id');
             $translation->label = trim($this->request->post('label'));
             $translation->label = str_replace(" ", '_', $translation->label);
@@ -41,10 +41,10 @@ class TranslationAdmin extends IndexAdmin
                 $this->design->assign('message_error', 'label_empty');
             } elseif($exist && $exist->id!=$translation->id) {
                 $this->design->assign('message_error', 'label_exists');
-            } elseif(false) { // todo возможно сделать проверку, чтобы переменная не была класом
+            } elseif(false) { // todo можливо зробити перевірку, щоб змінна не була класом
                 $this->design->assign('message_error', 'label_is_class');
             } else {
-                /*Добавление/Удаление перевода*/
+                /*Додавання/Видалення перекладу*/
                 if(empty($translation->id)) {
                     $this->design->assign('message_success', 'added');
                 } else {

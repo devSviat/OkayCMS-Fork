@@ -55,8 +55,8 @@ class OrdersHelper
 
     /**
      * @param $order
-     * Метод вызывается после оформления заказа, перед отправкой пользователя на страницу заказа и очисткой корзины.
-     * Нужен чтобы модули могли расширять эту процедуру 
+     * Метод викликається після оформлення замовлення, перед відправкою користувача на сторінку замовлення та очищенням кошика.
+     * Потрібен, щоб модулі могли розширювати цю процедуру 
      */
     public function finalCreateOrderProcedure($order)
     {
@@ -239,7 +239,7 @@ class OrdersHelper
             $order->phone = Phone::toSave($order->phone);
         }
 
-        // Добавим источник, с которого пришел пользователь
+        // Додамо джерело, з якого прийшов користувач
         if ($referer = UserReferer::getUserReferer()) {
             $order->referer_channel = $referer['medium'];
             $order->referer_source = $referer['source'];
@@ -261,7 +261,7 @@ class OrdersHelper
         if (!empty($user->id)) {
             $order->user_id = $user->id;
             
-            // Если у пользователя телефон пустой, но в заказе указан, добавим этот телефон пользователю
+            // Якщо у користувача телефон порожній, але в замовленні вказаний, додамо цей телефон користувачу
             if (empty($user->phone && !empty($order->phone))) {
                 /** @var UsersEntity $usersEntity */
                 $usersEntity = $this->entityFactory->get(UsersEntity::class);

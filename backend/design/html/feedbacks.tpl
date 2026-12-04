@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->general_feedback scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -30,7 +30,7 @@
     </div>
 </div>
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12">
@@ -81,7 +81,7 @@
 
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
                     <div class="post_wrap okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_check">
                                 <input class="hidden_check fn_check_all" type="checkbox" id="check_all_1" name="" value=""/>
@@ -92,7 +92,7 @@
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
 
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body">
                             {function name=comments_tree level=0}
                                 {foreach $feedbacks as $feedback}
@@ -165,7 +165,7 @@
                             {comments_tree feedbacks=$feedbacks}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check">
@@ -200,7 +200,7 @@
     {/if}
 </div>
 
-{*Форма ответа на сообщение*}
+{*Форма відповіді на повідомлення*}
 <div id="answer_popup" class="modal fade show" role="dialog">
     <div class="modal-dialog">
         <div class="modal-content">

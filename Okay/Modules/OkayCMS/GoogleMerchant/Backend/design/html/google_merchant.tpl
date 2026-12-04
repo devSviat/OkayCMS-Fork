@@ -1,6 +1,6 @@
 {$meta_title = $btr->okaycms__google_merchant__title|escape scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">
@@ -11,7 +11,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -34,7 +34,7 @@
     </div>
 {/if}
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -53,7 +53,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data" class="fn_fast_button fn_is_translit_alpha">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
     <input type="hidden" name="lang_id" value="{$lang_id}" />
@@ -177,7 +177,7 @@
                     {$btr->okaycms__google_merchant__edit_and_add_feeds|escape}
                 </div>
 
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="row">
                     <div class="col-md-12">
                         <button class="btn btn-info btn_big mb-1 fn_add_feed" type="submit" name="add_feed" value="1">
@@ -201,7 +201,7 @@
                                                 <div class="heading_box">
                                                     {$btr->okaycms__google_merchant__params|escape}
                                                 </div>
-                                                {*Вывод ошибок*}
+                                                {*Виведення помилок*}
                                                 {if isset($errors['feeds'][$feed->id])}
                                                     <div class="row">
                                                         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -281,7 +281,7 @@
                                                     {$btr->okaycms__google_merchant__upload_products|escape}
                                                 </div>
                                                 <div class="row">
-                                                    {* Категории для выгрузки *}
+                                                    {* Категорії для вивантаження *}
                                                     <div class="col-lg-6 col-md-6">
                                                         <div class="boxed match fn_toggle_wrap">
                                                             <div class="heading_box">
@@ -303,7 +303,7 @@
                                                         </div>
                                                     </div>
 
-                                                    {* Бренды для выгрузки *}
+                                                    {* Бренди для вивантаження *}
                                                     <div class="col-lg-6 col-md-6">
                                                         <div class="boxed match fn_toggle_wrap">
                                                             <div class="heading_box">
@@ -321,7 +321,7 @@
                                                         </div>
                                                     </div>
 
-                                                    {* Товары для выгрузки *}
+                                                    {* Товари для вивантаження *}
                                                     <div class="col-lg-6 col-md-12">
                                                         <div class="boxed fn_toggle_wrap min_height_210px">
                                                             {backend_compact_product_list
@@ -334,7 +334,7 @@
                                                         </div>
                                                     </div>
 
-                                                    {* Товары не для выгрузки *}
+                                                    {* Товари не для вивантаження *}
                                                     <div class="col-lg-6 col-md-12">
                                                         <div class="boxed fn_toggle_wrap min_height_210px">
                                                             {backend_compact_product_list

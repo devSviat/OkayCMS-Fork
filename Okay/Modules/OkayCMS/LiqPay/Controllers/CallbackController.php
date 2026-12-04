@@ -62,14 +62,14 @@ class CallbackController extends AbstractController
             exit;
         }
 
-        // Выберем заказ из базы
+        // Виберемо замовлення з бази
         $order = $ordersEntity->findOne(['id' => intval($orderId)]);
         if (empty($order)) {
             $logger->warning("LiqPay notice: 'Order not found'. Order №{$orderId}");
             die('Оплачиваемый заказ не найден');
         }
 
-        // Выбираем из базы соответствующий метод оплаты
+        // Вибираємо з бази відповідний метод оплати
         $method = $paymentsEntity->get(intval($order->payment_method_id));
         if (empty($method)) {
             $logger->warning("LiqPay notice: 'Method Not Allowed'. Order №{$orderId}");
@@ -81,7 +81,7 @@ class CallbackController extends AbstractController
         $settings = $paymentsEntity->getPaymentSettings($method->id);
         $payment_currency = $currenciesEntity->get(intval($method->currency_id));
 
-        // Валюта должна совпадать
+        // Валюта має збігатися
         if ($currency !== $payment_currency->code) {
             $logger->warning("LiqPay notice: 'bad currency'. Order №{$orderId}");
             $this->response->setContent("bad currency")->setStatusCode(400);
@@ -99,7 +99,7 @@ class CallbackController extends AbstractController
             exit;
         }
 
-        // Нельзя оплатить уже оплаченный заказ  
+        // Не можна оплатити вже оплачене замовлення  
         if ($order->paid) {
             $logger->warning("LiqPay notice: 'order already paid'. Order №{$orderId}");
             $this->response->setContent("order already paid")->setStatusCode(400);
@@ -114,14 +114,14 @@ class CallbackController extends AbstractController
             exit;
         }
 
-        // Установим статус оплачен
+        // Встановимо статус оплачено
         $ordersEntity->update(intval($order->id), ['paid'=>1]);
 
-        // Отправим уведомление на email
+        // Надішлемо повідомлення на email
         $notify->emailOrderUser(intval($order->id));
         $notify->emailOrderAdmin(intval($order->id));
 
-        // Спишем товары  
+        // Спишемо товари  
         $ordersEntity->close(intval($order->id));
 
     }

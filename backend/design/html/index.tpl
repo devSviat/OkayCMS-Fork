@@ -160,7 +160,7 @@
                         <span class="hidden-md-up">{$manager->login|escape}</span>
                     </a>
                 </div>
-                {*Счетчики уведомлений*}
+                {*Лічильники сповіщень*}
                 <div class="admin_notification">
                     <div class="notification_inner">
                         <span class="notification_title" href="">
@@ -258,7 +258,7 @@
                 </span>
             {/if}
         </div>
-        {*Меню админ. панели*}
+        {*Меню адмін. панелі*}
         <div class="sidebar sidebar-menu">
             <div class="scrollbar-inner menu_items fn_scroll_overlay">
                 <div>
@@ -339,7 +339,7 @@
             </div>
         </div>
     </nav>
-    {*Верхняя шапка*}
+    {*Верхня шапка*}
     <div class="page-container">
         {* Стилі цієї закладки є лише у вітрини (admintooltip): тут вона невидима, а з
            клавіатури отримувала фокус за краєм екрана. На сайт веде кнопка в шапці. *}
@@ -377,7 +377,7 @@
                     </div>
                 </footer>
              </div>
-            {*Быстрое сохранение*}
+            {*Швидке збереження*}
             <div class="fn_fast_save">
                 <div class="fn_fast_action_block fn_action_block">
                     <div class="action"></div>
@@ -407,7 +407,7 @@
             </div>
         </div>
 
-        {*Форма подтверждения действий*}
+        {*Форма підтвердження дій*}
         <div id="fn_action_modal" class="modal fade show" role="document">
             <div class="modal-dialog modal-md">
                 <div class="modal-content">
@@ -551,7 +551,7 @@
     $(function(){
 
         {if $config->dev_mode}
-            // При нажатии на лейбл под названием секции меню происходит копирование в буфер обмена
+            // При натисканні на лейбл під назвою секції меню відбувається копіювання в буфер обміну
             (function copyToBufferMenuSections() {
                 $('.fn_backend_menu_section').on('click', function(e) {
                     e.preventDefault();
@@ -624,7 +624,7 @@
             if($('form.fn_fast_button').length>0){
             {literal}
 
-            // Связка селектов массовых действий
+            // Зв'язка селектів масових дій
             $(document).on('change', '.fn_action_block:not(.fn_fast_action_block) select', function(e, trigger) {
                 if (!trigger) {
                     var name = $(this).attr('name'),
@@ -991,11 +991,11 @@
         $(this).closest(".fn_row").remove();
     });
     if($('.fn_remove').length > 0) {
-        // Подтверждение удаления
+        // Підтвердження видалення
         /*
-        * функция модального окна с подтверждением удаления
-        * принимает аргумент $this - по факту сама кнопка удаления
-        * функция вызывается прямо в файлах tpl
+        * функція модального вікна з підтвердженням видалення
+        * приймає аргумент $this - фактично сама кнопка видалення
+        * функція викликається прямо у файлах tpl
         * */
         function success_action ($this){
             // Назва об'єкта в питанні: «Підтвердити?» не казало, що саме видаляється.
@@ -1024,16 +1024,16 @@
     }
     {literal}
         if($(".fn_ajax_action,.fn_ajax_block").length>0) {
-            /* Функция аяксового обновления полей
-            * state - состояние объекта (включен/выключен)
-            * id - id обновляемой сущности
-            * controller - типо сущности
-            * action - обновляемое поле (поле в БД)
-            * класс "fn_ajax_block" у елемента - означает массовое обновление;
-            * если нужно:
-            * 1) добавить класс "fn_ajax_block" к блоку в котором хотите обновить несколько полей,
-            * 2) добавить класс "fn_ajax_element" к елементам, в блоке("fn_ajax_block"), которые хотите обновить
-            * .fn_ajax_element: аттрибут "name" - поле БД; val() - значение.
+            /* Функція аяксового оновлення полів
+            * state - стан об'єкта (увімкнено/вимкнено)
+            * id - id сутності, що оновлюється
+            * controller - тип сутності
+            * action - поле, що оновлюється (поле в БД)
+            * клас "fn_ajax_block" у елемента - означає масове оновлення;
+            * якщо потрібно:
+            * 1) додати клас "fn_ajax_block" до блоку, в якому хочете оновити декілька полів,
+            * 2) додати клас "fn_ajax_element" до елементів, у блоці("fn_ajax_block"), які хочете оновити
+            * .fn_ajax_element: атрибут "name" - поле БД; val() - значення.
             * */
             function ajax_action($this) {
                 var state, controller, session_id, action, id, values = {};
@@ -1091,7 +1091,7 @@
     {/literal}
 
     /*
-    * функции генерации мета данных
+    * функції генерації мета даних
     * */
     $(document).on('input', 'input[name="meta_title"]', function() { $('#fn_meta_title_counter').text( '('+$('input[name="meta_title"]').val().length+')' ); });
     $(document).on('input', 'textarea[name="meta_description"]', function() { $('#fn_meta_description_counter').text( '('+$('textarea[name="meta_description"]').val().replace(/\n/g, "\r\n").length+')' ); });
@@ -1106,7 +1106,7 @@
     if($('input').is('.fn_meta_field')) {
         $(window).on("load", function() {
 
-            // Автозаполнение мета-тегов
+            // Автозаповнення мета-тегів
             meta_title_touched = true;
             meta_keywords_touched = true;
             meta_description_touched = true;
@@ -1234,14 +1234,14 @@
         }
         return str_tm;
     }
-    /*функции генерации мета данных end*/
+    /*функції генерації мета даних end*/
 
     /* Вкладки ховають свій вміст, доки скрипт не покаже потрібну, тому чекати
        window.load не можна: одна повільна картинка лишає сторінку порожньою. */
     $(function () {
 
         /*
-        * Скрипт табов
+        * Скрипт табів
         * */
         $('.tabs').each(function(i) {
             var cur_nav = $(this).find('.tab_navigation'),
@@ -1284,10 +1284,10 @@
             history.pushState(null, null, newUrl);
             cur_tab.fadeIn(200);
         });
-        /*Скрипт табов end*/
+        /*Скрипт табів end*/
 
         /*
-        * скрипт сворачивания информационных блоков
+        * скрипт згортання інформаційних блоків
         * */
         $(document).on("click", ".fn_toggle_card", function () {
             $(this).closest(".fn_toggle_wrap").find('.fn_icon_arrow').toggleClass('rotate_180');
@@ -1295,7 +1295,7 @@
         });
 
         /*
-        * Блокировка автоформирования ссылки
+        * Блокування автоформування посилання
         * */
         $(document).on("click", ".fn_disable_url", function () {
             // У jQuery 4 .attr() повертає значення атрибута як є, а шаблони рендерять readonly="",
@@ -1306,7 +1306,7 @@
             }
             $("#block_translit").trigger("click");
         });
-        /*Блокировка автоформирования ссылки end*/
+        /*Блокування автоформування посилання end*/
 
         if( /Android|webOS|iPhone|iPad|iPod|BlackBerry/i.test(navigator.userAgent) ) {
             $('.selectpicker').selectpicker('mobile');

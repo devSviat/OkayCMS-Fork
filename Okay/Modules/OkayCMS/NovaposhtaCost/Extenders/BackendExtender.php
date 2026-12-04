@@ -55,7 +55,7 @@ class BackendExtender implements ExtensionInterface
     /**
      * @param $variants
      * @return mixed
-     * Метод корректирует данные для поля volume, т.к. оно decimal, туда нельзя строку писать
+     * Метод коригує дані для поля volume, бо воно decimal, туди не можна писати рядок
      */
     public function correctVariantsVolume(array $variants)
     {
@@ -126,7 +126,7 @@ class BackendExtender implements ExtensionInterface
                     if ($this->request->post('novaposhta_door_delivery')) {
                         $npDeliveryData->warehouse_id = '';
                         if (!$npDeliveryData->city_name = $this->request->post('novaposhta_city_name')) {
-                            // Если API заглючило, запомнить хоть что пользователь писал
+                            // Якщо API збоїть, запам'ятати хоч що користувач писав
                             $npDeliveryData->city_name = $this->request->post('novaposhta_city');
                         }
                         $npDeliveryData->area_name = $this->request->post('novaposhta_area_name');

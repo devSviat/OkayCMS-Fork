@@ -22,7 +22,7 @@ class HotlineRelationsEntity extends Entity
     protected static $tableAlias = 'hxr';
 
     /**
-     * Удаляем все категории
+     * Видаляємо всі категорії
      */
     public function removeAllCategories()
     {
@@ -37,7 +37,7 @@ class HotlineRelationsEntity extends Entity
 
     /**
      * @param string|integer $feedId
-     * Удаляем все категории закреплённые за определенным фидом
+     * Видаляємо всі категорії, закріплені за певним фідом
      */
     public function removeAllCategoriesByFeedId($feedId)
     {
@@ -52,7 +52,7 @@ class HotlineRelationsEntity extends Entity
     }
 
     /**
-     * Удаляем все бренды
+     * Видаляємо всі бренди
      */
     public function removeAllBrands()
     {
@@ -66,7 +66,7 @@ class HotlineRelationsEntity extends Entity
 
     /**
      * @param string|integer $feedId
-     * Удаляем все бренды закреплённые за определенным фидом
+     * Видаляємо всі бренди, закріплені за певним фідом
      */
     public function removeAllBrandsByFeedId($feedId)
     {
@@ -81,7 +81,7 @@ class HotlineRelationsEntity extends Entity
     }
 
     /**
-     * Удаляем все продукты
+     * Видаляємо всі продукти
      */
     public function removeAllRelatedProducts()
     {
@@ -94,7 +94,7 @@ class HotlineRelationsEntity extends Entity
     }
 
     /**
-     * Удаляем все закрепленные продукты не для выгрузки
+     * Видаляємо всі закріплені продукти не для вивантаження
      */
     public function removeAllNotRelatedProducts()
     {
@@ -108,7 +108,7 @@ class HotlineRelationsEntity extends Entity
 
     /**
      * @param array $rows
-     * Добавляем отношения
+     * Додаємо відношення
      */
     public function addRelations($rows)
     {
@@ -116,7 +116,7 @@ class HotlineRelationsEntity extends Entity
             $insert = $this->queryFactory->newInsert();
             $insert ->into($this->getTable())
                     ->addRows($rows);
-            $insert ->getStatement(); //Todo баг либы, только 1 или больше 2 записей
+            $insert ->getStatement(); //Todo баг бібліотеки, лише 1 або більше 2 записів
             $insert ->execute();
         }
 

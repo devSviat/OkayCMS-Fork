@@ -53,8 +53,8 @@ class FeedsHelper
     public function checkIfUaMainLanguageIs()
     {
         if ((!empty($this->uaLang))
-            && ($this->uaLang->enabled == 1)       //  если UA активный
-            && ($this->language->label != 'ua')     //  если UA не текущий
+            && ($this->uaLang->enabled == 1)       //  якщо UA активний
+            && ($this->language->label != 'ua')     //  якщо UA не поточний
         ) {
             return $this->uaLang;
         }

@@ -60,7 +60,7 @@ class ModulesEntity extends Entity
 
     public function delete($ids)
     {
-        // TODO тут должна быть возможность удаления файлов модуля и откат его миграций
+        // TODO тут має бути можливість видалення файлів модуля та відкату його міграцій
         return parent::delete($ids);
     }
 
@@ -69,7 +69,7 @@ class ModulesEntity extends Entity
         return $this->update($ids, ['enabled'=>0]);
     }
 
-    // TODO подумать над тем, чтоб модули автоматически индексировались в базу при заходе в вдминку, тогда этот метод будет не нужен
+    // TODO подумати над тим, щоб модулі автоматично індексувалися в базу під час заходу в адмінку, тоді цей метод буде не потрібен
     public function findNotInstalled($filterVendor = null, $filterModuleName = null)
     {
         

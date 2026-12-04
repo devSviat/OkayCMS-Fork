@@ -72,11 +72,11 @@ class RozetkaHelper
     }
 
     /**
-     * Метод возвращает итоговый запрос, который достаёт все товары с изображениями с свойствами.
-     * По результатам замеров, лучшие результаты производительности достигаются при джоине ленговых таблиц 
-     * после фильтрации.
-     * Фильтрация результатов и группировка свойств с изображениями вынесена в подзапрос, 
-     * который формируется методом getSubSelect()
+     * Метод повертає підсумковий запит, який дістає всі товари із зображеннями та властивостями.
+     * За результатами замірів, найкращі результати продуктивності досягаються при джойні ленг-таблиць 
+     * після фільтрації.
+     * Фільтрація результатів і групування властивостей із зображеннями винесені в підзапит, 
+     * який формується методом getSubSelect()
      *
      * @param string|integer $feedId
      * @param array $uploadCategories
@@ -107,8 +107,8 @@ class RozetkaHelper
     }
 
     /**
-     * Метод возвращает подзапрос, который фильтрует и сортирует результаты, здесь достаются только не мультиязычные 
-     * данные, кроме свойств. Свойства нужно доставать здесь, т.к. их группируем через GROUP_CONCAT()
+     * Метод повертає підзапит, який фільтрує та сортує результати, тут дістаються лише немультимовні 
+     * дані, окрім властивостей. Властивості потрібно діставати тут, бо їх групуємо через GROUP_CONCAT()
      *
      * @param string|integer $feedId
      * @param array $uploadCategories
@@ -156,8 +156,8 @@ class RozetkaHelper
             $sql->where('(v.stock >0 OR v.stock is NULL)');
         }
 
-        // Чтобы не писать запрос на группировку свойств и изображений, который может стать невалидным, используем
-        // feedHelper чтобы он добавил этот запрос
+        // Щоб не писати запит на групування властивостей і зображень, який може стати невалідним, використовуємо
+        // feedHelper, щоб він додав цей запит
         $sql = $this->feedHelper->joinImages($sql);
         $sql = $this->feedHelper->joinFeatures($sql);
         
@@ -165,17 +165,17 @@ class RozetkaHelper
     }
 
     /**
-     * Формируем описание офера в виде массива
+     * Формуємо опис оферу у вигляді масиву
      * 
-     * @param object $product строка выборки из базы (запрос формирующийся методом getQuery),
-     * но после отработки методов attachFeatures и attachImages.
-     * @param bool $addVariantUrl Если true будет добавлен урл на определенный вариант
+     * @param object $product рядок вибірки з бази (запит, що формується методом getQuery),
+     * але після відпрацювання методів attachFeatures і attachImages.
+     * @param bool $addVariantUrl Якщо true, буде додано урл на певний варіант
      * @return array
      * @throws \Exception
      */
     public function getItem($product, $addVariantUrl = false) : array
     {
-        // Указываем связку урла товара и его slug
+        // Вказуємо зв'язку урла товару та його slug
         ProductRoute::setUrlSlugAlias($product->url, $product->slug_url);
         if ($addVariantUrl) {
             $result['url']['data'] = Router::generateUrl('product', ['url' => $product->url, 'variantId' => $product->variant_id], true);
@@ -188,7 +188,7 @@ class RozetkaHelper
         $price = $product->price;
         $comparePrice = $product->compare_price;
         if (isset($this->allCurrencies[$product->currency_id])) {
-            // Переводим в основную валюту сайта
+            // Переводимо в основну валюту сайту
             $variantCurrency = $this->allCurrencies[$product->currency_id];
             if (!empty($product->currency_id) && $variantCurrency->rate_from != $variantCurrency->rate_to) {
                 $price = round($product->price * $variantCurrency->rate_to / $variantCurrency->rate_from, 2);

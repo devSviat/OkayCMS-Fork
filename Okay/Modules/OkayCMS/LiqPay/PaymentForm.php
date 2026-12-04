@@ -50,7 +50,7 @@ class PaymentForm extends AbstractModule implements PaymentFormInterface
 
         $price = $this->money->convert($order->total_price, $paymentMethod->currency_id, false, false, 2);
 
-        // описание заказа
+        // опис замовлення
         // order description
         $desc = 'Оплата заказа №'.$order->id;
 

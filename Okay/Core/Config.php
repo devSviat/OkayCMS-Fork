@@ -7,20 +7,20 @@ namespace Okay\Core;
 use Okay\Core\DebugBar\DebugBar;
 
 /**
- * Класс-обертка для конфигурационного файла с настройками магазина
- * В отличие от класса Settings, Config оперирует низкоуровневыми настройками, например найстройками базы данных.
+ * Клас-обгортка для конфігураційного файлу з налаштуваннями магазину
+ * На відміну від класу Settings, Config оперує низькорівневими налаштуваннями, наприклад налаштуваннями бази даних.
  */
 class Config
 {
 
-    /*Версия системы*/
+    /*Версія системи*/
     public string $version = '4.5.3';
     /*Версія форку (лінійка релізів okaycms-fork/vX.Y.Z)*/
     public string $forkVersion = '1.13.1';
-    /*Тип системы*/
+    /*Тип системи*/
     public string $version_type = 'pro';
 
-    /*Файл для хранения настроек*/
+    /*Файл для зберігання налаштувань*/
     public string $configFile;
     public string $configLocalFile;
 
@@ -40,7 +40,7 @@ class Config
      * @param $name
      * @return mixed|null
      * @throws \Exception
-     * Выбор конфига
+     * Вибір конфігу
      */
     public function get($name)
     {
@@ -58,7 +58,7 @@ class Config
     /**
      * @param $name
      * @param $value
-     * Запись данных в конфиг
+     * Запис даних у конфіг
      */
     public function set($name, $value)
     {
@@ -66,7 +66,7 @@ class Config
             return;
         }
 
-        // Определяем в каком файле конфига переопределять значения
+        // Визначаємо, у якому файлі конфігу перевизначати значення
         if (isset($this->localVars[$name])) {
             $configFile = $this->configLocalFile;
         } else {
@@ -91,13 +91,13 @@ class Config
         $this->set($name, $value);
     }
 
-    /*Формирование токена*/
+    /*Формування токена*/
     public function token($text): string
     {
         return md5($text.$this->salt);
     }
 
-    /*Проверка токена*/
+    /*Перевірка токена*/
     public function checkToken($text, $token): bool
     {
         if(!empty($token) && $token === $this->token($text)) {
@@ -108,16 +108,16 @@ class Config
     
     private function initConfig()
     {
-        /*Читаем настройки из дефолтного файла*/
+        /*Читаємо налаштування з типового файлу*/
         $ini = parse_ini_file($this->configFile);
-        /*Записываем настройку как переменную класса*/
+        /*Записуємо налаштування як змінну класу*/
         foreach ($ini as $var=>$value) {
             $this->masterVars[$var] = $value;
             $this->vars[$var] = $value;
             DebugBar::setConfigValue($var, $value, 'core');
         }
 
-        /*Заменяем настройки, если есть локальный конфиг*/
+        /*Замінюємо налаштування, якщо є локальний конфіг*/
         if (file_exists($this->configLocalFile)) {
             $ini = parse_ini_file($this->configLocalFile);
             foreach ($ini as $var => $value) {
@@ -126,25 +126,25 @@ class Config
             }
         }
 
-        // Вычисляем DOCUMENT_ROOT вручную, так как иногда в нем находится что-то левое
+        // Обчислюємо DOCUMENT_ROOT вручну, бо іноді в ньому лежить щось стороннє
         if (($localPath = getenv("SCRIPT_NAME")) && ($absolutePath = getenv("SCRIPT_FILENAME"))) {
             $_SERVER['DOCUMENT_ROOT'] = substr($absolutePath,0, strpos($absolutePath, $localPath));
         }
 
-        // Определяем корневую директорию сайта
+        // Визначаємо кореневу директорію сайту
         $this->vars['root_dir'] =  dirname(__DIR__, 2).DIRECTORY_SEPARATOR;
 
-        // Максимальный размер загружаемых файлов
+        // Максимальний розмір файлів, що завантажуються
         $max_upload = (int)(ini_get('upload_max_filesize'));
         $max_post = (int)(ini_get('post_max_size'));
         $memory_limit = (int)(ini_get('memory_limit'));
         $this->vars['max_upload_filesize'] = min($max_upload, $max_post, $memory_limit)*1024*1024;
 
-        // Соль (разная для каждой копии сайта, изменяющаяся при изменении config-файла)
+        // Сіль (різна для кожної копії сайту, змінюється під час зміни config-файлу)
         $s = stat($this->configFile);
         $this->salt = $this->vars['salt'] = md5(md5_file($this->configFile).$s['dev'].$s['ino'].$s['uid'].$s['mtime']);
 
-        // Часовой пояс
+        // Часовий пояс
         if (!empty($this->vars['php_timezone'])) {
             date_default_timezone_set($this->vars['php_timezone']);
         }

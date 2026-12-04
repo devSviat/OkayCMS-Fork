@@ -1,6 +1,6 @@
 {$meta_title = $btr->left_setting_router_title scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-md-12">
         <div class="wrap_heading">
@@ -14,7 +14,7 @@
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -37,7 +37,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
 
@@ -90,7 +90,7 @@
     </div>
 
     <div class="row">
-        {* Группа урлов категорий *}
+        {* Група урлів категорій *}
         <div class="col-lg-6 col-md-12 pr-0">
             <div class="boxed fn_toggle_wrap min_height_270px">
                 <div class="heading_box">
@@ -149,7 +149,7 @@
             </div>
         </div>
         
-        {* Группа урлов товаров *}
+        {* Група урлів товарів *}
         <div class="col-lg-6 col-md-12">
             <div class="boxed fn_toggle_wrap min_height_270px">
                 <div class="heading_box">
@@ -208,7 +208,7 @@
             </div>
         </div>
 
-        {* Группа урлов брендов *}
+        {* Група урлів брендів *}
         <div class="col-lg-6 col-md-12 pr-0">
             <div class="boxed fn_toggle_wrap">
                 <div class="heading_box">
@@ -250,7 +250,7 @@
             </div>
         </div>
 
-        {* Группа урлов для общих разделов *}
+        {* Група урлів для загальних розділів *}
         <div class="col-lg-6 col-md-12">
             <div class="boxed fn_toggle_wrap">
                 <div class="heading_box">
@@ -322,7 +322,7 @@
             </div>
         </div>
 
-        {* Группа урлов категорий блога *}
+        {* Група урлів категорій блогу *}
         <div class="col-lg-6 col-md-12 pr-0">
             <div class="boxed fn_toggle_wrap min_height_270px">
                 <div class="heading_box">
@@ -381,7 +381,7 @@
             </div>
         </div>
 
-        {* Группа урлов записей блога *}
+        {* Група урлів записів блогу *}
         <div class="col-lg-6 col-md-12">
             <div class="boxed fn_toggle_wrap min_height_270px">
                 <div class="heading_box">

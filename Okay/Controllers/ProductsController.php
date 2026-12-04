@@ -56,7 +56,7 @@ class ProductsController extends AbstractController
 
         $metaArray = $filterHelper->getMetaArray($filtersUrl);
 
-        // Если в строке есть параметры которые не должны быть в фильтре, либо параметры с другой категории, бросаем 404
+        // Якщо в рядку є параметри, яких не має бути у фільтрі, або параметри з іншої категорії, кидаємо 404
         if (!empty($metaArray['features_values'])
             && array_intersect_key($metaArray['features_values'], $catalogFeatures) !== $metaArray['features_values']
         ) {
@@ -72,7 +72,7 @@ class ProductsController extends AbstractController
                 $catalogFeatures
             );
         } else {
-            // если включена отложенная загрузка фильтров, установим отдельно возможные значения свойств
+            // якщо ввімкнено відкладене завантаження фільтрів, встановимо окремо можливі значення властивостей
             $catalogFeatures = $catalogHelper->setDeferredAvailableFeatures($productsFilter, $catalogFeatures);
         }
         
@@ -85,10 +85,10 @@ class ProductsController extends AbstractController
             return false;
         }
 
-        // Товары
+        // Товари
         $products = $productsHelper->getList($productsFilter, $productsSort);
         
-        // Если нашелся только один товар, перенаправим сразу на него
+        // Якщо знайшовся лише один товар, перенаправимо одразу на нього
         if (!empty($productsFilter['keyword']) && count($products) == 1) {
             $product = reset($products);
             Response::redirectTo(Router::generateUrl('product', [
@@ -225,7 +225,7 @@ class ProductsController extends AbstractController
         ProductsHelper $productsHelper,
                        $filtersUrl = ''
     ) {
-        // Если ленивая отложенная загрузка фильтра отключена, этот метод должен давать 404
+        // Якщо лінива відкладене завантаження фільтра вимкнено, цей метод має давати 404
         if (!$this->settings->get('deferred_load_features')) {
             return false;
         }

@@ -17,7 +17,7 @@ class LanguageAdmin extends IndexAdmin
         $langList = $languagesCore->getLangList();
         $updateLanguage = new \stdClass();
         
-        /*Принимаем информацию о языке сайта*/
+        /*Приймаємо інформацію про мову сайту*/
         if ($this->request->method('post')) {
             $updateLanguage->id      = $this->request->post('id', 'integer');
             $updateLanguage->enabled = $this->request->post('enabled', 'integer');
@@ -33,7 +33,7 @@ class LanguageAdmin extends IndexAdmin
                 } elseif (($l = $languagesEntity->get((string)$updateLanguage->label)) && $l->id!=$updateLanguage->id) {
                     $this->postRedirectGet->storeMessageError('label_exists');
                 } else {
-                    /*Добавление/Обновление языка*/
+                    /*Додавання/Оновлення мови*/
                     $updateLanguage->id = $languagesEntity->add($updateLanguage);
                     $this->postRedirectGet->requireAdded($updateLanguage->id);
                     $this->postRedirectGet->storeMessageSuccess('added');

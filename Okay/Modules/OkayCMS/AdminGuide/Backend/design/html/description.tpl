@@ -1625,7 +1625,7 @@ $(window).on("load", function() {
 </div>
 
 
-{* Подключаем редактор кода *}
+{* Підключаємо редактор коду *}
 <link rel="stylesheet" href="../backend/design/js/codemirror/lib/codemirror.css">
 <link rel="stylesheet" href="../backend/design/js/codemirror/theme/monokai.css">
 <script src="../backend/design/js/codemirror/lib/codemirror.js"></script>
@@ -1685,7 +1685,7 @@ $(window).on("load", function() {
         $(".fn_new_image_item").remove();
         var new_image_tem_clone = $(".fn_new_spec_image_item").clone(true);
         $(".fn_new_spec_image_item").remove();
-        // Или перетаскиванием
+        // Або перетягуванням
         if(window.File && window.FileReader && window.FileList) {
 
             $(".fn_dropzone").on('dragover', function (e){

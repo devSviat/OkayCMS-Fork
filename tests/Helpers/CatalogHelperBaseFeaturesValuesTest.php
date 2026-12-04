@@ -9,17 +9,17 @@ use PHPUnit\Framework\TestCase;
 use ReflectionClass;
 
 /**
- * Пиним сужение выборки в CatalogHelper::getBaseFeaturesValues().
+ * Фіксуємо звуження вибірки в CatalogHelper::getBaseFeaturesValues().
  *
- * Потеря сужения не падает и не видна в разметке: FeaturesValuesEntity вернёт
- * значения всего каталога, вызывающий отбросит чужие циклом, страница
- * отрисуется так же — просто медленнее на порядок.
+ * Втрата звуження не падає і не видна в розмітці: FeaturesValuesEntity поверне
+ * значення всього каталогу, викликач відкине чужі циклом, сторінка
+ * відмалюється так само — просто повільніше на порядок.
  */
 class CatalogHelperBaseFeaturesValuesTest extends TestCase
 {
     /**
-     * Хелпер собирается без конструктора: getBaseFeaturesValues() читает только
-     * filterHelper, а остальные зависимости тянут за собой половину ядра.
+     * Хелпер збирається без конструктора: getBaseFeaturesValues() читає лише
+     * filterHelper, а решта залежностей тягнуть за собою пів ядра.
      */
     private function makeHelper(FilterHelper $filterHelper): CatalogHelper
     {
@@ -32,7 +32,7 @@ class CatalogHelperBaseFeaturesValuesTest extends TestCase
     }
 
     /**
-     * @param int[] $featureIds id свойств; ключами массива их делает FilterHelper::setFeatures()
+     * @param int[] $featureIds id властивостей; ключами масиву їх робить FilterHelper::setFeatures()
      * @param array<string, mixed> $featuresValuesFilter
      */
     private function makeFilterHelper(array $featureIds, array $featuresValuesFilter = []): FilterHelper
@@ -112,8 +112,8 @@ class CatalogHelperBaseFeaturesValuesTest extends TestCase
     }
 
     /**
-     * Пустой массив в фильтре Entity отбрасывает условие целиком, поэтому
-     * ключа не должно быть вовсе.
+     * Порожній масив у фільтрі Entity відкидає умову повністю, тому
+     * ключа не має бути взагалі.
      */
     public function testAddsNoFeatureIdWithoutFeatures(): void
     {
@@ -141,8 +141,8 @@ class CatalogHelperBaseFeaturesValuesTest extends TestCase
     }
 
     /**
-     * Ключи массива не источник истины: getFeatures() отдаёт результат через
-     * ExtenderFacade, и модуль волен переложить массив как угодно.
+     * Ключі масиву не джерело істини: getFeatures() віддає результат через
+     * ExtenderFacade, і модуль вільний переукласти масив як завгодно.
      */
     public function testTakesIdFromFeatureObjectNotFromArrayKey(): void
     {
@@ -157,9 +157,9 @@ class CatalogHelperBaseFeaturesValuesTest extends TestCase
     }
 
     /**
-     * Свойства держит FilterHelper. Обращение к $this->features внутри    /**
-     * Свойства держит FilterHelper. Обращение к $this->features внутри
-     * CatalogHelper молчит: empty() на необъявленном свойстве не предупреждает.
+     * Властивості тримає FilterHelper. Звернення до $this->features всередині    /**
+     * Властивості тримає FilterHelper. Звернення до $this->features всередині
+     * CatalogHelper мовчить: empty() на неоголошеній властивості не попереджає.
      */
     public function testReadsFeaturesThroughFilterHelperOnly(): void
     {

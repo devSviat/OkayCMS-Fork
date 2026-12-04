@@ -52,7 +52,7 @@ class BackendVariantsHelper
             }
         }
 
-        // Удалить непереданные варианты
+        // Видалити непередані варіанти
         $current_variants = $this->variantsEntity->find(['product_id'=>$product->id]);
         foreach ($current_variants as $current_variant) {
             if (!in_array($current_variant->id, $variantsIds)) {
@@ -60,7 +60,7 @@ class BackendVariantsHelper
             }
         }
 
-        // Отсортировать варианты
+        // Відсортувати варіанти
         asort($variantsIds);
         $i = 0;
         foreach ($variantsIds as $variant_id) {

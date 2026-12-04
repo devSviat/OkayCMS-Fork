@@ -114,7 +114,7 @@ class Init extends AbstractInit
             [BackendExtender::class, 'correctVariantsVolume']
         );
         
-        // В админке в заказе достаём данные по доставке
+        // В адмінці в замовленні дістаємо дані щодо доставки
         $this->registerQueueExtension(
             [BackendOrdersHelper::class, 'findOrder'],
             [BackendExtender::class, 'getDeliveryDataProcedure']
@@ -124,13 +124,13 @@ class Init extends AbstractInit
             [FrontExtender::class, 'getDeliveryDataProcedure']
         );
 
-        // В админке в заказе обновляем данные по доставке
+        // В адмінці в замовленні оновлюємо дані щодо доставки
         $this->registerQueueExtension(
             [BackendOrdersHelper::class, 'executeCustomPost'],
             [BackendExtender::class, 'updateDeliveryDataProcedure']
         );
 
-        // Добавляемся в импорт
+        // Додаємося в імпорт
         $this->addBackendBlock('import_fields_association', 'import_fields_association.tpl');
 
         $this->registerChainExtension(

@@ -747,7 +747,7 @@ location / { try_files /does_not_exist /index.php?$args; }
 | `/composer.json`, `/composer.lock` | залежності з точними версіями |
 | `/phpunit.xml`, `/phpstan.neon`, `/phpcs.xml.dist` | конфігурація проєкту |
 | `/ok` | вихідний код точки входу CLI |
-| `/README.md`, `/CLAUDE.md`, `/PRODUCT.md` | внутрішня документація |
+| `/README.md`, `/CLAUDE.md`, `/AGENTS.md`, `/PRODUCT.md` | внутрішня документація |
 | `/backend/Controllers/*.php` | fatal error з іменами класів і шляхами |
 
 Причина та сама, що й у nginx: фінальне правило віддавало у фронт-контролер лише **неіснуючі**

@@ -12,12 +12,12 @@ class ResizeController extends AbstractController
     
     public function resize(Image $image, ResizeHelper $resizeHelper, $object, $filename)
     {
-        // Ответ бинарный (картинка). Нельзя допускать, чтобы PHP-deprecation
-        // (например, из GD/Gregwar resize-адаптеров или WebPConvert на PHP 8.1+)
-        // попал в поток байтов и повредил изображение. Полностью убираем
-        // deprecation из error_reporting (display_errors недостаточно: Xdebug и
-        // сторонние обработчики ошибок его игнорируют). Ошибки уровнем выше
-        // (warning/error) продолжают репортиться и логироваться.
+        // Відповідь бінарна (картинка). Не можна допускати, щоб PHP-deprecation
+        // (наприклад, з GD/Gregwar resize-адаптерів або WebPConvert на PHP 8.1+)
+        // потрапив у потік байтів і пошкодив зображення. Повністю прибираємо
+        // deprecation з error_reporting (display_errors недостатньо: Xdebug і
+        // сторонні обробники помилок його ігнорують). Помилки рівнем вище
+        // (warning/error) і далі репортяться та логуються.
         ini_set('display_errors', '0');
         error_reporting(error_reporting() & ~(E_DEPRECATED | E_USER_DEPRECATED));
 

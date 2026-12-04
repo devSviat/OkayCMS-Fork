@@ -87,14 +87,14 @@ class CatalogHelper
 
         if (!empty($catalogFeatures)) {
             /**
-             * Получаем значения свойств для каталога, чтобы на страницах фильтров убрать фильтры
-             * у которых изначально был только один вариант выбора
+             * Отримуємо значення властивостей для каталогу, щоб на сторінках фільтрів прибрати фільтри
+             * у яких спочатку був лише один варіант вибору
              */
             $baseFeaturesValues = $this->getBaseFeaturesValues(null, $this->settings->get('missing_products'));
 
             $catalogFeatures = $this->addSelectedFeaturesValues($productsFilter, $catalogFeatures);
 
-            // Достаём значения свойств текущей категории
+            // Дістаємо значення властивостей поточної категорії
             $featuresValuesFilter = $this->filterHelper->prepareFilterGetFeaturesValues($productsFilter, null, $this->settings->get('missing_products'));
             foreach ($this->filterHelper->getFeaturesValues($featuresValuesFilter) as $featureValue) {
                 if (isset($catalogFeatures[$featureValue->feature_id])) {
@@ -105,10 +105,10 @@ class CatalogHelper
 
             $unusedFeatures = 0;
             foreach ($catalogFeatures as $i => $feature) {
-                // Если хоть одно значение свойства выбрано, его убирать нельзя
+                // Якщо хоч одне значення властивості вибрано, його прибирати не можна
                 if (empty($productsFilter['features'][$feature->id])) {
-                    // На странице фильтра убираем свойства у которых вообще нет значений (отфильтровались)
-                    // или они изначально имели только один вариант выбора
+                    // На сторінці фільтра прибираємо властивості, у яких взагалі немає значень (відфільтрувалися)
+                    // або вони спочатку мали лише один варіант вибору
                     if (
                         // Обмеження рахуємо лише додатне: викликачі беруть його з
                         // features_max_count_products, а порожнє поле в адмінці дає 0 —
@@ -134,7 +134,7 @@ class CatalogHelper
 
         $catalogPrices = $this->productsEntity->getPriceRange($rangeFilter);
 
-        // Установим возможные значения свойств
+        // Встановимо можливі значення властивостей
         $this->metaRobotsHelper->setAvailableFeatures($catalogFeatures);
 
         $this->design->assign('catalog_categories', $catalogCategories);
@@ -197,7 +197,7 @@ class CatalogHelper
     }
 
     /**
-     * Метод возвращает данные для Ajax ответа при фильтрации
+     * Метод повертає дані для Ajax відповіді при фільтрації
      *
      * @return object
      */
@@ -218,10 +218,10 @@ class CatalogHelper
             $filter['in_stock'] = true;
         }
         
-        // Вычисляем количество страниц
+        // Обчислюємо кількість сторінок
         $productsCount = $this->productsEntity->count($filter);
 
-        // Показать все страницы сразу
+        // Показати всі сторінки одразу
         $maxAllPages = okay_page_all_max_items($this->settings->get('catalog_page_all_max_items'));
 
         // Шаблон бере готове рішення, а не повторює цю логіку: порівняння
@@ -235,7 +235,7 @@ class CatalogHelper
             $itemsPerPage = min($productsCount, $maxAllPages);
         }
 
-        // Если не задана, то равна 1
+        // Якщо не задана, то дорівнює 1
         $currentPage = max(1, (int)$currentPage);
         $design->assign('current_page_num', $currentPage);
         $design->assign('is_all_pages', $allPages);
@@ -363,15 +363,15 @@ class CatalogHelper
     }
 
     /**
-     * Метод возвращает базовые значения свойств (без учёта фильтрации)
-     * Используется на странице фильтра, и нужно, чтобы определить у фильтра один вариант значения (который нужно скрыть)
-     * или изначально было много значений, тогда такой фильтр остаётся
+     * Метод повертає базові значення властивостей (без урахування фільтрації)
+     * Використовується на сторінці фільтра, і потрібно, щоб визначити у фільтра один варіант значення (який потрібно сховати)
+     * або спочатку було багато значень, тоді такий фільтр залишається
      */
     public function getBaseFeaturesValues(?array $filter = null, ?string $missingProducts = null): array
     {
         $filter ??= $this->filterHelper->getFeaturesValuesFilter();
 
-        // Если скрываем из каталога товары не в наличии, значит и в фильтре их значения тоже не нужны будут
+        // Якщо ховаємо з каталогу товари не в наявності, значить і у фільтрі їхні значення теж не будуть потрібні
         if ($missingProducts === MISSING_PRODUCTS_HIDE) {
             $filter['in_stock'] = true;
         }
@@ -380,17 +380,17 @@ class CatalogHelper
             $filter['product_keyword'] = $keyword;
         }
 
-        // Свойства фильтра хранит FilterHelper. Без сужения выбираются значения
-        // всего каталога, а вызывающему нужны только эти.
+        // Властивості фільтра зберігає FilterHelper. Без звуження вибираються значення
+        // всього каталогу, а викликачу потрібні лише ці.
         $features = $this->filterHelper->getFeatures();
         if (empty($filter['feature_id']) && !empty($features)) {
-            // id берём из объекта, а не из ключа: getFeatures() расширяемый.
+            // id беремо з об'єкта, а не з ключа: getFeatures() розширюваний.
             $filter['feature_id'] = array_map(static fn(object $feature) => $feature->id, $features);
         }
 
         /**
-         * Получаем значения свойств для категории, чтобы на страницах фильтров убрать фильтры
-         * у которых изначально был только один вариант выбора
+         * Отримуємо значення властивостей для категорії, щоб на сторінках фільтрів прибрати фільтри
+         * у яких спочатку був лише один варіант вибору
          */
         $baseFeaturesValues = [];
         foreach ($this->filterHelper->getFeaturesValues($filter) as $fv) {
@@ -469,7 +469,7 @@ class CatalogHelper
             return ExtenderFacade::execute(__METHOD__, false, func_get_args());
         }
 
-        // Сортировка товаров, сохраняем в сессии, чтобы текущая сортировка оставалась для всего сайта
+        // Сортування товарів, зберігаємо в сесії, щоб поточне сортування залишалося для всього сайту
         if (!empty($currentSort)) {
             $_SESSION['sort'] = $currentSort;
         }

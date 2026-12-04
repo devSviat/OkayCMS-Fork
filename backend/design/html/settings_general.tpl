@@ -1,13 +1,13 @@
 {$meta_title = $btr->settings_general_sites scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->settings_general_sites|escape}</div>
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -30,7 +30,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
 
@@ -43,7 +43,7 @@
                         <a class="btn-minimize" href="javascript:;" ><span class="fn_icon_arrow">{include file='svg_icon.tpl' svgId='chevron_down'}</span></a>
                     </div>
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="toggle_body_wrap on fn_card">
                     <div class="row">
                         <div class="col-md-6">
@@ -116,7 +116,7 @@
         </div>
     </div>
 
-    {*Параметры элемента*}
+    {*Параметри елемента*}
     <div class="row">
         <div class="col-lg-12 col-md-12">
             <div class="boxed fn_toggle_wrap min_height_210px">

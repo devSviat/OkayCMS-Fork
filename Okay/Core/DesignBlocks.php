@@ -11,10 +11,10 @@ use Okay\Core\OkayContainer\MethodDI;
  * Class DesignBlocks
  * @package Okay\Core
  * 
- * Класс для работы с блоками в админке. Чтобы зарегистрировать ещё один блок,
- * нужно добавить его здесь и добавить его вызов в соответствующем месте админки
+ * Клас для роботи з блоками в адмінці. Щоб зареєструвати ще один блок,
+ * потрібно додати його тут і додати його виклик у відповідному місці адмінки
  * 
- * Пример вызова:
+ * Приклад виклику:
     <div class="okay_block_wrap">
         {$block = {get_design_block block="product_variant"}}
         {if !empty($block) || $config->dev_mode}
@@ -31,7 +31,7 @@ class DesignBlocks
     use MethodDI;
 
     /**
-     * @var array список зарегистрированных блоков
+     * @var array список зареєстрованих блоків
      */
     private $registeredBlocks;
     
@@ -49,13 +49,13 @@ class DesignBlocks
     }
 
     /**
-     * @param string $blockName название блока
+     * @param string $blockName назва блоку
      *
-     * @param string $blockTplFile путь к .tpl файлу из модуля, который представляет верстку блока
-     * @param string $callback callback ф-ция, которую нужно выполнить во время отработки шортблока
+     * @param string $blockTplFile шлях до .tpl файлу з модуля, який є версткою блоку
+     * @param string $callback callback-функція, яку потрібно виконати під час відпрацювання шортблоку
      * @throws \Exception
      *
-     * Регистрация блока для админки
+     * Реєстрація блоку для адмінки
      */
     public function registerBlock($blockName, $blockTplFile, $callback = null)
     {
@@ -73,19 +73,19 @@ class DesignBlocks
     /**
      * @param string $blockName
      * @return string
-     * Метод компилирует и возвращает HTML блока
+     * Метод компілює і повертає HTML блоку
      */
     public function getBlockHtml($blockName)
     {
         $blockHtml = '';
         if (!empty($this->registeredBlocks[$blockName])) {
-            // Разворачиваем, потому что модули регистрируются обратно тому,
-            // как они расположены в админ панели, а их отображение должно соответствовать
-            // порядку в админ панели
+            // Розвертаємо, бо модулі реєструються у зворотному порядку до того,
+            // як вони розташовані в адмін-панелі, а їх відображення має відповідати
+            // порядку в адмін-панелі
             $reversedBlocks = array_reverse($this->registeredBlocks[$blockName]);
             foreach ($reversedBlocks as $blockTplFile) {
                 DebugBar::startDesignBlockFetch($blockTplFile);
-                // Если с блоком регистрировали калбеки, запускаем их в порядке регистрации
+                // Якщо з блоком реєстрували колбеки, запускаємо їх у порядку реєстрації
                 if (!empty($this->callbacks[$blockName][$blockTplFile])) {
                     foreach ($this->callbacks[$blockName][$blockTplFile] as $callback) {
                         call_user_func_array($callback, $this->getMethodArguments(new \ReflectionFunction($callback)));

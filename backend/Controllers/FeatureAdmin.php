@@ -30,7 +30,7 @@ class FeatureAdmin extends IndexAdmin
             if ($error = $backendValidateHelper->getFeatureValidateError($feature)) {
                 $this->design->assign('message_error', $error);
             } else {
-                /*Добавление/Обновление свойства*/
+                /*Додавання/Оновлення властивості*/
                 if (empty($feature->id)) {
                     $feature   = $backendFeaturesHelper->prepareAdd($feature);
                     $feature->id = $backendFeaturesHelper->add($feature);
@@ -90,7 +90,7 @@ class FeatureAdmin extends IndexAdmin
             }
 
             if ($neededPostRedirectGet) {
-                //  сохранить и выход в список
+                //  зберегти і вихід у список
                 $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                 if ($buttonRedirectToList == 1) {
                     $urlRedirectToList = $this->postRedirectGet->getUrlRedirectToList('FeaturesAdmin');

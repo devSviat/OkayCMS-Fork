@@ -72,7 +72,7 @@
 
 <script>
 
-    //> Добавление товара в список
+    //> Додавання товару в список
     var {$name}_compact_product_list_item_add = $('#{$name}_compact_product_list_item_add').clone(true);
     $('#{$name}_compact_product_list_item_add').remove();
     {$name}_compact_product_list_item_add.removeAttr('id');
@@ -107,7 +107,7 @@
                 return "<div>" + (suggestions.data.image?"<img align=absmiddle src='"+suggestions.data.image+"'> ":'') + "</div>" +  "<span>" + suggestions.value.replace(new RegExp(pattern, 'gi'), '<strong>$1<\/strong>') + "</span>";
             }
     });
-    //> Удаление товара из списка
+    //> Видалення товару зі списку
     $(document).on( "click", ".fn_remove_item", function() {
         $(this).closest(".fn_row").fadeOut(200, function() { $(this).remove(); });
         return false;

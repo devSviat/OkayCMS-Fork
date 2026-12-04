@@ -411,7 +411,7 @@
                         </div>
                         <div class="block block--boxed block--border mobile_tab__content">
                             <div class="fn_wishlist_page products_list row">
-                                {* Список избранных товаров *}
+                                {* Список обраних товарів *}
                                 {foreach $wishlist->products as $product}
                                     <div class="product_item no_hover col-xs-6 col-sm-4 col-md-6 col-lg-4 col-xl-3">
                                         {include "product_list.tpl"}

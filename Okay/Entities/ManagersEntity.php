@@ -62,7 +62,7 @@ class ManagersEntity extends Entity
         return ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
     }
 
-    /*Добавление менеджера*/
+    /*Додавання менеджера*/
     public function add($manager)
     {
 
@@ -71,7 +71,7 @@ class ManagersEntity extends Entity
         
         $manager = (object)$manager;
         if (!empty($manager->password)) {
-            // захешировать пароль
+            // захешувати пароль
             $manager->password = $managersCore->hashPassword($manager->password);
         }
 
@@ -83,7 +83,7 @@ class ManagersEntity extends Entity
             if (count(array_diff($managersCore->getAllPermissions(), $manager->permissions))>0) {
                 $manager->permissions = implode(",", array_intersect($managersCore->getAllPermissions(), $manager->permissions));
             } else {
-                // все права
+                // усі права
                 $manager->permissions = null;
             }
         }
@@ -91,7 +91,7 @@ class ManagersEntity extends Entity
         return parent::add($manager);
     }
 
-    /*Обновление менеджеров*/
+    /*Оновлення менеджерів*/
     public function update($id, $manager)
     {
         /** @var \Okay\Core\Managers $managersCore */
@@ -99,7 +99,7 @@ class ManagersEntity extends Entity
         
         $manager = (object)$manager;
         if (!empty($manager->password)) {
-            // захешировать пароль
+            // захешувати пароль
             $manager->password = $managersCore->hashPassword($manager->password);
         }
 
@@ -111,7 +111,7 @@ class ManagersEntity extends Entity
             if (count(array_diff($managersCore->getAllPermissions(), $manager->permissions))>0) {
                 $manager->permissions = implode(",", array_intersect($managersCore->getAllPermissions(), $manager->permissions));
             } else {
-                // все права
+                // усі права
                 $manager->permissions = null;
             }
         }

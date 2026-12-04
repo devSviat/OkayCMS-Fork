@@ -7,7 +7,7 @@ namespace Okay\Admin\Controllers;
 class SystemAdmin extends IndexAdmin
 {
 
-    /*Информация о системе*/
+    /*Інформація про систему*/
     public function fetch()
     {
         $phpVersion = phpversion();

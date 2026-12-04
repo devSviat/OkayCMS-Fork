@@ -30,14 +30,14 @@ class TplMod
         $config = $SL->getService(Config::class);
         
         if ($config->get('disable_tpl_mod')) {
-            return $content; // todo отключение модификаторов
+            return $content; // todo відключення модифікаторів
         }
         
         $res = $this->parser->parse($content);
         
         $this->walkByFile($res, $mods);
         
-        //print $this->build($res);die; // todo вывод содержимого файла
+        //print $this->build($res);die; // todo вивід вмісту файлу
         
         return $this->build($res);
     }
@@ -260,7 +260,7 @@ class TplMod
             if (!str_contains($node->getOriginalElement(), '<textarea')) {
                 $resultString .= PHP_EOL;
                 
-                // Добавляем отступы для форматирования
+                // Додаємо відступи для форматування
                 for ($i=1; $i<=$level; $i++) {
                     $resultString .= '    ';
                 }
@@ -273,7 +273,7 @@ class TplMod
             }
 
             if (!empty($child->getCloseTag())) {
-                // Добавляем отступы для форматирования
+                // Додаємо відступи для форматування
                 if (!empty($child->children()) && !str_contains($child->getOriginalElement(), '<textarea')) {
                     $resultString .= PHP_EOL;
                     for ($i = 1; $i <= $level; $i++) {

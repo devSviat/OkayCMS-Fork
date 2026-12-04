@@ -9,7 +9,7 @@ if (!$managers->access('products', $manager)) {
 }
 $limit = 100;
 
-/*Принимаем строку запроса*/
+/*Приймаємо рядок запиту*/
 $keyword = $request->get('query', 'string');
 $featureId = $request->get('feature_id', 'string');
 

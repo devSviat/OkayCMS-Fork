@@ -14,12 +14,12 @@ class PagesAdmin extends IndexAdmin
         BackendPagesRequest $pagesRequest,
         BackendPagesHelper  $backendPagesHelper
     ){
-        // Обработка действий
+        // Обробка дій
         if ($this->request->method('post')) {
             $positions = $pagesRequest->postPositions();
             $backendPagesHelper->sortPositions($positions);
 
-            // Действия с выбранными
+            // Дії з вибраними
             $ids    = $pagesRequest->postCheck();
             $action = $pagesRequest->postAction();
             if (is_array($ids)) {

@@ -28,7 +28,7 @@
                             </div>
                         </div>
                         <div class="">
-                            {*Форма авторизации*}
+                            {*Форма авторизації*}
                             <form method="post">
                                 <input type=hidden name="session_id" value="{$smarty.session.id}">
                                 {if $recovery_mod}

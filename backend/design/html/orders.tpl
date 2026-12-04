@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->general_orders scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -67,7 +67,7 @@
                         <span class="hidden-sm-up">{include file='svg_icon.tpl' svgId='checked'}</span>
                         <span class="hidden-xs-down">{$btr->general_apply|escape}</span>
                     </button>
-                    {*не убирает инпут из дома, просто делаем его невидимым*}
+                    {*не прибирає інпут з дому, просто робимо його невидимим*}
                     <input type="text" class="fn_calendar_pixel" name="" autocomplete="off" >
                 </li>
             </ul>
@@ -77,7 +77,7 @@
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -157,7 +157,7 @@
                     </div>
                 </div>
                 <div class="boxed_sorting toggle_body_wrap off fn_card">
-                {*Блок фильтров*}
+                {*Блок фільтрів*}
                 <div class="row">
                     {if $all_status}
                         <div class="col-md-3 col-lg-3 col-sm-12">
@@ -212,7 +212,7 @@
         </div>
     </div>
 
-    {*Главная форма страницы*}
+    {*Головна форма сторінки*}
     {if $orders}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
@@ -220,7 +220,7 @@
                     <input type="hidden" name="session_id" value="{$smarty.session.id}">
 
                     <div class="orders_list okay_list products_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head" style="border-left: 2px solid transparent">
                             <div class="okay_list_heading okay_list_check">
                                 <input class="hidden_check fn_check_all" type="checkbox" id="check_all_1" name="" value=""/>
@@ -234,7 +234,7 @@
                             <div class="okay_list_heading okay_list_order_marker">{$btr->orders_label|escape}</div>
                             <div class="okay_list_heading okay_list_close hidden-sm-down"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body">
                             {foreach $orders as $order}
                             <div class="fn_step-1 fn_row okay_list_body_item " style="border-left: 2px solid #{$order->status_color|escape};">
@@ -350,12 +350,12 @@
                                         </button>
                                     </div>
                                 </div>
-                                {*История заказа*}
+                                {*Історія замовлення*}
                                 <div class="okay_list_row order_history_block" style="display: none">
                                     {include 'order_history.tpl' order_history=$orders_history[$order->id]}
                                 </div>
 
-                                {*Список товаров из заказа*}
+                                {*Список товарів із замовлення*}
                                 {if $order->purchases|count > 0}
                                 <div class="okay_list_row orders_purchases_block" style="display: none">
                                     <div class="" >
@@ -393,7 +393,7 @@
                             </div>
                             {/foreach}
                         </div>
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check">
@@ -613,7 +613,7 @@ $(function() {
         
         Piecon.setOptions({fallback: 'force'});
         Piecon.setProgress(0);
-        var progress_item = $("#progressbar"); //указываем селектор элемента с анимацией
+        var progress_item = $("#progressbar"); //вказуємо селектор елемента з анімацією
         progress_item.show();
         do_export('',progress_item);
     });

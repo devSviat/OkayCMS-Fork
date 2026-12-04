@@ -6,7 +6,7 @@ if (!$managers->access('file_templates', $manager)) {
     exit();
 }
 
-// Проверка сессии для защиты от xss
+// Перевірка сесії для захисту від xss
 if (!$request->checkSession()) {
     trigger_error('Session expired', E_USER_WARNING);
     exit();
@@ -19,7 +19,7 @@ if ($request->post("email")) {
     $template = "email/{$template}";
 }
 
-/*Сохранение файлов шаблона из админки*/
+/*Збереження файлів шаблону з адмінки*/
 $file = $config->root_dir.'design/'.$theme.'/html/'.$template;
 
 if (pathinfo($template, PATHINFO_EXTENSION) != 'tpl' || $file != realpath($file)) {

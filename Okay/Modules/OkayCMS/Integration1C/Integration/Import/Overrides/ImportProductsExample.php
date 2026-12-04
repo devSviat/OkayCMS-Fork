@@ -9,7 +9,7 @@ use Okay\Modules\OkayCMS\Integration1C\Integration\Import\ImportProducts as Base
 class ImportProducts extends BaseImport
 {
 
-    //... Abstract здесь можно перегружать методы базового импорта
-    //Необходимо убрать в названии файла окончание Example
+    //... Abstract тут можна перевантажувати методи базового імпорту
+    //Необхідно прибрати в назві файлу закінчення Example
     
 }

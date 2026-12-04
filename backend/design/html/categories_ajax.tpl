@@ -1,4 +1,4 @@
-{*Параметры элемента*}
+{*Параметри елемента*}
 {if $categories}
     {foreach $categories as $category}
         <div class="{if $level == 1}fn_step-1 fn_sort_item {/if}fn_row okay_list_body_item">

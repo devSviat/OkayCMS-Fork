@@ -39,7 +39,7 @@ class DeliveriesHelper
      * @param $order
      * @return array
      * 
-     * Метод подготавливает данные для записи стоимости доставки в заказ
+     * Метод підготовлює дані для запису вартості доставки в замовлення
      * 
      */
     public function prepareDeliveryPriceInfo($delivery, $order)
@@ -96,7 +96,7 @@ class DeliveriesHelper
      * @return array
      * @throws \Exception
      *
-     * Метод возвращает способы доставки для корзины
+     * Метод повертає способи доставки для кошика
      */
     public function getCartDeliveriesList($cart, $paymentMethods)
     {
@@ -126,7 +126,7 @@ class DeliveriesHelper
                 $delivery->is_free_delivery = true;
             }
             
-            // Добавим текст стоимости доставки
+            // Додамо текст вартості доставки
             $delivery->delivery_price_text = '';
             if ($cart->total_price < $delivery->free_from && $delivery->price>0) {
                 $delivery->delivery_price_text = $money->convert($delivery->price) . ' ' . $currency->sign;
@@ -141,8 +141,8 @@ class DeliveriesHelper
                 $delivery->total_price_with_delivery += $delivery->price;
             }
             
-            // Сортируем массив id способов оплаты для доставки в соответствии с позициями способов оплаты.
-            // Также откинем не активные способы полаты
+            // Сортуємо масив id способів оплати для доставки відповідно до позицій способів оплати.
+            // Також відкинемо неактивні способи оплати
             $delivery->payment_methods_ids = array_intersect(array_keys($paymentMethods), $deliveriesEntity->getDeliveryPayments($delivery->id));
             
             if (!empty($delivery->settings) && is_string($delivery->settings)) {
@@ -160,7 +160,7 @@ class DeliveriesHelper
         /** @var Request $request */
         $request = $SL->getService(Request::class);
         
-        // Передаём на фронт активный способ доставки
+        // Передаємо на фронт активний спосіб доставки
         if (!empty($user->preferred_delivery_id) && isset($deliveries[$user->preferred_delivery_id])) {
             $activeDelivery = $deliveries[$user->preferred_delivery_id];
         } elseif (($deliveryId = $request->post('delivery_id', 'integer')) && isset($deliveries[$deliveryId])) {

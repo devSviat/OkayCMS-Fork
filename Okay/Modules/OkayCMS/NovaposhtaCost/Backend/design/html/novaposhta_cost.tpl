@@ -8,14 +8,14 @@
     }
 </style>
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->settings_np|escape}</div>
     </div>
 </div>
 
-{*Вывод успешных сообщений*}
+{*Виведення успішних повідомлень*}
 {if $message_success}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -79,7 +79,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <form method="post" enctype="multipart/form-data">
     <input type=hidden name="session_id" value="{$smarty.session.id}">
 
@@ -89,7 +89,7 @@
                 <div class="heading_box">
                     {$btr->settings_np_options|escape}
                 </div>
-                {*Параметры элемента*}
+                {*Параметри елемента*}
                 <div class="toggle_body_wrap on fn_card" >
                     <div class="row">
                         <div class="col-xxl-6 col-lg-6 col-md-12">
@@ -318,7 +318,7 @@
                 <div class="toggle_body_wrap on fn_card">
                     <div class="heading_box">{$btr->payment_np_cash_on_delivery_type}</div>
                     <div class="okay_list products_list fn_sort_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_photo">{$btr->general_photo|escape}</div>

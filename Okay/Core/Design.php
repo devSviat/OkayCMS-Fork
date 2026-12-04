@@ -226,7 +226,7 @@ class Design
         $source = $s->getSource();
         $currentFile = $source !== null ? (string)$source->getFilepath() : '';
 
-        // Определяем модификации чего сейчас нам нужны, фронта или бека
+        // Визначаємо, модифікації чого нам зараз потрібні: фронту чи бекенду
         if (str_contains($currentFile, $this->rootDir.'backend'.DIRECTORY_SEPARATOR.'design'.DIRECTORY_SEPARATOR.'html')) {
             $modifications = $this->modules->getBackendModulesTplModifications();
         } else {
@@ -249,9 +249,9 @@ class Design
     }
 
     /**
-     * Метод нужен для модулей, если в каком-то экстендере или еще где нужно обработать tpl файл
-     * нужно предварительно вызвать этот метод, чтобы переключить директорию tpl файлов.
-     * После вызова fetch() нужно обязательно вернуть стандартную директорию методом rollbackTemplatesDir()
+     * Метод потрібен для модулів: якщо в якомусь екстендері чи деінде потрібно обробити tpl файл,
+     * треба попередньо викликати цей метод, щоб переключити директорію tpl файлів.
+     * Після виклику fetch() обов'язково потрібно повернути стандартну директорію методом rollbackTemplatesDir()
      * 
      * @param $moduleClassName
      * @throws \Exception
@@ -277,8 +277,8 @@ class Design
     }
 
     /**
-     * Метод возвращает стандартную директорию tpl файлов.
-     * Применяется если в модуле сменили директорию tpl файлов посредством метода setModuleDir()
+     * Метод повертає стандартну директорію tpl файлів.
+     * Застосовується, якщо в модулі змінили директорію tpl файлів за допомогою методу setModuleDir()
      */
     public function rollbackTemplatesDir()
     {
@@ -296,7 +296,7 @@ class Design
     }
     
     /**
-     * Проверка существует ли данный файл шаблона
+     * Перевірка, чи існує цей файл шаблону
      * 
      * @param $tplFile
      * @return bool
@@ -326,8 +326,8 @@ class Design
     /**
      * @param string $var
      * @param mixed $value
-     * @param bool $dynamicJs Если установить в true, переменная будет доступна в файле scripts.tpl клиентского шаблона,
-     * как обычная Smarty переменная
+     * @param bool $dynamicJs Якщо встановити в true, змінна буде доступна у файлі scripts.tpl клієнтського шаблону,
+     * як звичайна Smarty змінна
      * @return \Smarty\Data
      */
     public function assign($var, $value, $dynamicJs = false)
@@ -368,15 +368,15 @@ class Design
      * @param $var
      * @param $value
      * 
-     * Метод позволяет передать переменную с PHP непосредственно в JS код
-     * Считать переменную можно будет как okay.var_name
+     * Метод дозволяє передати змінну з PHP безпосередньо в JS код
+     * Прочитати змінну можна буде як okay.var_name
      */
     public function assignJsVar($var, $value)
     {
         $_SESSION['common_js']['vars'][$var] = $value;
     }
 
-    /*Отображение конкретного шаблона*/
+    /*Відображення конкретного шаблону*/
     public function fetch($template, $forceMinify = false)
     {
         if ($forceMinify === true) {
@@ -479,7 +479,7 @@ class Design
         return rtrim((string)$this->moduleTemplateDir , '/');
     }
 
-    /*Установка директории файлов шаблона(отображения)*/
+    /*Встановлення директорії файлів шаблону (відображення)*/
     public function setTemplatesDir($dir)
     {
         $dir = rtrim($dir, '/') . '/';
@@ -491,26 +491,26 @@ class Design
         $this->smarty->setTemplateDir($dir);
     }
 
-    /*Установка директории для готовых файлов для отображения*/
+    /*Встановлення директорії для готових файлів для відображення*/
     public function setCompiledDir($dir)
     {
         $this->smarty->setCompileDir($dir);
     }
 
-    /*Получение директории файлов шаблона(отображения)*/
+    /*Отримання директорії файлів шаблону (відображення)*/
     public function getTemplatesDir()
     {
         $dirs = $this->smarty->getTemplateDir();
         return reset($dirs);
     }
 
-    /*Получение директории для готовых файлов для отображения*/
+    /*Отримання директорії для готових файлів для відображення*/
     public function getCompiledDir()
     {
         return $this->smarty->getCompileDir();
     }
 
-    /*Выборка переменой*/
+    /*Вибірка змінної*/
     public function getVar($name)
     {
         return $this->smarty->getTemplateVars($name);
@@ -522,19 +522,19 @@ class Design
         return $this->getVar($name);
     }
 
-    /*Очитска кэша Smarty*/
+    /*Очищення кешу Smarty*/
     public function clearCache()
     {
         $this->smarty->clearAllCache();
     }
 
-    /*Определение мобильного устройства*/
+    /*Визначення мобільного пристрою*/
     public function isMobile()
     {
         return $this->detect->isMobile();
     }
 
-    /*Определение планшетного устройства*/
+    /*Визначення планшетного пристрою*/
     public function isTablet()
     {
         return $this->detect->isTablet();
@@ -551,10 +551,10 @@ class Design
             $vendor = $this->module->getVendorName($namespace);
             $moduleName = $this->module->getModuleName($namespace);
             /**
-             * Устанавливаем директории поиска файлов шаблона как:
-             * Директория модуля в дизайне (если модуль кастомизируют)
-             * Директория модуля
-             * Стандартная директория дизайна
+             * Встановлюємо директорії пошуку файлів шаблону як:
+             * Директорія модуля в дизайні (якщо модуль кастомізують)
+             * Директорія модуля
+             * Стандартна директорія дизайну
              */
             $this->smarty->setTemplateDir([
                 dirname($this->getDefaultTemplatesDir()) . "/modules/{$vendor}/{$moduleName}/html",

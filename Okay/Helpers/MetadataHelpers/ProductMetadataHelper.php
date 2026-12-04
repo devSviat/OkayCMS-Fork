@@ -137,7 +137,7 @@ class ProductMetadataHelper extends CommonMetadataHelper
     }
 
     /**
-     * Метод возвращает массив переменных и их значений, который учавствуют в формировании метаданных
+     * Метод повертає масив змінних та їхніх значень, які беруть участь у формуванні метаданих
      * @return array
      */
     protected function getParts(): array

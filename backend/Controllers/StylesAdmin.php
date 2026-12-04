@@ -10,14 +10,14 @@ use Okay\Core\TemplateConfig\FrontTemplateConfig;
 class StylesAdmin extends IndexAdmin
 {
 
-    /*Файл стилей шаблона*/
+    /*Файл стилів шаблону*/
     public function fetch(FrontTemplateConfig $frontTemplateConfig)
     {
         $currentTheme = $frontTemplateConfig->getTheme();
 
         $styles_dir = 'design/'.$currentTheme.'/css/';
         $styles = [];
-        // Чтаем все css-файлы
+        // Читаємо всі css-файли
         if ($handle = opendir($styles_dir)) {
             while (false !== ($file = readdir($handle))) {
                 if (is_file($styles_dir.$file) && $file[0] != '.'  && pathinfo($file, PATHINFO_EXTENSION) == 'css') {
@@ -28,7 +28,7 @@ class StylesAdmin extends IndexAdmin
         }
         asort($styles);
         
-        // Текущий шаблон
+        // Поточний шаблон
         // Як у ScriptsAdmin: інакше "../../x.css" читав .css з будь-якого місця на диску.
         $style_file = SafeFileName::basename($this->request->get('file'));
         
@@ -36,31 +36,31 @@ class StylesAdmin extends IndexAdmin
             exit();
         }
         
-        // Если не указан - вспоминаем его из сессии
+        // Якщо не вказано - згадуємо його із сесії
         if (empty($style_file) && isset($_SESSION['last_edited_style'])) {
             $style_file = $_SESSION['last_edited_style'];
         }
-        // Иначе берем первый файл из списка
+        // Інакше беремо перший файл зі списку
         elseif (empty($style_file)) {
             $style_file = reset($styles);
         }
         
-        // Передаем имя шаблона в дизайн
+        // Передаємо ім'я шаблону в дизайн
         $this->design->assign('style_file', $style_file);
         
-        // Если можем прочитать файл - передаем содержимое в дизайн
+        // Якщо можемо прочитати файл - передаємо вміст у дизайн
         if (is_readable($styles_dir.$style_file)) {
             $style_content = file_get_contents($styles_dir.$style_file);
             $this->design->assign('style_content', $style_content);
         }
         
-        // Если нет прав на запись - передаем в дизайн предупреждение
+        // Якщо немає прав на запис - передаємо в дизайн попередження
         if (!empty($style_file) && !is_writable($styles_dir.$style_file) && !is_file($styles_dir.'../locked')) {
             $this->design->assign('message_error', 'permissions');
         } elseif (is_file($styles_dir.'../locked')) {
             $this->design->assign('message_error', 'theme_locked');
         } else {
-            // Запоминаем в сессии имя редактируемого шаблона
+            // Запам'ятовуємо в сесії ім'я шаблону, що редагується
             $_SESSION['last_edited_style'] = $style_file;
         }
         

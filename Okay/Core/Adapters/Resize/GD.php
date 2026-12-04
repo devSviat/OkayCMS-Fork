@@ -9,7 +9,7 @@ class GD extends AbstractResize
 
     public function resize($srcFile, $dstFile, $maxW, $maxH, $setWatermark = false, $crop_params = [])
     {
-        // Параметры исходного изображения
+        // Параметри вихідного зображення
         @[$srcW, $srcH, $srcType] = array_values(getimagesize($srcFile));
         $srcType = image_type_to_mime_type($srcType);
 
@@ -17,19 +17,19 @@ class GD extends AbstractResize
             return false;
         }
 
-        // Нужно ли обрезать?
+        // Чи потрібно обрізати?
         if ($setWatermark === false && ($srcW <= $maxW) && ($srcH <= $maxH)) {
-            // Нет - просто скопируем файл
+            // Ні - просто скопіюємо файл
             if (!copy($srcFile, $dstFile)) {
                 return false;
             }
             return true;
         }
 
-        // Размеры превью при пропорциональном уменьшении
+        // Розміри прев'ю при пропорційному зменшенні
         @[$dstW, $dstH] = $this->calcContainSize($srcW, $srcH, $maxW, $maxH);
 
-        // Читаем изображение
+        // Читаємо зображення
         switch ($srcType) {
             case 'image/jpeg':
                 $srcImg = imageCreateFromJpeg($srcFile);
@@ -121,7 +121,7 @@ class GD extends AbstractResize
             $this->imageQuality = 10 - $this->imageQuality;
         }
 
-        // Сохраняем изображение
+        // Зберігаємо зображення
         switch ($srcType) {
             case 'image/jpeg':
                 return imageJpeg($dstImg, $dstFile, $this->imageQuality);

@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->discounts_settings_title scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="heading_page">{$btr->discounts_settings_title|escape}</div>
@@ -52,7 +52,7 @@
                         </div>
                     </div>
                     <div class="okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_discounted_stg_sts_name">{$btr->discounts_settings_set|escape}</div>
@@ -146,7 +146,7 @@
                         </div>
                     </div>
                     <div class="okay_list">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_boding okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_discounted_stg_sts_name">{$btr->discounts_settings_set|escape}</div>

@@ -19,7 +19,7 @@ use Okay\Helpers\RelatedProductsHelper;
 class ProductController extends AbstractController
 {
 
-    /*Отображение товара*/
+    /*Відображення товару*/
     public function render(
         ProductsEntity $productsEntity,
         BrandsEntity $brandsEntity,
@@ -39,9 +39,9 @@ class ProductController extends AbstractController
             return false;
         }
         
-        // Выбираем товар из базы
+        // Вибираємо товар із бази
         $product = $productsEntity->get((string)$url);
-        //метод можно расширять и отменить либо переопределить дальнейшую логику работы контроллера
+        //метод можна розширювати і скасувати або перевизначити подальшу логіку роботи контролера
         if (($setProduct = $productsHelper->setProduct($product)) !== null) {
             return $setProduct;
         }
@@ -51,7 +51,7 @@ class ProductController extends AbstractController
 
         $product = $productsHelper->attachProductData($product);
         
-        // Вариант по умолчанию
+        // Варіант за замовчуванням
         if (!empty($variantId)) {
             if (!isset($product->variants[$variantId])) {
                 return false;
@@ -63,7 +63,7 @@ class ProductController extends AbstractController
             $product->variant = reset($product->variants);
         }
 
-        // Комментарии к товару
+        // Коментарі до товару
         $commentsHelper->addCommentProcedure('product', $product->id);
         $commentsFilter = $commentsHelper->getCommentsFilter('product', $product->id);
         $commentsSort = $commentsHelper->getCurrentSort();
@@ -71,11 +71,11 @@ class ProductController extends AbstractController
         $comments = $commentsHelper->attachAnswers($comments);
         $this->design->assign('comments', $comments);
         
-        // Связанные товары
+        // Пов'язані товари
         $relatedProducts = $relatedProductsHelper->getRelatedProductsList($productsEntity, ['product_id' => $product->id]);
         $this->design->assign('related_products', $relatedProducts);
 
-        //Связянные статьи для товара
+        //Пов'язані статті для товару
         $relatedPosts = $blogEntity->getRelatedProducts(['product_id' => $product->id]);
         if (!empty($relatedPosts)) {
             $filterPost['visible'] = 1;
@@ -88,7 +88,7 @@ class ProductController extends AbstractController
 
         $this->design->assign('product', $product);
         
-        // Категория и бренд товара
+        // Категорія та бренд товару
         $brand = $brandsEntity->get(intval($product->brand_id));
         if (!empty($brand) && $brand->visible) {
             $this->design->assign('brand', $brand);
@@ -97,7 +97,7 @@ class ProductController extends AbstractController
         $category = $categoriesEntity->get((int)$product->main_category_id);
         $this->design->assign('category', $category);
 
-        // Соседние товары
+        // Сусідні товари
         if (!empty($category)) {
             $neighborsProducts = $productsEntity->getNeighborsProducts($category->id, $product->position);
             $this->design->assign('next_product', $neighborsProducts['next']);

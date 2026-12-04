@@ -54,11 +54,11 @@ class AuthorsController extends AbstractController
             return false;
         }
 
-        // Посты
+        // Пости
         $currentSort = $blogHelper->getCurrentSort();
         $posts = $blogHelper->getList($filter, $currentSort);
 
-        // Передаем в шаблон
+        // Передаємо в шаблон
         $this->design->assign('posts', $posts);
         $this->design->assign('author', $author);
 
@@ -92,10 +92,10 @@ class AuthorsController extends AbstractController
 
         $currentSort = $authorsHelper->getCurrentSort();
         
-        // Авторы
+        // Автори
         $authors = $authorsHelper->getList($filter, $currentSort);
 
-        // Передаем в шаблон
+        // Передаємо в шаблон
         $this->design->assign('authors', $authors);
 
         $this->design->assign('canonical', Router::generateUrl('authors', [], true));

@@ -29,7 +29,7 @@ class CategoryAdmin extends IndexAdmin
                 $this->design->assign('message_error', $error);
             } else {
                 if (empty($category->id)) {
-                    // Добавление категории
+                    // Додавання категорії
                     $category     = $backendCategoriesHelper->prepareAdd($category);
                     $category->id = $backendCategoriesHelper->add($category);
                     $this->postRedirectGet->requireAdded($category->id);
@@ -40,7 +40,7 @@ class CategoryAdmin extends IndexAdmin
 
                     $categoryBeforeUpdate   = $backendCategoriesHelper->getCategory($category->id);
                     
-                    // Обновление категории
+                    // Оновлення категорії
                     $category     = $backendCategoriesHelper->prepareUpdate($category->id, $category);
                     $backendCategoriesHelper->update($category->id, $category);
 
@@ -56,18 +56,18 @@ class CategoryAdmin extends IndexAdmin
                     $this->postRedirectGet->storeMessageSuccess('updated');
                 }
 
-                // Удаление изображения
+                // Видалення зображення
                 $deleteImage = $categoriesRequest->postDeleteImage();
                 if (!empty($deleteImage)) {
                     $backendCategoriesHelper->deleteCategoryImage($category);
                 }
 
-                // Загрузка изображения
+                // Завантаження зображення
                 $image = $categoriesRequest->fileImage();
                 $image = $backendCategoriesHelper->prepareUploadCategoryImage($category, $image);
                 $backendCategoriesHelper->uploadCategoryImage($category, $image);
 
-                //  сохранить и выход в список
+                //  зберегти і вихід у список
                 $buttonRedirectToList = $this->request->post('apply_and_quit', 'integer', 0);
                 if (($buttonRedirectToList == 1) && !empty($urlRedirectToList = $this->request->getRootUrl() . '/backend/index.php?controller=CategoriesAdmin')) {
                     $this->postRedirectGet->redirect($urlRedirectToList);

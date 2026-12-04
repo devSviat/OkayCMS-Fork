@@ -31,17 +31,17 @@ session_write_close();
 unset($_SESSION['lang_id']);
 unset($_SESSION['admin_lang_id']);
 
-// Для корректной работы установим локаль UTF-8
+// Для коректної роботи встановимо локаль UTF-8
 setlocale(LC_ALL, $import->getLocale());
 
 $result = new \stdClass();
 
-// Определяем колонки из первой строки файла
+// Визначаємо колонки з першого рядка файлу
 $f = fopen($import->getImportFilesDir() . $import->getImportFile(), 'r');
 $import->setColumns(fgetcsv($f, null, $import->getColumnDelimiter(), '"', ''));
 $import->initInternalColumns($fields);
 
-// Если нет названия товара - не будем импортировать
+// Якщо немає назви товару - не імпортуватимемо
 if (empty($fields) || !in_array('sku', $fields) && !in_array('name', $fields)) {
     exit;
 }
@@ -50,28 +50,28 @@ $sql = $queryBuilder->newSqlQuery();
 $sql->setStatement('START TRANSACTION');
 $sql->execute();
 
-// Переходим на заданную позицию, если импортируем не сначала
+// Переходимо на задану позицію, якщо імпортуємо не спочатку
 if($from = $request->get('from')) {
     fseek($f, $from);
 } else {
     $sql = $queryBuilder->newSqlQuery()->setStatement("TRUNCATE __import_log")->execute();
 }
 
-// Массив импортированных товаров
+// Масив імпортованих товарів
 $importedItems = [];
 
-// Проходимся по строкам, пока не конец файла
-// или пока не импортировано достаточно строк для одного запроса
+// Проходимо по рядках, поки не кінець файлу
+// або поки не імпортовано достатньо рядків для одного запиту
 for($k=0; !feof($f) && $k < $productsCount; $k++) {
-    // Читаем строку
+    // Читаємо рядок
     $line = fgetcsv($f, 0, $import->getColumnDelimiter(), '"', '');
 
     $product = null;
     if(is_array($line) && !empty($line)) {
         $i = 0;
-        // Проходимся по колонкам строки
+        // Проходимо по колонках рядка
         foreach ($fields as $csv=>$inner) {
-            // Создаем массив item[название_колонки]=значение
+            // Створюємо масив item[назва_колонки]=значення
             if (isset($line[$i]) && !empty($inner)) {
                 $product[$inner] = $line[$i];
             }
@@ -79,23 +79,23 @@ for($k=0; !feof($f) && $k < $productsCount; $k++) {
         }
     }
     
-    // Импортируем этот товар
+    // Імпортуємо цей товар
     if($importedItem = $importHelper->importItem($product)) {
         $importedItems[] = $importedItem;
     }
 }
 
-// Запоминаем на каком месте закончили импорт
+// Запам'ятовуємо, на якому місці закінчили імпорт
 $from = ftell($f);
-// И закончили ли полностью весь файл
+// І чи закінчили повністю весь файл
 $result->end = feof($f);
 
 fclose($f);
 $size = filesize($import->getImportFilesDir() . $import->getImportFile());
 
-// Создаем объект результата
-$result->from = $from;          // На каком месте остановились
-$result->totalsize = $size;     // Размер всего файла
+// Створюємо об'єкт результату
+$result->from = $from;          // На якому місці зупинилися
+$result->totalsize = $size;     // Розмір усього файлу
 
 foreach ($importedItems as $item) {
     $productId    = (int)$item->product->id;

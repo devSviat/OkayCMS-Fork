@@ -79,15 +79,15 @@ class MainHelper
 
         /** @var CurrenciesEntity $currenciesEntity */
         $currenciesEntity = $entityFactory->get(CurrenciesEntity::class);
-        // Все валюты
+        // Усі валюти
         $this->allCurrencies = $currenciesEntity->find(['enabled'=>1]);
 
-        // Выбор текущей валюты
+        // Вибір поточної валюти
         if ($currencyId = $request->get('currency_id', 'integer')) {
             $_SESSION['currency_id'] = $currencyId;
             $response->redirectTo($request->url(['currency_id'=>null]));
         }
-        // Берем валюту из сессии
+        // Беремо валюту з сесії
         if (isset($_SESSION['currency_id'])) {
             $this->currentCurrency = $currenciesEntity->get((int)$_SESSION['currency_id']);
         } else {
@@ -95,7 +95,7 @@ class MainHelper
             $_SESSION['currency_id'] = $this->currentCurrency->id;
         }
 
-        // Пользователь, если залогинен
+        // Користувач, якщо залогінений
         if (isset($_SESSION['user_id'])) {
             /** @var UsersEntity $usersEntity */
             $usersEntity = $entityFactory->get(UsersEntity::class);
@@ -112,7 +112,7 @@ class MainHelper
             }
         }
 
-        // Пытаемся определить откуда пришел пользователь, и запоминаем эту информацию
+        // Намагаємося визначити, звідки прийшов користувач, і запам'ятовуємо цю інформацію
         if (!$referer = UserReferer::getUserReferer()) {
             /** @var UserReferer $userReferer */
             $userReferer = $this->SL->getService(UserReferer::class);
@@ -154,7 +154,7 @@ class MainHelper
     }
 
     /**
-     * Метод, который можно расширять модулями. Выполняется перед работой контроллера
+     * Метод, який можна розширювати модулями. Виконується перед роботою контролера
      */
     public function commonBeforeControllerProcedure()
     {
@@ -162,7 +162,7 @@ class MainHelper
     }
 
     /**
-     * Метод, который можно расширять модулями. Выполняется он после работы контроллера
+     * Метод, який можна розширювати модулями. Виконується він після роботи контролера
      * 
      * @var MetadataInterface|null $metadataHelper
      * @throws \Exception
@@ -172,7 +172,7 @@ class MainHelper
         /** @var Design $design */
         $design = $this->SL->getService(Design::class);
 
-        // Если в контроллере не передали хелпер метаданных, утановим стандартный
+        // Якщо в контролері не передали хелпер метаданих, встановимо стандартний
         /** @var MetadataInterface $metadataHelper */
         $metadataHelper ??= $this->SL->getService(CommonMetadataHelper::class);
         
@@ -204,7 +204,7 @@ class MainHelper
     }
     
     /**
-     * Метод передает в дизайн все переменные, которые могут там понадобиться
+     * Метод передає в дизайн усі змінні, які можуть там знадобитися
      * 
      * @throws \Exception
      */
@@ -238,11 +238,11 @@ class MainHelper
         $pages = $pagesEntity->find(['visible'=>1]);
         $design->assign('pages', $pages);
 
-        // Передаём в дизайн DebugBarRenderer
+        // Передаємо в дизайн DebugBarRenderer
         $design->assign('debug_bar_renderer', DebugBar::getRenderer());
         $design->assign('debug_bar_inline_assets', DebugBar::getInlineAssets());
 
-        // Передаем стили и скрипты в шаблон
+        // Передаємо стилі та скрипти в шаблон
         /** @var FrontTemplateConfig $frontTemplateConfig */
         $frontTemplateConfig = $this->SL->getService(FrontTemplateConfig::class);
         
@@ -250,11 +250,11 @@ class MainHelper
         $design->assign('ok_head', $frontTemplateConfig->head());
         $design->assign('ok_footer', $frontTemplateConfig->footer());
 
-        // Передаем в дизайн название текущего роута
+        // Передаємо в дизайн назву поточного роута
         $design->assign('route_name', $router->getCurrentRouteName());
         $design->assign('current_page', $request->get('page'));
 
-        // Передаем переводы
+        // Передаємо переклади
         $design->assign('lang',       $this->SL->getService(FrontTranslations::class));
 
         $design->assign('settings',   $this->SL->getService(Settings::class));
@@ -294,17 +294,17 @@ class MainHelper
             $design->assign('site_social', $this->buildSocialLinks($settings->get('site_social_links')));
         }
         
-        // Категории товаров
+        // Категорії товарів
         $allCategories = $categoriesEntity->find();
         $this->countVisible($categoriesEntity->getCategoriesTree(), $allCategories);
         $design->assign('categories', $categoriesEntity->getCategoriesTree());
         
-        // Категории блога
+        // Категорії блогу
         $allBlogCategories = $blogCategoriesEntity->find();
         $this->countVisible($blogCategoriesEntity->getCategoriesTree(), $allBlogCategories);
         $design->assign('blog_categories', $blogCategoriesEntity->getCategoriesTree());
 
-        // Передаем счетчики
+        // Передаємо лічильники
         $counters = [];
         if (!empty($settings->get('counters'))) {
             foreach ($settings->get('counters') as $c) {
@@ -313,7 +313,7 @@ class MainHelper
         }
         $design->assign('counters', $counters);
         
-        // Передаем менюшки
+        // Передаємо менюшки
         $menuEntity = $entityFactory->get(MenuEntity::class);
         $menuItemsEntity = $entityFactory->get(MenuItemsEntity::class);
         $menus = $menuEntity->find(['visible' => 1]);
@@ -327,12 +327,12 @@ class MainHelper
             }
         }
 
-        // Передаем текущий контроллер
+        // Передаємо поточний контролер
         if ($route = $router->getRouteByName($router->getCurrentRouteName())) {
             $design->assign('controller', $route['params']['controller']);
         }
 
-        // Передаем все что нам пришло постом, обратно в дизайн, будем из него считывать.
+        // Передаємо все, що нам прийшло постом, назад у дизайн, будемо з нього зчитувати.
         if (!empty($_POST)) {
             $requestData = [];
             foreach (array_keys($_POST) as $field) {
@@ -347,7 +347,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает все языки сайта, с урлами
+     * Метод повертає всі мови сайту з урлами
      * 
      * @return array
      * @throws \Exception
@@ -363,7 +363,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает текущий язык сайта с урлом
+     * Метод повертає поточну мову сайту з урлом
      * 
      * @return object|null
      * @throws \Exception
@@ -377,7 +377,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает все активные валюты сайта
+     * Метод повертає всі активні валюти сайту
      * 
      * @return array
      */
@@ -387,7 +387,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает текущую валюту пользователя
+     * Метод повертає поточну валюту користувача
      * 
      * @return mixed|void|null
      */
@@ -397,7 +397,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает текущую страницу сайта
+     * Метод повертає поточну сторінку сайту
      * 
      * @return object|null
      */
@@ -407,7 +407,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает текущего пользователя, если он залогинен
+     * Метод повертає поточного користувача, якщо він залогінений
      * 
      * @return object|null
      */
@@ -417,7 +417,7 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает группу текущего пользователя, если он залогинен и принадлежит какой-то группе
+     * Метод повертає групу поточного користувача, якщо він залогінений і належить якійсь групі
      *
      * @return object|null
      */
@@ -427,9 +427,9 @@ class MainHelper
     }
 
     /**
-     * Метод возвращает урл текущей страницы для другого языка, указанного как $langId
+     * Метод повертає урл поточної сторінки для іншої мови, указаної як $langId
      * 
-     * @param int $langId ID языка для которого генерируем урл
+     * @param int $langId ID мови, для якої генеруємо урл
      * @return string
      * @throws \Exception
      */
@@ -446,8 +446,8 @@ class MainHelper
     }
 
     /**
-     * Метод подготавливает данные для отображения их в динамических js файлах
-     * Это результаты компиляции файлов scripts.tpl и common_js.tpl
+     * Метод підготовлює дані для відображення їх у динамічних js файлах
+     * Це результати компіляції файлів scripts.tpl і common_js.tpl
      */
     public function activateDynamicJs()
     {
@@ -455,7 +455,7 @@ class MainHelper
         /** @var Router $router */
         $router = $this->SL->getService(Router::class);
         
-        // Если пришли не за скриптом, очищаем все переменные для динамического JS
+        // Якщо прийшли не за скриптом, очищаємо всі змінні для динамічного JS
         if (($routeName = $router->getCurrentRouteName()) != 'dynamic_js' && $routeName != 'common_js' && $routeName != 'resize') {
             unset($_SESSION['dynamic_js']);
             $route = $router->getRouteByName($routeName);
@@ -513,13 +513,13 @@ class MainHelper
     }
 
     /**
-     * Метод проверяет есть ли запрос prg_seo_hide (это поле постом)
-     * Если есть, метод редиректит нас на указанный урл
+     * Метод перевіряє, чи є запит prg_seo_hide (це поле постом)
+     * Якщо є, метод редіректить нас на вказаний урл
      *
-     * PRG (Post/Redirect/Get) используется в данном случае для закрытия некоторых ссылок на сайте.
-     * Это достигается тем, что на сайте вместо ссылки на нужную страницу можно поставить форму
-     * с типом POST и одним инпутом name="prg_seo_hide" где в значении можно указать АБСОЛЮТНЫЙ путь
-     * куда нужно перенаправить пользователя
+     * PRG (Post/Redirect/Get) використовується в даному випадку для закриття деяких посилань на сайті.
+     * Це досягається тим, що на сайті замість посилання на потрібну сторінку можна поставити форму
+     * з типом POST і одним інпутом name="prg_seo_hide", де в значенні можна вказати АБСОЛЮТНИЙ шлях
+     * куди потрібно перенаправити користувача
      *
      * @throws \Exception
      */
@@ -540,7 +540,7 @@ class MainHelper
     }
     
     /**
-     * Метод устанавливает директорию, с которой нужно брать файлы шаблона (модуль или стандартный путь)
+     * Метод встановлює директорію, з якої потрібно брати файли шаблону (модуль або стандартний шлях)
      *
      * @throws \Exception
      */
@@ -556,7 +556,7 @@ class MainHelper
         if ($route = $router->getRouteByName($router->getCurrentRouteName())) {
             //$reflector = new \ReflectionClass($route['params']['controller']);
 
-            // Сменим директорию шаблонов на директорию модуля
+            // Змінимо директорію шаблонів на директорію модуля
             if ($module->isModuleController($route['params']['controller'])) {
                 $moduleTemplateDir = $module->generateModuleTemplateDir(
                     $module->getVendorName($route['params']['controller']),
@@ -583,7 +583,7 @@ class MainHelper
     }
 
     /**
-     * Подсчет количества видимых дочерних элементов
+     * Підрахунок кількості видимих дочірніх елементів
      * 
      * @param array $items
      * @param array $allItems

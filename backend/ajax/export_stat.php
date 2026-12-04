@@ -55,20 +55,20 @@ if (!$managers->access('category_stats', $managersEntity->get($_SESSION['admin']
     exit();
 }
 
-// Страница, которую экспортируем
+// Сторінка, яку експортуємо
 $page = $request->get('page');
 if (empty($page) || $page==1) {
     $page = 1;
-    // Если начали сначала - удалим старый файл экспорта
+    // Якщо почали спочатку - видалимо старий файл експорту
     if (is_writable($exportFilesDir.$filename)) {
         unlink($exportFilesDir.$filename);
     }
 }
 
-// Открываем файл экспорта на добавление
+// Відкриваємо файл експорту на дописування
 $f = fopen($exportFilesDir.$filename, 'ab');
 
-// Если начали сначала - добавим в первую строку названия колонок
+// Якщо почали спочатку - додамо в перший рядок назви колонок
 if ($page == 1) {
     CsvWriter::putHeader($f, $columnsNames, $columnDelimiter);
 }

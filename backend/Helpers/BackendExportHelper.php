@@ -208,11 +208,11 @@ class BackendExportHelper
                 $path = [];
                 $cat = $this->categoriesEntity->get((int)$category->category_id);
                 if(!empty($cat)) {
-                    // Вычисляем составляющие категории
+                    // Обчислюємо складові категорії
                     foreach($cat->path as $p) {
                         $path[] = str_replace($subcategoryDelimiter, '\\'.$subcategoryDelimiter, $p->name);
                     }
-                    // Добавляем категорию к товару
+                    // Додаємо категорію до товару
                     $categories[] = implode('/', $path);
                 }
             }
@@ -226,7 +226,7 @@ class BackendExportHelper
     {
         $images = $this->imagesEntity->find(['product_id' => array_keys($products)]);
         foreach($images as $image) {
-            // Добавляем изображения к товару чезер запятую
+            // Додаємо зображення до товару через кому
             if(empty($products[$image->product_id]['images'])) {
                 $products[$image->product_id]['images'] = $image->filename;
             } else {

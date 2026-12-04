@@ -8,22 +8,22 @@ abstract class AbstractResize
 {
 
     /**
-     * @var int качество изображения, берется из настроек 0-100
+     * @var int якість зображення, береться з налаштувань 0-100
      */
     protected $imageQuality;
 
     /**
-     * @var null|string путь к файлу водяного знака
+     * @var null|string шлях до файлу водяного знака
      */
     protected $watermark;
 
     /**
-     * @var int смещение водяного знака по оси X
+     * @var int зміщення водяного знака за віссю X
      */
     protected $watermarkOffsetX;
 
     /**
-     * @var int смещение водяного знака по оси Y
+     * @var int зміщення водяного знака за віссю Y
      */
     protected $watermarkOffsetY;
     
@@ -45,11 +45,11 @@ abstract class AbstractResize
     );
 
     /**
-     * Вычисляет размеры изображения, до которых нужно его пропорционально уменьшить, чтобы вписать в квадрат $maxW x $maxH
-     * @param $srcW - ширина исходного изображения
-     * @param $srcH - высота исходного изображения
-     * @param int $maxW - максимальная ширина
-     * @param int $maxH - максимальная высота
+     * Обчислює розміри зображення, до яких потрібно його пропорційно зменшити, щоб вписати в квадрат $maxW x $maxH
+     * @param $srcW - ширина вихідного зображення
+     * @param $srcH - висота вихідного зображення
+     * @param int $maxW - максимальна ширина
+     * @param int $maxH - максимальна висота
      * @return array|bool
      */
     protected function calcContainSize($srcW, $srcH, $maxW = 0, $maxH = 0)

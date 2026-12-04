@@ -1,7 +1,7 @@
 {* Title *}
 {$meta_title=$btr->users_users scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="main_header">
     <div class="main_header__item">
         <div class="main_header__inner">
@@ -32,7 +32,7 @@
 </div>
 
 <div class="boxed fn_toggle_wrap">
-    {*Блок фильтров*}
+    {*Блок фільтрів*}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
             <div class="fn_toggle_wrap">
@@ -64,7 +64,7 @@
         </div>
     {/if}
     {if $users}
-        {*Главная форма страницы*}
+        {*Головна форма сторінки*}
         <div class="row">
             <div class="col-lg-12 col-md-12 col-sm-12">
                 <form class="fn_form_list" method="post">
@@ -101,7 +101,7 @@
                             </div>
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div class="okay_list_body sortable">
                             {foreach $users as $user}
                                 <div class="fn_row okay_list_body_item fn_sort_item">
@@ -148,7 +148,7 @@
                             {/foreach}
                         </div>
 
-                        {*Блок массовых действий*}
+                        {*Блок масових дій*}
                         <div class="okay_list_footer fn_action_block">
                             <div class="okay_list_foot_left">
                                 <div class="okay_list_heading okay_list_check">
@@ -214,7 +214,7 @@ $(function() {
     $(document).on('click','.fn_start_export',function(){
         Piecon.setOptions({fallback: 'force'});
         Piecon.setProgress(0);
-        var progress_item = $("#progressbar"); //указываем селектор элемента с анимацией
+        var progress_item = $("#progressbar"); //вказуємо селектор елемента з анімацією
         progress_item.show();
         do_export('',progress_item);
     });

@@ -1,6 +1,6 @@
 {$meta_title = $btr->currency_currencies scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-md-12">
         <div class="wrap_heading">
@@ -28,7 +28,7 @@
     </div>
 </div>
 
-{*Вывод ошибок*}
+{*Виведення помилок*}
 {if $message_error}
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -57,7 +57,7 @@
     </div>
 {/if}
 
-{*Главная форма страницы*}
+{*Головна форма сторінки*}
 <div class="boxed fn_toggle_wrap">
     <div class="row">
         <div class="col-lg-12 col-md-12 col-sm-12">
@@ -66,7 +66,7 @@
                 <input type="hidden" name="lang_id" value="{$lang_id}" />
                 <div class="okay_list fn_step-2">
                     <div class="fn_step-1 currencies_wrap clearfix">
-                        {*Шапка таблицы*}
+                        {*Шапка таблиці*}
                         <div class="okay_list_head">
                             <div class="okay_list_heading okay_list_drag"></div>
                             <div class="okay_list_heading okay_list_currency_num">ID</div>
@@ -78,7 +78,7 @@
                             <div class="okay_list_heading cur_settings">{$btr->general_activities|escape}</div>
                             <div class="okay_list_heading okay_list_close"></div>
                         </div>
-                        {*Параметры элемента*}
+                        {*Параметри елемента*}
                         <div id="currencies_block" class="okay_list_body sortable">
                             {foreach $currencies as $c}
                                 <div class="fn_step-2 okay_list_body_item">
@@ -186,7 +186,7 @@
                                     </div>
                                 </div>
                             {/foreach}
-                            {*СОздание нового элемента*}
+                            {*Створення нового елемента*}
                             <div id="new_currency" class="fn_new_currency fn_step-3 okay_list_body sortable" style="display: none">
                                 <div class="okay_list_body_item">
                                     <div class="okay_list_row">
@@ -317,7 +317,7 @@
     $(function() {
 
         var confirm = true;
-        // Добавление валюты
+        // Додавання валюти
         var curr = $('.fn_new_currency').clone(true);
         $('.fn_new_currency').remove().removeAttr('id');
         $('a#add_currency').on('click', function() {
@@ -336,21 +336,21 @@
             $(".fn_form_list").trigger('submit');
         });
         
-        // Подтвердили пересчет валюты
+        // Підтвердили перерахунок валюти
         $(document).on("click", ".fn_recalculate_currency_confirm", function () {
             $('input[name="recalculate"]').val(1);
             confirm = false;
             $(".fn_form_list").trigger('submit');
         });
         
-        // Отменили пересчет валют
+        // Скасували перерахунок валют
         $(document).on("click", ".fn_recalculate_currency_dismiss", function () {
             $('input[name="recalculate"]').val(0);
             confirm = false;
             $(".fn_form_list").trigger('submit');
         });
 
-        // Запоминаем id первой валюты, чтобы определить изменение базовой валюты
+        // Запам'ятовуємо id першої валюти, щоб визначити зміну базової валюти
         var base_currency_id = $('input[name*="currency[id]"]').val();
 
         $(".fn_form_list").on('submit', function() {

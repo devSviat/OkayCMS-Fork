@@ -1,6 +1,6 @@
 {$meta_title = $btr->okaycms__wayforpay__description_title|escape scope=global}
 
-{*Название страницы*}
+{*Назва сторінки*}
 <div class="row">
     <div class="col-lg-12 col-md-12">
         <div class="wrap_heading">

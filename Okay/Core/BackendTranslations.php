@@ -78,7 +78,7 @@ class BackendTranslations
         if ($this->_initializedLang === $langLabel) {
             return;
         }
-        // Перевод админки
+        // Переклад адмінки
         $lang = [];
         $file = "backend/lang/" .$langLabel . ".php";
         if (!file_exists($file)) {
@@ -112,7 +112,7 @@ class BackendTranslations
         if (isset($this->_langEn[$var])) {
             $this->$var = $translation = $this->_langEn[$var];
 
-            // Если включили дебаг переводов, выведим соответствующее сообщение на неизвестный перевод
+            // Якщо ввімкнули налагодження перекладів, виведемо відповідне повідомлення для невідомого перекладу
             if ($this->_debugTranslation === true) {
                 $translation .= '<b style="color: red!important;">$btr->' . $var . ' from other language</b>';
             }
@@ -134,7 +134,7 @@ class BackendTranslations
     /**
      * @param $var
      * @param $translation
-     * добавление перевода к уже существующему набору
+     * додавання перекладу до вже наявного набору
      */
     public function addTranslation($var, $translation)
     {

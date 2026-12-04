@@ -12,7 +12,7 @@ class ExportAdmin extends IndexAdmin
     
     private $exportFilesDir = 'backend/files/export/';
 
-    /*Экспорт товаров*/
+    /*Експорт товарів*/
     public function fetch(BrandsEntity $brandsEntity, BackendExportHelper $backendExportHelper){
         $this->design->assign('export_files_dir', $this->exportFilesDir);
         if (!is_writable($this->exportFilesDir)) {

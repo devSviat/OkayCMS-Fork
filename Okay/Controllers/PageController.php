@@ -11,7 +11,7 @@ use Okay\Helpers\PagesHelper;
 class PageController extends AbstractController
 {
 
-    /*Отображение страниц сайта*/
+    /*Відображення сторінок сайту*/
     public function render(
         PagesEntity $pagesEntity,
         PagesHelper $pagesHelper,
@@ -19,7 +19,7 @@ class PageController extends AbstractController
     ) {
         $page = $pagesEntity->get($url);
 
-        //метод можно расширять и отменить либо переопределить дальнейшую логику работы контроллера
+        //метод можна розширювати і скасувати або перевизначити подальшу логіку роботи контролера
         if (($setPage = $pagesHelper->setPage($page, $url)) !== null) {
             return $setPage;
         }

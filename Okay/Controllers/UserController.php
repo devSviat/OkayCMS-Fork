@@ -48,7 +48,7 @@ class UserController extends AbstractController
         }
 
         if ($user = $userRequest->postProfileUser()) {
-            /*Валидация данных*/
+            /*Валідація даних*/
             if ($error = $validateHelper->getUserError($user, $this->user->id)) {
                 $this->design->assign('error', $error);
             } elseif($usersEntity->update($this->user->id, $user)) {
@@ -64,7 +64,7 @@ class UserController extends AbstractController
             }
         }
 
-        /*Выборка истории заказов клиента*/
+        /*Вибірка історії замовлень клієнта*/
         $orders = $ordersEntity->mappedBy('id')->find(['user_id'=>$this->user->id]);
         
         foreach ($orders as $order) {
@@ -141,7 +141,7 @@ class UserController extends AbstractController
         }
 
         if ($this->request->method('post') && ($user = $userRequest->postRegisterUser())) {
-            /*Валидация данных клиента*/
+            /*Валідація даних клієнта*/
             if ($error = $validateHelper->getUserRegisterError($user)) {
                 $this->design->assign('error', $error);
             } elseif ($userId = $userHelper->register($user)) {

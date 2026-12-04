@@ -31,7 +31,7 @@ class Installer
         
         [$vendor, $moduleName] = explode('/', $fullModuleName);
         
-        // Директорию получаем чтобы провалидировать, что такой модуль существует в ФС
+        // Директорію отримуємо, щоб провалідувати, що такий модуль існує у ФС
         if ($this->module->getModuleDirectory($vendor, $moduleName)) {
             
             $findModules = $this->modulesEntity->cols(['id', 'type'])->find([
@@ -53,7 +53,7 @@ class Installer
             $module->version = $moduleParams->getVersion();
             
             if (!$moduleId = $this->modulesEntity->add($module)) {
-                // todo ошибка во время утановки
+                // todo помилка під час встановлення
             }
             
             if ($initClassName = $this->module->getInitClassName($vendor, $moduleName)) {
@@ -111,7 +111,7 @@ class Installer
                 ? $this->getUpdateMethods($initClassName, $moduleParams->getMathVersion(), $moduleMathVersion)
                 : [];
 
-            // Вызываем поочередно методы для обновления модуля
+            // Викликаємо по черзі методи для оновлення модуля
             if (!empty($updateMethods)) {
                 $this->modules->bindModuleServices($module->vendor, $module->module_name);
                 $initObject = $this->getInitObject($initClassName, $moduleId, $module->vendor, $module->module_name);
@@ -120,7 +120,7 @@ class Installer
                 }
             }
 
-            // Обновляем версию модуля в системе
+            // Оновлюємо версію модуля в системі
             $this->modulesEntity->update($moduleId, ['version' => $moduleParams->getVersion()]);
         }
     }
@@ -158,7 +158,7 @@ class Installer
         $reflection = new \ReflectionClass($initClassName);
         $updateMethods = [];
 
-        //  Собираем список методов обновления, которые нужно вызвать
+        //  Збираємо список методів оновлення, які потрібно викликати
         foreach ($reflection->getMethods() as $method) {
             $matches = [];
 

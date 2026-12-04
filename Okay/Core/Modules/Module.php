@@ -16,7 +16,7 @@ use Psr\Log\LoggerInterface;
  * Class Module
  * @package Okay\Core\Modules
  * 
- * Класс предназначен для получения различной информации по модулю
+ * Клас призначений для отримання різної інформації про модуль
  * 
  */
 
@@ -35,7 +35,7 @@ class Module
     private static array $modulesIds;
 
     /**
-     * Метод возвращает параметры модуля описанные в module.json
+     * Метод повертає параметри модуля, описані в module.json
      * 
      * @param $vendor
      * @param $moduleName
@@ -172,7 +172,7 @@ class Module
     }
     
     /**
-     * Получить базовую область видимости для указанного модуля
+     * Отримати базову область видимості для вказаного модуля
      * @param string $vendor
      * @param string $moduleName
      * @return string
@@ -183,7 +183,7 @@ class Module
     }
 
     /**
-     * Получить область видимости контроллеров админки для указанного модуля
+     * Отримати область видимості контролерів адмінки для вказаного модуля
      * @param string $vendor
      * @param string $moduleName
      * @return string
@@ -194,7 +194,7 @@ class Module
     }
 
     /**
-     * Получить область видимости контроллеров админки для указанного модуля
+     * Отримати область видимості контролерів адмінки для вказаного модуля
      * @param string $vendor
      * @param string $moduleName
      * @return string
@@ -206,7 +206,7 @@ class Module
     }
 
     /**
-     * Получить экземпляр конфигурационного класса указанного модуля
+     * Отримати екземпляр конфігураційного класу вказаного модуля
      * @param string $vendor
      * @param string $moduleName
      * @return string
@@ -222,7 +222,7 @@ class Module
     }
 
     /**
-     * Получить базовую директорию для указанного модуля
+     * Отримати базову директорію для вказаного модуля
      * @param string $vendor
      * @param string $moduleName
      * @throws \Exception
@@ -263,7 +263,7 @@ class Module
     }
 
     /**
-     * Получить список роутов модуля
+     * Отримати список роутів модуля
      * @param string $vendor
      * @param string $moduleName
      * @throws \Exception
@@ -284,7 +284,7 @@ class Module
     }
 
     /**
-     * Получить список сервисов модуля
+     * Отримати список сервісів модуля
      * @param string $vendor
      * @param string $moduleName
      * @throws \Exception
@@ -304,7 +304,7 @@ class Module
     }
 
     /**
-     * Получить список параметров модуля
+     * Отримати список параметрів модуля
      * @param string $vendor
      * @param string $moduleName
      * @throws \Exception
@@ -325,7 +325,7 @@ class Module
     }
 
     /**
-     * Получить список сервисов модуля
+     * Отримати список сервісів модуля
      * @param string $vendor
      * @param string $moduleName
      * @throws \Exception
@@ -398,9 +398,9 @@ class Module
     }
 
     /**
-     * Получить параметры контроллера админки. Имя контроллера имеет структуру Vendor.Module.Controller
-     * В случае если имя контроллера соответствует контрорллеру админки,
-     * в ответ получим массив
+     * Отримати параметри контролера адмінки. Ім'я контролера має структуру Vendor.Module.Controller
+     * Якщо ім'я контролера відповідає контролеру адмінки,
+     * у відповідь отримаємо масив
      * [
      *      'vendor' => 'Vendor',
      *      'module' => 'Module',
@@ -440,10 +440,10 @@ class Module
     }
 
     /**
-     * Метод принимает по сути имя любого класса модуля, и возвращает id этого модуля в БД
+     * Метод приймає по суті ім'я будь-якого класу модуля і повертає id цього модуля в БД
      *
      * @param $namespace
-     * @return int|bool id модуля в системе, или false в случае ошибки
+     * @return int|bool id модуля в системі, або false у разі помилки
      * @throws \Exception
      */
     public function getModuleIdByNamespace($namespace)
@@ -469,7 +469,7 @@ class Module
     }
 
     /**
-     * Метод возвращает изображение модуля, которое соответствует файлу с названием preview.* в корне модуля
+     * Метод повертає зображення модуля, яке відповідає файлу з назвою preview.* у корені модуля
      *
      * @throws \Exception
      * @param $vendor
@@ -500,7 +500,7 @@ class Module
     }
 
     /**
-     * Метод возвращает математическое представление версии, которое можно передавать операторам сравнения
+     * Метод повертає математичне представлення версії, яке можна передавати операторам порівняння
      * 
      * @param $version
      * @return int
