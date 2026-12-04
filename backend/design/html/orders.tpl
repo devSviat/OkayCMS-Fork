@@ -117,6 +117,14 @@
     </div>
     {if $count_orders_for_statuses > 0}
         {* Клас view_info_visited__status — точка входу для модулів (OrdersExport дописує до посилань бренд) *}
+        {* Частки статусів одним поглядом; числа ті самі, що в чипах, тому для зчитувачів екрана смуга прихована *}
+        <div class="status_share" aria-hidden="true">
+            {foreach $all_status as $s}
+                {if isset($count_orders_by_statuses[$s->id])}
+                    <span class="status_share__part" style="flex-grow: {$count_orders_by_statuses[$s->id]->count|escape};{if $s->color} background-color: #{$s->color|escape};{/if}"></span>
+                {/if}
+            {/foreach}
+        </div>
         <nav class="status_chips" aria-label="{$btr->general_all_status|escape}">
             <a href="{url status=null page=null}" class="status_chip view_info_visited__status{if $count_orders_for_statuses >= 1000} hint-bottom-middle-t-info-s-small-mobile hint-anim{/if}{if !$status_id} status_chip--active{/if}"{if !$status_id} aria-current="true"{/if}
                {if $count_orders_for_statuses >= 1000}data-hint="{$count_orders_for_statuses|compact_number:true|escape}"{/if}>

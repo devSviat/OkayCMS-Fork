@@ -9014,7 +9014,7 @@ ul.submenu .menu_counter {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 4px;
+    gap: 6px 4px;
     font-size: 13px;
     color: var(--ok-ink-soft);
 }
@@ -9023,7 +9023,6 @@ ul.submenu .menu_counter {
     font-weight: 600;
 }
 .btn_reset_dates{
-    margin-left: 8px;
     padding: 2px 10px;
     border: 1px solid var(--ok-line-strong);
     border-radius: var(--ok-radius-control);
@@ -9034,6 +9033,19 @@ ul.submenu .menu_counter {
 }
 .btn_reset_dates:hover{
     background: var(--ok-sunken);
+}
+/* Найменші статуси лишаються видимими рисочкою в 3px, навіть коли їхня частка менша за піксель */
+.status_share{
+    display: flex;
+    gap: 2px;
+    height: 6px;
+    border-radius: var(--ok-radius-pill);
+    overflow: hidden;
+}
+.status_share__part{
+    flex: 1 1 0;
+    min-width: 3px;
+    background-color: var(--ok-line-strong);
 }
 .status_chips{
     display: flex;
