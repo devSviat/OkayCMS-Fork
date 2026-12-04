@@ -100,8 +100,11 @@ class OrdersAdmin extends IndexAdmin
         }
 
         if (!empty($filter['user_id'])) {
+            $this->design->assign('user_id', $filter['user_id']);
             $this->design->assign('order_user', $usersEntity->findOne(['id' => $filter['user_id']]));
         }
+
+        $this->design->assign('csv_export_available', $backendOrdersHelper->csvExportCoversFilter($filter));
 
         $this->design->assign('pages_count',   ceil($ordersCount/$filter['limit']));
         $this->design->assign('current_page',  $filter['page']);

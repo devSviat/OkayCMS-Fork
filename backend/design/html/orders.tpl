@@ -15,7 +15,7 @@
                 {else}
                     {$btr->orders_no|escape}
                 {/if}
-                {if $orders_count>0 && !$keyword}
+                {if $orders_count>0 && $csv_export_available}
                     <div class="fn_start_export export_block hint-bottom-middle-t-info-s-small-mobile hint-anim" data-hint="{$btr->orders_export|escape}">
                         {include file='svg_icon.tpl' svgId='export'}
                     </div>
@@ -606,7 +606,8 @@ $(function() {
     var status = '{$status_id|escape}',
         label='{$label_id|escape}',
         from_date = '{$from_date}',
-        to_date = '{$to_date}';
+        to_date = '{$to_date}',
+        user_id = '{$user_id|escape}';
     {literal}
     // On document load
     $(document).on('click','.fn_start_export',function() {
@@ -624,6 +625,7 @@ $(function() {
         status = typeof(status) != 'undefined' ? status : null;
         from_date = typeof(from_date) != 'undefined' ? from_date : null;
         to_date = typeof(to_date) != 'undefined' ? to_date : null;
+        user_id = typeof(user_id) != 'undefined' ? user_id : null;
         $.ajax({
             url: "ajax/export_orders.php",
             data: {
@@ -631,7 +633,8 @@ $(function() {
                 label:label,
                 status:status, 
                 from_date:from_date, 
-                to_date:to_date
+                to_date:to_date,
+                user_id:user_id
             },
             dataType: 'json',
             success: function(data){

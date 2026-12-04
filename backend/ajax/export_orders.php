@@ -12,6 +12,8 @@ use Okay\Core\Database;
 
 require_once 'configure.php';
 
+/** @var \Okay\Core\Request $request з configure.php */
+
 $columnsNames = [
     'id'=>           'Order ID',
     'date'=>         'Order date',
@@ -81,6 +83,11 @@ if (!empty($statusId)) {
 $labelId = $request->get('label', 'integer');
 if(!empty($labelId)) {
     $filter['label'] = $labelId;
+}
+
+$userId = $request->get('user_id', 'integer');
+if (!empty($userId)) {
+    $filter['user_id'] = $userId;
 }
 
 $fromDate = $request->get('from_date');

@@ -440,6 +440,18 @@ class BackendOrdersHelper
         return ExtenderFacade::execute(__METHOD__, $countStatusesFilter, func_get_args());
     }
     
+    /**
+     * Чи застосує CSV-експорт списку (backend/ajax/export_orders.php) весь фільтр. Інакше файл
+     * містив би замовлення поза списком: пошук, бренд, статус доставки тощо експорт не знає.
+     */
+    public function csvExportCoversFilter(array $filter): bool
+    {
+        $exported = ['page', 'limit', 'status_id', 'label', 'from_date', 'to_date', 'user_id'];
+        $covers = array_diff(array_keys($filter), $exported) === [];
+
+        return ExtenderFacade::execute(__METHOD__, $covers, func_get_args());
+    }
+
     public function buildFilter()
     {
         $filter = [];
