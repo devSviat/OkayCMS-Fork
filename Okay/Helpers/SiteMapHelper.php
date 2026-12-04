@@ -202,46 +202,59 @@ class SiteMapHelper
 
     public function writeCategoriesProcedure()
     {
-        /** @var CategoriesEntity $categoriesEntity */
-        $categoriesEntity = $this->entityFactory->get(CategoriesEntity::class);
-        
         /** @var ProductsEntity $productsEntity */
         $productsEntity = $this->entityFactory->get(ProductsEntity::class);
-        
+
+        foreach ($this->getSitemapCategories() as $c) {
+            $url = Router::generateUrl('category', ['url' => $c->url], true);
+            $lastModify = $productsEntity->cols(['last_modify'])->order('last_modify_desc')->find([
+                'category_id' => $c->children,
+                'limit'=>1,
+            ]);
+
+            $lastModify[] = $c->last_modify;
+            $lastModify = substr(max($lastModify), 0, 10);
+
+            $category = [
+                'url' => $url,
+                'lastmod' => $lastModify,
+                'changefreq' => 'daily',
+                'priority' => '1.0',
+            ];
+
+            $category = ExtenderFacade::execute(__METHOD__, $category, func_get_args());
+            $this->write($category, true);
+        }
+    }
+
+    /**
+     * Категорії для карти сайту: досяжні й з товарами в лістингу. Порожня категорія
+     * віддає noindex (MetaRobotsHelper::getCatalogRobots()), тож у карті вона була б
+     * помилкою «Submitted URL marked noindex».
+     *
+     * @return object[]
+     */
+    public function getSitemapCategories(): array
+    {
+        /** @var CategoriesEntity $categoriesEntity */
+        $categoriesEntity = $this->entityFactory->get(CategoriesEntity::class);
+
+        $categories = [];
         foreach ($categoriesEntity->find() as $c) {
-            if ($c->visible) {
-                $url = Router::generateUrl('category', ['url' => $c->url], true);
-                $lastModify = $productsEntity->cols(['last_modify'])->order('last_modify_desc')->find([
-                    'category_id' => $c->children,
-                    'limit'=>1,
-                ]);
-
-                $lastModify[] = $c->last_modify;
-                $lastModify = substr(max($lastModify), 0, 10);
-
-                $category = [
-                    'url' => $url,
-                    'lastmod' => $lastModify,
-                    'changefreq' => 'daily',
-                    'priority' => '1.0',
-                ];
-
-                $category = ExtenderFacade::execute(__METHOD__, $category, func_get_args());
-                $this->write($category, true);
+            if ($this->categoryIsReachable($c) && $this->hasListedProducts(['category_id' => $c->children])) {
+                $categories[] = $c;
             }
         }
+
+        return ExtenderFacade::execute(__METHOD__, $categories, func_get_args());
     }
 
     public function writeBrandsProcedure()
     {
-        /** @var BrandsEntity $brandsEntity */
-        $brandsEntity = $this->entityFactory->get(BrandsEntity::class);
-
         /** @var ProductsEntity $productsEntity */
         $productsEntity = $this->entityFactory->get(ProductsEntity::class);
-        
-        $brandsCount = $brandsEntity->count(['visible'=>1]);
-        foreach ($brandsEntity->find(['visible'=>1, 'limit'=>$brandsCount]) as $b) {
+
+        foreach ($this->getSitemapBrands() as $b) {
             $url = Router::generateUrl('brand', ['url' => $b->url], true);
             $lastModify = $productsEntity->cols(['last_modify'])->order('last_modify_desc')->find([
                 'brand_id' => $b->id,
@@ -259,6 +272,41 @@ class SiteMapHelper
             $brand = ExtenderFacade::execute(__METHOD__, $brand, func_get_args());
             $this->write($brand, true);
         }
+    }
+
+    /**
+     * Видимі бренди з товарами в лістингу; причина та сама, що в getSitemapCategories().
+     *
+     * @return object[]
+     */
+    public function getSitemapBrands(): array
+    {
+        /** @var BrandsEntity $brandsEntity */
+        $brandsEntity = $this->entityFactory->get(BrandsEntity::class);
+
+        $brands = [];
+        $brandsCount = $brandsEntity->count(['visible'=>1]);
+        foreach ($brandsEntity->find(['visible'=>1, 'limit'=>$brandsCount]) as $b) {
+            if ($this->hasListedProducts(['brand_id' => [$b->id]])) {
+                $brands[] = $b;
+            }
+        }
+
+        return ExtenderFacade::execute(__METHOD__, $brands, func_get_args());
+    }
+
+    /** Умови товарів ті самі, що в CatalogHelper::paginate() сторінки категорії чи бренду. */
+    private function hasListedProducts(array $filter): bool
+    {
+        /** @var ProductsEntity $productsEntity */
+        $productsEntity = $this->entityFactory->get(ProductsEntity::class);
+
+        $filter['visible'] = 1;
+        if ($this->settings->get('missing_products') === MISSING_PRODUCTS_HIDE) {
+            $filter['in_stock'] = true;
+        }
+
+        return $productsEntity->count($filter) > 0;
     }
 
     /**
