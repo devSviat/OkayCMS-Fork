@@ -1858,6 +1858,11 @@ opacity: 1;
 .boxes_inline{
     margin-right: 10px;
 }
+/* bootstrap-select бере ширину найдовшої опції, і довга назва доставки виштовхувала її за картку на телефоні. */
+.okay_list_ordfig_name .boxes_inline,
+.okay_list_ordfig_name .bootstrap-select{
+    max-width: 100%;
+}
 .wrap_heading{
     padding: 20px 0;
 }
@@ -6678,6 +6683,13 @@ body.menu-pin .menu_switch .menu_hamburger::after {
     position: relative;
     display: block;
     font-size: 24px;
+}
+/* Без relative стрілку картки з вкладками позиціонувала колонка, і на вузькому екрані вона вилазила за картку. */
+@media (max-width: 991px) {
+    .heading_tabs{
+        position: relative;
+        padding-right: 34px;
+    }
 }
 .action_title{
     position: relative;
