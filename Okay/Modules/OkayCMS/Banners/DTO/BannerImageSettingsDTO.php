@@ -14,8 +14,9 @@ class BannerImageSettingsDTO implements \JsonSerializable
     const DEFAULT_MOBILE_H = 320;
 
     private string $variantShow = self::SHOW_DEFAULT;
-    // unserialize() із BannersHelper пише властивість в обхід сетера, а збережені
+    // BannersHelper відновлює DTO з серіалізованого рядка в обхід сетера, а збережені
     // налаштування банерів містять null — тип string клав би вітрину.
+    /** @phpstan-ignore property.unusedType */
     private ?string $mobileVariantShow = self::SHOW_DEFAULT;
     private int $desktopWidth = self::DEFAULT_DESKTOP_W;
     private int $desktopHeight = self::DEFAULT_DESKTOP_H;
