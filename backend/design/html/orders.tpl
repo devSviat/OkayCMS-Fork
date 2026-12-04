@@ -137,7 +137,11 @@
                             <div class="view_info_visited__percent">{round($ordersCount->count / $count_orders_for_statuses * 100, 1)}%</div>
                         </div>
                         <div class="view_info_visited__right">
-                            <div class="view_info_visited__count">{$ordersCount->count|escape}</div>
+                            {if $ordersCount->count >= 1000}
+                                <div class="view_info_visited__count hint-bottom-middle-t-info-s-small-mobile hint-anim" data-hint="{$ordersCount->count|compact_number:true|escape}">{$ordersCount->count|compact_number|escape}</div>
+                            {else}
+                                <div class="view_info_visited__count">{$ordersCount->count|escape}</div>
+                            {/if}
                         </div>
                     </div>
                 </div>
