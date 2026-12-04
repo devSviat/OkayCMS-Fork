@@ -9060,9 +9060,9 @@ ul.submenu .menu_counter {
     border-color: var(--ok-line-strong);
     text-decoration: none;
 }
+/* Загальне a:focus-visible ставить радіус контрола й робило б пігулку прямокутником. */
 .status_chip:focus-visible{
-    outline: 2px solid var(--ok-accent);
-    outline-offset: 2px;
+    border-radius: var(--ok-radius-pill);
 }
 .status_chip--active,
 .status_chip--active:hover,
