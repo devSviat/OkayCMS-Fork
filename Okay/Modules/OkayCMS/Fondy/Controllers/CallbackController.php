@@ -35,7 +35,7 @@ class CallbackController extends AbstractController
             }
         }
 
-        list($order_id,) = explode(FondyHelper::ORDER_SEPARATOR, $_POST['order_id']);
+        [$order_id, ] = explode(FondyHelper::ORDER_SEPARATOR, $_POST['order_id']);
         $order = $ordersEntity->get(intval($order_id));
         $payment_method = $paymentsEntity->get((int)$order->payment_method_id);
         $settings = $paymentsEntity->getPaymentSettings($payment_method->id);
