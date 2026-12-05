@@ -12,6 +12,7 @@ use Okay\Core\Router;
 use Okay\Entities\FeaturesAliasesValuesEntity;
 use Okay\Entities\FeaturesEntity;
 use Okay\Entities\FeaturesValuesAliasesValuesEntity;
+use Okay\Entities\ProductsEntity;
 use Okay\Entities\SEOFilterPatternsEntity;
 use Okay\Helpers\MetaRobotsHelper;
 
@@ -44,6 +45,9 @@ class CategoryMetadataHelper extends CommonMetadataHelper
     /** @var string|null */
     private $keyword;
 
+    /** Фільтр товарів сторінки без ціни — для {$product_min_price}, коли catalog_prices не порахований. */
+    private ?array $priceRangeFilter = null;
+
     public function setUp(
         $category,
         bool $isFilterPage = false,
@@ -52,7 +56,8 @@ class CategoryMetadataHelper extends CommonMetadataHelper
         array $selectedFilters = [],
         array $metaArray = [],
         ?string $keyword = null,
-        ?int $metaRobots = null
+        ?int $metaRobots = null,
+        ?array $priceRangeFilter = null
     ): void {
         // null — robots обчислюються з $metaArray, як для будь-якої сторінки фільтра.
         $this->metaRobots      = $metaRobots;
@@ -63,6 +68,7 @@ class CategoryMetadataHelper extends CommonMetadataHelper
         $this->selectedFilters = $selectedFilters;
         $this->metaArray       = $metaArray;
         $this->keyword         = $keyword;
+        $this->priceRangeFilter = $priceRangeFilter;
     }
 
     /**
@@ -468,6 +474,33 @@ class CategoryMetadataHelper extends CommonMetadataHelper
         }
         
         return $this->parts = ExtenderFacade::execute(__METHOD__, $this->parts, func_get_args());
+    }
+
+    protected function compileMetadata($pattern)
+    {
+        $this->addDeferredPriceParts((string)$pattern);
+        return parent::compileMetadata($pattern);
+    }
+
+    /**
+     * При deferred_load_features діапазон цін рахує окремий XHR фільтрів, і на момент meta
+     * catalog_prices ще немає. Запит робимо лише для шаблону, що просить ціну, і один раз на сторінку.
+     */
+    private function addDeferredPriceParts(string $pattern): void
+    {
+        if ($this->priceRangeFilter === null
+            || (!str_contains($pattern, '{$product_min_price}') && !str_contains($pattern, '{$product_max_price}'))
+            || array_key_exists('{$product_min_price}', $this->getParts())
+        ) {
+            return;
+        }
+
+        /** @var ProductsEntity $productsEntity */
+        $productsEntity = $this->SL->getService(EntityFactory::class)->get(ProductsEntity::class);
+        $catalogPrices = $productsEntity->getPriceRange($this->priceRangeFilter);
+
+        $this->parts['{$product_min_price}'] = $catalogPrices->min ?? '';
+        $this->parts['{$product_max_price}'] = $catalogPrices->max ?? '';
     }
 
     private function getSeoFilterPattern()

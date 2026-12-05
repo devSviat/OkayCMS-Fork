@@ -109,6 +109,10 @@ class CategoryController extends AbstractController
             $catalogFeatures = $catalogHelper->setDeferredAvailableFeatures($productsFilter, $catalogFeatures);
         }
 
+        // Той самий фільтр, що бере assignFilterProcedure() для діапазону цін: до розширень і пагінації.
+        $priceRangeFilter = $productsFilter;
+        unset($priceRangeFilter['price']);
+
         $productsFilter = $filterHelper->getCategoryProductsFilter($productsFilter);
 
         if (!$catalogHelper->paginate(
@@ -212,7 +216,8 @@ class CategoryController extends AbstractController
             $productsFilter['features'] ?? [],
             $metaArray,
             $productsFilter['keyword'] ?? null,
-            $landingRobots
+            $landingRobots,
+            $priceRangeFilter
         );
         $this->setMetadataHelper($categoryMetadataHelper);
 
