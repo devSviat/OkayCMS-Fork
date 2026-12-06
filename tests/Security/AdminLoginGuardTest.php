@@ -168,7 +168,12 @@ class AdminLoginGuardTest extends TestCase
     /**
      * Час відповіді не видає, чи існує логін: вигаданий логін, порожній пароль і
      * старий швидкий хеш тривають стільки ж, скільки хибний пароль до сучасного
-     * хеша. В обидва боки, з грубою межею: тест не має залежати від навантаження.
+     * хеша. В обидва боки, з грубою межею.
+     *
+     * Під навантаженням той самий виклик сповільнюється вчетверо (сусідній потік
+     * ядра, частота), тож еталон і випадки міряються впереміш, у кожному раунді в
+     * новому порядку, і порівнюється медіана відношень у раунді. Міряється
+     * процесорний час: настінний додає секунди витіснення, яких код не робив.
      */
     public function testTimingDoesNotRevealTheAccount(): void
     {
@@ -176,31 +181,54 @@ class AdminLoginGuardTest extends TestCase
         $modern = (object)['password' => (new PasswordHasher())->hash('right')];
         $legacy = (object)['password' => self::APR1_LEGACY_PASS];
 
-        $reference = $this->elapsed(fn() => $guard->verifyPassword($modern, 'wrong'));
-        $cases = [
+        $reference = 'еталон';
+        $calls = [
+            $reference => fn() => $guard->verifyPassword($modern, 'wrong'),
             'вигаданий логін' => fn() => $guard->verifyPassword(null, 'wrong'),
             'вигаданий логін, порожній пароль' => fn() => $guard->verifyPassword(null, ''),
             'існуючий логін, порожній пароль' => fn() => $guard->verifyPassword($modern, ''),
             'старий хеш APR1' => fn() => $guard->verifyPassword($legacy, 'wrong'),
         ];
 
-        foreach ($cases as $name => $case) {
-            $time = $this->elapsed($case);
-            $this->assertGreaterThan($reference * 0.5, $time, $name . ': помітно швидше');
-            $this->assertLessThan($reference * 2.5, $time, $name . ': помітно довше');
+        $ratios = [];
+        for ($round = 0; $round < 5; $round++) {
+            $times = [];
+            $names = array_keys($calls);
+            shuffle($names);
+            foreach ($names as $name) {
+                $start = $this->cpuMicroseconds();
+                $calls[$name]();
+                $times[$name] = $this->cpuMicroseconds() - $start;
+            }
+            foreach ($times as $name => $time) {
+                if ($name !== $reference) {
+                    $ratios[$name][] = $time / $times[$reference];
+                }
+            }
+        }
+
+        foreach ($ratios as $name => $perRound) {
+            $ratio = $this->median($perRound);
+            $this->assertGreaterThan(0.5, $ratio, $name . ': помітно швидше');
+            $this->assertLessThan(2.5, $ratio, $name . ': помітно довше');
         }
     }
 
-    private function elapsed(callable $call): float
+    private function cpuMicroseconds(): int
     {
-        $best = INF;
-        for ($i = 0; $i < 3; $i++) {
-            $start = hrtime(true);
-            $call();
-            $best = min($best, hrtime(true) - $start);
-        }
+        $usage = getrusage();
 
-        return $best;
+        return ($usage['ru_utime.tv_sec'] + $usage['ru_stime.tv_sec']) * 1_000_000
+            + $usage['ru_utime.tv_usec'] + $usage['ru_stime.tv_usec'];
+    }
+
+    /** @param list<float> $values */
+    private function median(array $values): float
+    {
+        sort($values);
+        $middle = intdiv(count($values), 2);
+
+        return count($values) % 2 ? $values[$middle] : ($values[$middle - 1] + $values[$middle]) / 2;
     }
 
     private function guard(): AdminLoginGuard
