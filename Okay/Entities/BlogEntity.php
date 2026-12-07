@@ -68,7 +68,7 @@ class BlogEntity extends Entity implements RelatedProductsInterface
     public function delete($ids)
     {
         if (empty($ids)) {
-            parent::delete($ids);
+            return ExtenderFacade::execute([static::class, __FUNCTION__], false, func_get_args());
         }
         
         $ids = (array)$ids;
@@ -94,7 +94,10 @@ class BlogEntity extends Entity implements RelatedProductsInterface
                 $this->config->resized_blog_dir
             );
         }
-        
+
+        $this->entity->get(BlogCategoriesEntity::class)->deletePostCategory($ids);
+        $this->deleteRelatedProducts($ids);
+
         parent::delete($ids);
 
         /** @var RouterCacheEntity $routerCacheEntity */
@@ -221,6 +224,29 @@ class BlogEntity extends Entity implements RelatedProductsInterface
                 ->bindValue('related_id', (int)$relatedId);
         }
         $this->db->query($delete);
+    }
+
+    public function deleteRelatedProducts($postsIds)
+    {
+        $delete = $this->queryFactory->newDelete();
+        $delete->from('__related_blogs')
+            ->where('post_id IN(:posts_ids)')
+            ->bindValue('posts_ids', (array)$postsIds);
+        $this->db->query($delete);
+
+        ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
+    }
+
+    /** Прибирає товари зі списків рекомендованих у всіх статтях. */
+    public function deleteProductsFromRelated($productsIds)
+    {
+        $delete = $this->queryFactory->newDelete();
+        $delete->from('__related_blogs')
+            ->where('related_id IN(:products_ids)')
+            ->bindValue('products_ids', (array)$productsIds);
+        $this->db->query($delete);
+
+        ExtenderFacade::execute([static::class, __FUNCTION__], null, func_get_args());
     }
 
     protected function filter__category_id($categoriesIds)
