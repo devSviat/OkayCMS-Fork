@@ -145,6 +145,7 @@ class ProductsEntity extends Entity implements RelatedProductsInterface
         $featuresValuesEntity->deleteProductValue($ids);
 
         $this->deleteRelatedProducts($ids);
+        $this->entity->get(BlogEntity::class)->deleteProductsFromRelated($ids);
 
         $commentsEntity = $this->entity->get(CommentsEntity::class);
         $commentsIds = $commentsEntity->cols(['id'])->find(['type' => 'product', 'object_id' => $ids]);
