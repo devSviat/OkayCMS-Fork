@@ -88,37 +88,3 @@
         </div>
     </div>
 </div>
-{literal}
-<script>
-    function resolveFeatureValuesDuplicate() {
-        const sessionId = $('input[type="hidden"][name="session_id"]').first().val();
-        $(".fn_preloader").addClass("ajax_preloader");
-        $.ajax( {
-            url: {/literal}"{url controller='FeatureAdmin@resolveFeatureValuesIssues'}"{literal},
-            data: {
-                type:'duplicate',
-                session_id: sessionId
-            },
-            method : 'post',
-            dataType: 'json',
-            success: function(data) {
-                if (data.hasOwnProperty('success') && data.success) {
-                    toastr.success('', "{/literal}{$btr->toastr_success|escape}{literal}");
-                    loadFeatureIssues();
-                } else {
-                    toastr.error('', "{/literal}{$btr->toastr_error|escape}{literal}");
-                }
-                $.fancybox.close();
-                $(".fn_preloader").removeClass("ajax_preloader");
-                $("#features_issues").remove();
-            },
-            error: function (error) {
-                toastr.error('', "{/literal}{$btr->toastr_error|escape}{literal}");
-                $.fancybox.close();
-                $(".fn_preloader").removeClass("ajax_preloader");
-                $("#features_issues").remove();
-            }
-        })
-    }
-</script>
-{/literal}
