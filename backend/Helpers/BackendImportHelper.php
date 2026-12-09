@@ -400,7 +400,10 @@ class BackendImportHelper
             }
 
             $featuresNames[$featureId]  = $featureName;
-            $featuresValues[$featureId] = explode($this->import->getValuesDelimiter(), $featureValue);
+            $featuresValues[$featureId] = array_filter(
+                array_map(trim(...), explode($this->import->getValuesDelimiter(), $featureValue)),
+                static fn(string $part): bool => $part !== ''
+            );
 
             foreach ($featuresValues[$featureId] as $value) {
                 $valuesTranslits[] = Translit::translitAlpha($value);
@@ -437,15 +440,16 @@ class BackendImportHelper
                 // Якщо ні, тоді додамо значення
                 if (empty($valueId)) {
                     $featureValue = new \stdClass();
-                    $featureValue->value = trim($value);
+                    $featureValue->value = $value;
                     $featureValue->feature_id = $featureId;
                     $featureValue->translit = Translit::translitAlpha($value);
 
                     $valueId = $featuresValuesEntity->add($featureValue);
+                    $valuesIds[$featureId][$translit] = $valueId;
                 }
 
                 if (!empty($valueId)) {
-                    $sqlValues[] = "('$productId', '$valueId')";
+                    $sqlValues[$valueId] = "('$productId', '$valueId')";
                 }
             }
         }
