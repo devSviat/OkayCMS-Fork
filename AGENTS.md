@@ -36,7 +36,7 @@ security boundaries, themes and the Docker environment, so a blind merge would u
 
 ## Stack
 
-- PHP `^8.5`
+- PHP `^8.5` (CI also tests 8.6)
 - Smarty `^5.8` (templating) — `\Smarty_Internal_Template` is gone; plugins must not type-hint the template object
 - Custom DI container (`Okay\Core\OkayContainer`)
 - Custom ORM (`Okay\Core\Entity\Entity`)
