@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.5']
+        php: ['8.5', '8.6']
     name: PHP ${{ matrix.php }}
     steps:
       - uses: actions/checkout@v7
@@ -71,14 +71,14 @@ jobs:
       - name: Rector
         run: vendor/bin/rector process --dry-run --no-progress-bar
 
-  # Компілятор 8.5 по кожному файлу, зокрема в tests/ і ok, яких PHPStan не
-  # аналізує: застаріле під час компіляції валить збірку.
+  # Компілятор 8.5 і 8.6 по кожному файлу, зокрема в tests/ і ok, яких PHPStan
+  # не аналізує: застаріле під час компіляції валить збірку.
   lint:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.5']
+        php: ['8.5', '8.6']
     name: Lint (PHP ${{ matrix.php }})
     steps:
       - uses: actions/checkout@v7
