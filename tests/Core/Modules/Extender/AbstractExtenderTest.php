@@ -78,7 +78,7 @@ class AbstractExtenderTest extends TestCase
         $reflector = new \ReflectionClass($abstractExtender);
         $method = $reflector->getMethod('compileTrigger');
 
-        $actualResult = $method->invoke($abstractExtender, 'Okay\TestClass', 'testMethod');
+        $actualResult = $method->invoke(null, 'Okay\TestClass', 'testMethod');
 
         $this->assertEquals('Okay\TestClass::testMethod', $actualResult);
     }
