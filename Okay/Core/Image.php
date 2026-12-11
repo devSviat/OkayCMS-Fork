@@ -227,7 +227,9 @@ class Image
         if ($pseudoWebp) {
             $source = $destination;
             $destination = $source . '.webp';
-            WebPConvert::convert($source, $destination);
+            // Лише GD: інакше webp-convert на кожну копію пробує запустити cwebp,
+            // vips, ImageMagick, ffmpeg тощо, і результат залежить від того, що є в образі.
+            WebPConvert::convert($source, $destination, ['converters' => ['gd']]);
         }
         
         return ExtenderFacade::execute(__METHOD__, $destination, func_get_args());
