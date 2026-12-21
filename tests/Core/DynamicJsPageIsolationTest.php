@@ -32,6 +32,24 @@ class DynamicJsPageIsolationTest extends TestCase
         $_SESSION = [];
     }
 
+    /**
+     * Категорія, якої немає, повертає false, і роутер віддає 404 через ErrorController.
+     * Якщо знімок лишиться з controller=CategoryController, scripts.tpl піде в гілку
+     * фільтрів без ajax_filter_route і впаде на url_generator.
+     */
+    public function testNotFoundFallbackIsRecordedAsErrorController(): void
+    {
+        self::assertSame('ErrorController', MainHelper::dynamicJsController('CategoryController', '\\Okay\\Controllers\\ErrorController'));
+    }
+
+    /** Модулі вказують у маршруті повне імʼя класу, і шаблони модулів можуть на нього спиратися. */
+    public function testRegularPageKeepsTheRouteController(): void
+    {
+        self::assertSame('CategoryController', MainHelper::dynamicJsController('CategoryController', '\\Okay\\Controllers\\CategoryController'));
+        self::assertSame('Okay\\Modules\\Vendor\\Mod\\Controllers\\X', MainHelper::dynamicJsController('Okay\\Modules\\Vendor\\Mod\\Controllers\\X', 'Okay\\Modules\\Vendor\\Mod\\Controllers\\X'));
+        self::assertSame('CategoryController', MainHelper::dynamicJsController('CategoryController', null));
+    }
+
     public function testTwoCategoriesGetDifferentKeys(): void
     {
         $config = self::templateConfig();
