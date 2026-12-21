@@ -446,6 +446,20 @@ class MainHelper
     }
 
     /**
+     * Імʼя контролера для scripts.tpl і common_js.tpl. Коли роутер замість контролера маршруту
+     * віддає 404 (чи інший екран) через ErrorController, шаблони мають бачити саме його: інакше
+     * scripts.tpl іде в гілку сторінки, змінних якої контролер так і не присвоїв.
+     */
+    public static function dynamicJsController(string $routeController, ?string $runningController): string
+    {
+        if ($runningController !== null && ltrim($runningController, '\\') === ltrim(Router::DEFAULT_CONTROLLER_NAMESPACE, '\\') . 'ErrorController') {
+            return 'ErrorController';
+        }
+
+        return $routeController;
+    }
+
+    /**
      * Метод підготовлює дані для відображення їх у динамічних js файлах
      * Це результати компіляції файлів scripts.tpl і common_js.tpl
      */
@@ -459,7 +473,7 @@ class MainHelper
         if (($routeName = $router->getCurrentRouteName()) != 'dynamic_js' && $routeName != 'common_js' && $routeName != 'resize') {
             unset($_SESSION['dynamic_js']);
             $route = $router->getRouteByName($routeName);
-            $_SESSION['dynamic_js']['controller'] = $route['params']['controller'];
+            $_SESSION['dynamic_js']['controller'] = self::dynamicJsController($route['params']['controller'], Router::getCurrentControllerName());
 
             /** @var FrontTemplateConfig $frontTemplateConfig */
             $frontTemplateConfig = $this->SL->getService(FrontTemplateConfig::class);
@@ -475,7 +489,7 @@ class MainHelper
 
         if (($routeName = $router->getCurrentRouteName()) != 'common_js') {
             $route = $router->getRouteByName($routeName);
-            $_SESSION['common_js']['controller'] = $route['params']['controller'];
+            $_SESSION['common_js']['controller'] = self::dynamicJsController($route['params']['controller'], Router::getCurrentControllerName());
         }
         return ExtenderFacade::execute(__METHOD__, null, func_get_args());
     }
