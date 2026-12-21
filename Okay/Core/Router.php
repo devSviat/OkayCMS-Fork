@@ -19,6 +19,9 @@ class Router {
     const DEFAULT_CONTROLLER_NAMESPACE = '\\Okay\\Controllers\\';
 
     private static $currentRouteName;
+
+    /** Клас контролера, який роутер створив останнім; при 404 це ErrorController, а не контролер маршруту. */
+    private static ?string $currentControllerName = null;
     private $routeParams;
     private $routeRequiredParams;
     
@@ -297,6 +300,7 @@ class Router {
 
     private function createControllerInstance($controllerName, $methodName, $params = [], $routeVars = [], $defaults = [])
     {
+        self::$currentControllerName = $controllerName;
         $controller = new $controllerName();
 
         $requiredParametersNames = [];
@@ -500,6 +504,11 @@ class Router {
      *
      * Метод повертає ім'я поточного роута
      */
+    public static function getCurrentControllerName(): ?string
+    {
+        return self::$currentControllerName;
+    }
+
     public static function getCurrentRouteName()
     {
         return self::$currentRouteName;
